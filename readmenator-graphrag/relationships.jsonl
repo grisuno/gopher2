@@ -1,0 +1,754 @@
+{"confidence": "INFERRED", "description": "action depends_on anim", "relation": "depends_on", "source": "concept:action", "target": "concept:anim", "weight": 0.6}
+{"confidence": "INFERRED", "description": "action depends_on animated", "relation": "depends_on", "source": "concept:action", "target": "concept:animated", "weight": 0.6}
+{"confidence": "INFERRED", "description": "action depends_on animation", "relation": "depends_on", "source": "concept:action", "target": "concept:animation", "weight": 0.6}
+{"confidence": "INFERRED", "description": "action depends_on ansi", "relation": "depends_on", "source": "concept:action", "target": "concept:ansi", "weight": 0.6}
+{"confidence": "INFERRED", "description": "action depends_on gopher2", "relation": "depends_on", "source": "concept:action", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "action depends_on path", "relation": "depends_on", "source": "concept:action", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "action depends_on public", "relation": "depends_on", "source": "concept:action", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "action depends_on server", "relation": "depends_on", "source": "concept:action", "target": "concept:server", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept action appears in client.py", "relation": "documents", "source": "concept:action", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept action appears in server.py", "relation": "documents", "source": "concept:action", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept action appears in tui.py", "relation": "documents", "source": "concept:action", "target": "file:tui.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept anim appears in client.py", "relation": "documents", "source": "concept:anim", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept anim appears in image_renderer.py", "relation": "documents", "source": "concept:anim", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept animated appears in client.py", "relation": "documents", "source": "concept:animated", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept animated appears in image_renderer.py", "relation": "documents", "source": "concept:animated", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "animation depends_on anim", "relation": "depends_on", "source": "concept:animation", "target": "concept:anim", "weight": 0.6}
+{"confidence": "INFERRED", "description": "animation depends_on animated", "relation": "depends_on", "source": "concept:animation", "target": "concept:animated", "weight": 0.6}
+{"confidence": "INFERRED", "description": "animation depends_on block", "relation": "depends_on", "source": "concept:animation", "target": "concept:block", "weight": 0.6}
+{"confidence": "INFERRED", "description": "animation depends_on bytes", "relation": "depends_on", "source": "concept:animation", "target": "concept:bytes", "weight": 0.6}
+{"confidence": "INFERRED", "description": "animation depends_on error", "relation": "depends_on", "source": "concept:animation", "target": "concept:error", "weight": 0.6}
+{"confidence": "INFERRED", "description": "animation depends_on fingerprint", "relation": "depends_on", "source": "concept:animation", "target": "concept:fingerprint", "weight": 0.6}
+{"confidence": "INFERRED", "description": "animation depends_on frame", "relation": "depends_on", "source": "concept:animation", "target": "concept:frame", "weight": 0.6}
+{"confidence": "INFERRED", "description": "animation depends_on frames", "relation": "depends_on", "source": "concept:animation", "target": "concept:frames", "weight": 0.6}
+{"confidence": "INFERRED", "description": "animation depends_on get", "relation": "depends_on", "source": "concept:animation", "target": "concept:get", "weight": 0.6}
+{"confidence": "INFERRED", "description": "animation depends_on gopher2", "relation": "depends_on", "source": "concept:animation", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "animation depends_on identity", "relation": "depends_on", "source": "concept:animation", "target": "concept:identity", "weight": 0.6}
+{"confidence": "INFERRED", "description": "animation depends_on path", "relation": "depends_on", "source": "concept:animation", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "animation depends_on public", "relation": "depends_on", "source": "concept:animation", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "animation depends_on return", "relation": "depends_on", "source": "concept:animation", "target": "concept:return", "weight": 0.6}
+{"confidence": "INFERRED", "description": "animation depends_on returns", "relation": "depends_on", "source": "concept:animation", "target": "concept:returns", "weight": 0.6}
+{"confidence": "INFERRED", "description": "animation depends_on save", "relation": "depends_on", "source": "concept:animation", "target": "concept:save", "weight": 0.6}
+{"confidence": "INFERRED", "description": "animation depends_on server", "relation": "depends_on", "source": "concept:animation", "target": "concept:server", "weight": 0.6}
+{"confidence": "INFERRED", "description": "animation depends_on split", "relation": "depends_on", "source": "concept:animation", "target": "concept:split", "weight": 0.6}
+{"confidence": "INFERRED", "description": "animation depends_on terminal", "relation": "depends_on", "source": "concept:animation", "target": "concept:terminal", "weight": 0.6}
+{"confidence": "INFERRED", "description": "animation depends_on width", "relation": "depends_on", "source": "concept:animation", "target": "concept:width", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept animation appears in client.py", "relation": "documents", "source": "concept:animation", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept animation appears in image_renderer.py", "relation": "documents", "source": "concept:animation", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept animation appears in test_smoke.py", "relation": "documents", "source": "concept:animation", "target": "file:tests/test_smoke.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept animation appears in tui.py", "relation": "documents", "source": "concept:animation", "target": "file:tui.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept ansi appears in ansi_widgets.py", "relation": "documents", "source": "concept:ansi", "target": "file:ansi_widgets.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept ansi appears in image_renderer.py", "relation": "documents", "source": "concept:ansi", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept ansi appears in server.py", "relation": "documents", "source": "concept:ansi", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "ask depends_on gopher2", "relation": "depends_on", "source": "concept:ask", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "ask depends_on path", "relation": "depends_on", "source": "concept:ask", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "ask depends_on public", "relation": "depends_on", "source": "concept:ask", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "ask depends_on server", "relation": "depends_on", "source": "concept:ask", "target": "concept:server", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept ask appears in client.py", "relation": "documents", "source": "concept:ask", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept ask appears in server.py", "relation": "documents", "source": "concept:ask", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept ask appears in tui.py", "relation": "documents", "source": "concept:ask", "target": "file:tui.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept block appears in client.py", "relation": "documents", "source": "concept:block", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept block appears in image_renderer.py", "relation": "documents", "source": "concept:block", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept block appears in server.py", "relation": "documents", "source": "concept:block", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept bytes appears in client.py", "relation": "documents", "source": "concept:bytes", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept bytes appears in image_renderer.py", "relation": "documents", "source": "concept:bytes", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept bytes appears in server.py", "relation": "documents", "source": "concept:bytes", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept cache appears in image_renderer.py", "relation": "documents", "source": "concept:cache", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept cache appears in server.py", "relation": "documents", "source": "concept:cache", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept client appears in client.py", "relation": "documents", "source": "concept:client", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept client appears in install.sh", "relation": "documents", "source": "concept:client", "target": "file:install.sh", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept client appears in server.py", "relation": "documents", "source": "concept:client", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "close depends_on gopher2", "relation": "depends_on", "source": "concept:close", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "close depends_on path", "relation": "depends_on", "source": "concept:close", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "close depends_on public", "relation": "depends_on", "source": "concept:close", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept close appears in client.py", "relation": "documents", "source": "concept:close", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept close appears in tui.py", "relation": "documents", "source": "concept:close", "target": "file:tui.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "content depends_on gopher2", "relation": "depends_on", "source": "concept:content", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "content depends_on path", "relation": "depends_on", "source": "concept:content", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "content depends_on public", "relation": "depends_on", "source": "concept:content", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept content appears in client.py", "relation": "documents", "source": "concept:content", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept content appears in tui.py", "relation": "documents", "source": "concept:content", "target": "file:tui.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept decrypt appears in client.py", "relation": "documents", "source": "concept:decrypt", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept decrypt appears in server.py", "relation": "documents", "source": "concept:decrypt", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept encrypt appears in client.py", "relation": "documents", "source": "concept:encrypt", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept encrypt appears in server.py", "relation": "documents", "source": "concept:encrypt", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept error appears in client.py", "relation": "documents", "source": "concept:error", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept error appears in image_renderer.py", "relation": "documents", "source": "concept:error", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept error appears in install.sh", "relation": "documents", "source": "concept:error", "target": "file:install.sh", "weight": 0.45}
+{"confidence": "INFERRED", "description": "fetch depends_on gopher2", "relation": "depends_on", "source": "concept:fetch", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "fetch depends_on path", "relation": "depends_on", "source": "concept:fetch", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "fetch depends_on public", "relation": "depends_on", "source": "concept:fetch", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept fetch appears in client.py", "relation": "documents", "source": "concept:fetch", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept fetch appears in tui.py", "relation": "documents", "source": "concept:fetch", "target": "file:tui.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept fingerprint appears in client.py", "relation": "documents", "source": "concept:fingerprint", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept fingerprint appears in identity.py", "relation": "documents", "source": "concept:fingerprint", "target": "file:identity.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "form depends_on gopher2", "relation": "depends_on", "source": "concept:form", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "form depends_on path", "relation": "depends_on", "source": "concept:form", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "form depends_on public", "relation": "depends_on", "source": "concept:form", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "form depends_on server", "relation": "depends_on", "source": "concept:form", "target": "concept:server", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept form appears in client.py", "relation": "documents", "source": "concept:form", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept form appears in server.py", "relation": "documents", "source": "concept:form", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept form appears in tui.py", "relation": "documents", "source": "concept:form", "target": "file:tui.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "frame depends_on gopher2", "relation": "depends_on", "source": "concept:frame", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "frame depends_on path", "relation": "depends_on", "source": "concept:frame", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "frame depends_on public", "relation": "depends_on", "source": "concept:frame", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept frame appears in client.py", "relation": "documents", "source": "concept:frame", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept frame appears in image_renderer.py", "relation": "documents", "source": "concept:frame", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept frame appears in tui.py", "relation": "documents", "source": "concept:frame", "target": "file:tui.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept frames appears in client.py", "relation": "documents", "source": "concept:frames", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept frames appears in image_renderer.py", "relation": "documents", "source": "concept:frames", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "get depends_on gopher2", "relation": "depends_on", "source": "concept:get", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "get depends_on path", "relation": "depends_on", "source": "concept:get", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "get depends_on public", "relation": "depends_on", "source": "concept:get", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "get depends_on server", "relation": "depends_on", "source": "concept:get", "target": "concept:server", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept get appears in client.py", "relation": "documents", "source": "concept:get", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept get appears in identity.py", "relation": "documents", "source": "concept:get", "target": "file:identity.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept get appears in server.py", "relation": "documents", "source": "concept:get", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept get appears in tui.py", "relation": "documents", "source": "concept:get", "target": "file:tui.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept gif appears in image_renderer.py", "relation": "documents", "source": "concept:gif", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept gif appears in server.py", "relation": "documents", "source": "concept:gif", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "gopher depends_on gopher2", "relation": "depends_on", "source": "concept:gopher", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "gopher depends_on path", "relation": "depends_on", "source": "concept:gopher", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "gopher depends_on public", "relation": "depends_on", "source": "concept:gopher", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept gopher appears in app.py", "relation": "documents", "source": "concept:gopher", "target": "file:app.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept gopher appears in client.py", "relation": "documents", "source": "concept:gopher", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept gopher appears in install.sh", "relation": "documents", "source": "concept:gopher", "target": "file:install.sh", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept gopher appears in tui.py", "relation": "documents", "source": "concept:gopher", "target": "file:tui.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept gopher2 appears in client.py", "relation": "documents", "source": "concept:gopher2", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept gopher2 appears in identity.py", "relation": "documents", "source": "concept:gopher2", "target": "file:identity.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept gopher2 appears in image_renderer.py", "relation": "documents", "source": "concept:gopher2", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "identity depends_on gopher2", "relation": "depends_on", "source": "concept:identity", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "identity depends_on path", "relation": "depends_on", "source": "concept:identity", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "identity depends_on public", "relation": "depends_on", "source": "concept:identity", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept identity appears in client.py", "relation": "documents", "source": "concept:identity", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept identity appears in identity.py", "relation": "documents", "source": "concept:identity", "target": "file:identity.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept identity appears in test_smoke.py", "relation": "documents", "source": "concept:identity", "target": "file:tests/test_smoke.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept image appears in image_renderer.py", "relation": "documents", "source": "concept:image", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept image appears in server.py", "relation": "documents", "source": "concept:image", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept inline appears in image_renderer.py", "relation": "documents", "source": "concept:inline", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept inline appears in test_smoke.py", "relation": "documents", "source": "concept:inline", "target": "file:tests/test_smoke.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept key appears in ansi_widgets.py", "relation": "documents", "source": "concept:key", "target": "file:ansi_widgets.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept key appears in client.py", "relation": "documents", "source": "concept:key", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept key appears in server.py", "relation": "documents", "source": "concept:key", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "links depends_on gopher2", "relation": "depends_on", "source": "concept:links", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "links depends_on path", "relation": "depends_on", "source": "concept:links", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "links depends_on public", "relation": "depends_on", "source": "concept:links", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "links depends_on server", "relation": "depends_on", "source": "concept:links", "target": "concept:server", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept links appears in client.py", "relation": "documents", "source": "concept:links", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept links appears in server.py", "relation": "documents", "source": "concept:links", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept links appears in tui.py", "relation": "documents", "source": "concept:links", "target": "file:tui.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "load depends_on gopher2", "relation": "depends_on", "source": "concept:load", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "load depends_on path", "relation": "depends_on", "source": "concept:load", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "load depends_on public", "relation": "depends_on", "source": "concept:load", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept load appears in identity.py", "relation": "documents", "source": "concept:load", "target": "file:identity.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept load appears in server.py", "relation": "documents", "source": "concept:load", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept load appears in tui.py", "relation": "documents", "source": "concept:load", "target": "file:tui.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "open depends_on gopher2", "relation": "depends_on", "source": "concept:open", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "open depends_on path", "relation": "depends_on", "source": "concept:open", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "open depends_on public", "relation": "depends_on", "source": "concept:open", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept open appears in client.py", "relation": "documents", "source": "concept:open", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept open appears in tui.py", "relation": "documents", "source": "concept:open", "target": "file:tui.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept over appears in image_renderer.py", "relation": "documents", "source": "concept:over", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept over appears in server.py", "relation": "documents", "source": "concept:over", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "parse depends_on gopher2", "relation": "depends_on", "source": "concept:parse", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "parse depends_on path", "relation": "depends_on", "source": "concept:parse", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "parse depends_on public", "relation": "depends_on", "source": "concept:parse", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept parse appears in image_renderer.py", "relation": "documents", "source": "concept:parse", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept parse appears in server.py", "relation": "documents", "source": "concept:parse", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept parse appears in tui.py", "relation": "documents", "source": "concept:parse", "target": "file:tui.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "path depends_on gopher2", "relation": "depends_on", "source": "concept:path", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "path depends_on public", "relation": "depends_on", "source": "concept:path", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "path depends_on server", "relation": "depends_on", "source": "concept:path", "target": "concept:server", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept path appears in client.py", "relation": "documents", "source": "concept:path", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept path appears in identity.py", "relation": "documents", "source": "concept:path", "target": "file:identity.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept path appears in image_renderer.py", "relation": "documents", "source": "concept:path", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept path appears in server.py", "relation": "documents", "source": "concept:path", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept path appears in tui.py", "relation": "documents", "source": "concept:path", "target": "file:tui.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept public appears in client.py", "relation": "documents", "source": "concept:public", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept public appears in identity.py", "relation": "documents", "source": "concept:public", "target": "file:identity.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept public appears in image_renderer.py", "relation": "documents", "source": "concept:public", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept public appears in server.py", "relation": "documents", "source": "concept:public", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "render depends_on gopher2", "relation": "depends_on", "source": "concept:render", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "render depends_on path", "relation": "depends_on", "source": "concept:render", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "render depends_on public", "relation": "depends_on", "source": "concept:render", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept render appears in image_renderer.py", "relation": "documents", "source": "concept:render", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept render appears in server.py", "relation": "documents", "source": "concept:render", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept render appears in tui.py", "relation": "documents", "source": "concept:render", "target": "file:tui.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept renderer appears in image_renderer.py", "relation": "documents", "source": "concept:renderer", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept renderer appears in server.py", "relation": "documents", "source": "concept:renderer", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept return appears in client.py", "relation": "documents", "source": "concept:return", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept return appears in image_renderer.py", "relation": "documents", "source": "concept:return", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept returns appears in client.py", "relation": "documents", "source": "concept:returns", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept returns appears in image_renderer.py", "relation": "documents", "source": "concept:returns", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "save depends_on gopher2", "relation": "depends_on", "source": "concept:save", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "save depends_on path", "relation": "depends_on", "source": "concept:save", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "save depends_on public", "relation": "depends_on", "source": "concept:save", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept save appears in client.py", "relation": "documents", "source": "concept:save", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept save appears in identity.py", "relation": "documents", "source": "concept:save", "target": "file:identity.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept save appears in tui.py", "relation": "documents", "source": "concept:save", "target": "file:tui.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "secure depends_on gopher2", "relation": "depends_on", "source": "concept:secure", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "secure depends_on path", "relation": "depends_on", "source": "concept:secure", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "secure depends_on public", "relation": "depends_on", "source": "concept:secure", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept secure appears in client.py", "relation": "documents", "source": "concept:secure", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept secure appears in server.py", "relation": "documents", "source": "concept:secure", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept secure appears in test_smoke.py", "relation": "documents", "source": "concept:secure", "target": "file:tests/test_smoke.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "selector depends_on gopher2", "relation": "depends_on", "source": "concept:selector", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "selector depends_on path", "relation": "depends_on", "source": "concept:selector", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "selector depends_on public", "relation": "depends_on", "source": "concept:selector", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "selector depends_on server", "relation": "depends_on", "source": "concept:selector", "target": "concept:server", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept selector appears in client.py", "relation": "documents", "source": "concept:selector", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept selector appears in server.py", "relation": "documents", "source": "concept:selector", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept selector appears in tui.py", "relation": "documents", "source": "concept:selector", "target": "file:tui.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept server appears in app.py", "relation": "documents", "source": "concept:server", "target": "file:app.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept server appears in client.py", "relation": "documents", "source": "concept:server", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept server appears in image_renderer.py", "relation": "documents", "source": "concept:server", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept server appears in install.sh", "relation": "documents", "source": "concept:server", "target": "file:install.sh", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept server appears in server.py", "relation": "documents", "source": "concept:server", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "session depends_on gopher2", "relation": "depends_on", "source": "concept:session", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "session depends_on path", "relation": "depends_on", "source": "concept:session", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "session depends_on public", "relation": "depends_on", "source": "concept:session", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept session appears in client.py", "relation": "documents", "source": "concept:session", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept session appears in server.py", "relation": "documents", "source": "concept:session", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept session appears in test_smoke.py", "relation": "documents", "source": "concept:session", "target": "file:tests/test_smoke.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "split depends_on gopher2", "relation": "depends_on", "source": "concept:split", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "split depends_on path", "relation": "depends_on", "source": "concept:split", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "split depends_on public", "relation": "depends_on", "source": "concept:split", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept split appears in client.py", "relation": "documents", "source": "concept:split", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept split appears in image_renderer.py", "relation": "documents", "source": "concept:split", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept split appears in server.py", "relation": "documents", "source": "concept:split", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept split appears in test_smoke.py", "relation": "documents", "source": "concept:split", "target": "file:tests/test_smoke.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept terminal appears in client.py", "relation": "documents", "source": "concept:terminal", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept terminal appears in image_renderer.py", "relation": "documents", "source": "concept:terminal", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept terminal appears in server.py", "relation": "documents", "source": "concept:terminal", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "trust depends_on gopher2", "relation": "depends_on", "source": "concept:trust", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "trust depends_on path", "relation": "depends_on", "source": "concept:trust", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "trust depends_on public", "relation": "depends_on", "source": "concept:trust", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "trust depends_on server", "relation": "depends_on", "source": "concept:trust", "target": "concept:server", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept trust appears in identity.py", "relation": "documents", "source": "concept:trust", "target": "file:identity.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept trust appears in test_smoke.py", "relation": "documents", "source": "concept:trust", "target": "file:tests/test_smoke.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept trust appears in tui.py", "relation": "documents", "source": "concept:trust", "target": "file:tui.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "verify depends_on gopher2", "relation": "depends_on", "source": "concept:verify", "target": "concept:gopher2", "weight": 0.6}
+{"confidence": "INFERRED", "description": "verify depends_on path", "relation": "depends_on", "source": "concept:verify", "target": "concept:path", "weight": 0.6}
+{"confidence": "INFERRED", "description": "verify depends_on public", "relation": "depends_on", "source": "concept:verify", "target": "concept:public", "weight": 0.6}
+{"confidence": "INFERRED", "description": "concept verify appears in identity.py", "relation": "documents", "source": "concept:verify", "target": "file:identity.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept verify appears in server.py", "relation": "documents", "source": "concept:verify", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept verify appears in test_smoke.py", "relation": "documents", "source": "concept:verify", "target": "file:tests/test_smoke.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept width appears in client.py", "relation": "documents", "source": "concept:width", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept width appears in image_renderer.py", "relation": "documents", "source": "concept:width", "target": "file:image_renderer.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept width appears in server.py", "relation": "documents", "source": "concept:width", "target": "file:server.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept x1f appears in client.py", "relation": "documents", "source": "concept:x1f", "target": "file:client.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept x1f appears in server.py", "relation": "documents", "source": "concept:x1f", "target": "file:server.py", "weight": 0.45}
+{"confidence": "EXTRACTED", "description": "ansi_widgets.py imports external math", "relation": "imports", "source": "file:ansi_widgets.py", "target": "ext:math", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "ansi_widgets.py imports external time", "relation": "imports", "source": "file:ansi_widgets.py", "target": "ext:time", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "ansi_widgets.py imports external typing", "relation": "imports", "source": "file:ansi_widgets.py", "target": "ext:typing", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "ansi_widgets.py defines function _clamp", "relation": "defines", "source": "file:ansi_widgets.py", "target": "sym:ansi_widgets.py::_clamp@6", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "ansi_widgets.py defines function _sanitize_key", "relation": "defines", "source": "file:ansi_widgets.py", "target": "sym:ansi_widgets.py::_sanitize_key@9", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "ansi_widgets.py defines function _sanitize_value", "relation": "defines", "source": "file:ansi_widgets.py", "target": "sym:ansi_widgets.py::_sanitize_value@14", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "ansi_widgets.py defines function ansi_time_theme", "relation": "defines", "source": "file:ansi_widgets.py", "target": "sym:ansi_widgets.py::ansi_time_theme@111", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "ansi_widgets.py defines function bar_chart", "relation": "defines", "source": "file:ansi_widgets.py", "target": "sym:ansi_widgets.py::bar_chart@20", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "ansi_widgets.py defines function bordered_panel", "relation": "defines", "source": "file:ansi_widgets.py", "target": "sym:ansi_widgets.py::bordered_panel@75", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "ansi_widgets.py defines function progress_bar", "relation": "defines", "source": "file:ansi_widgets.py", "target": "sym:ansi_widgets.py::progress_bar@101", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "app.py imports external os", "relation": "imports", "source": "file:app.py", "target": "ext:os", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "client.py imports external argparse", "relation": "imports", "source": "file:client.py", "target": "ext:argparse", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "client.py imports external base64", "relation": "imports", "source": "file:client.py", "target": "ext:base64", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "client.py imports external cryptography.exceptions", "relation": "imports", "source": "file:client.py", "target": "ext:cryptography.exceptions", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "client.py imports external cryptography.hazmat.primitives", "relation": "imports", "source": "file:client.py", "target": "ext:cryptography.hazmat.primitives", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "client.py imports external cryptography.hazmat.primitives.asymmetric", "relation": "imports", "source": "file:client.py", "target": "ext:cryptography.hazmat.primitives.asymmetric", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "client.py imports external cryptography.hazmat.primitives.ciphers.aead", "relation": "imports", "source": "file:client.py", "target": "ext:cryptography.hazmat.primitives.ciphers.aead", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "client.py imports external cryptography.hazmat.primitives.kdf.hkdf", "relation": "imports", "source": "file:client.py", "target": "ext:cryptography.hazmat.primitives.kdf.hkdf", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "client.py imports external json", "relation": "imports", "source": "file:client.py", "target": "ext:json", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "client.py imports external logging", "relation": "imports", "source": "file:client.py", "target": "ext:logging", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "client.py imports external os", "relation": "imports", "source": "file:client.py", "target": "ext:os", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "client.py imports external re", "relation": "imports", "source": "file:client.py", "target": "ext:re", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "client.py imports external shutil", "relation": "imports", "source": "file:client.py", "target": "ext:shutil", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "client.py imports external socket", "relation": "imports", "source": "file:client.py", "target": "ext:socket", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "client.py imports external sys", "relation": "imports", "source": "file:client.py", "target": "ext:sys", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "client.py imports external time", "relation": "imports", "source": "file:client.py", "target": "ext:time", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "client.py imports external urllib.parse", "relation": "imports", "source": "file:client.py", "target": "ext:urllib.parse", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "client.py imports identity.py", "relation": "resolved_imports", "source": "file:client.py", "target": "file:identity.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "client.py imports image_renderer.py", "relation": "resolved_imports", "source": "file:client.py", "target": "file:image_renderer.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "client.py defines class Gopher2Connection", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::Gopher2Connection@216", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines class SecureSession", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::SecureSession@26", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines method __init__", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::__init__@220", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines method __init__", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::__init__@34", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines method _fetch_once", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::_fetch_once@278", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines function _navigate", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::_navigate@543", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines method _open_socket", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::_open_socket@231", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines function _submit_form", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::_submit_form@553", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines function _term_width", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::_term_width@155", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines function browse", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::browse@569", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines function build_query", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::build_query@494", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines method close", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::close@319", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines method connect", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::connect@236", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines method decrypt", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::decrypt@87", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines function decrypt_response", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::decrypt_response@103", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines method derive_shared_key", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::derive_shared_key@56", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines function display_content", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::display_content@503", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines method encrypt", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::encrypt@77", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines function extract_forms", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::extract_forms@477", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines function extract_links", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::extract_links@467", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines method fetch", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::fetch@304", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines function fetch_frames", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::fetch_frames@329", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines function fetch_gopher2", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::fetch_gopher2@341", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines function forget_server_fingerprint", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::forget_server_fingerprint@141", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines function get_identity", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::get_identity@208", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines function get_known_hosts_path", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::get_known_hosts_path@119", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines method get_public_key_bytes", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::get_public_key_bytes@49", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines method get_public_key_fingerprint", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::get_public_key_fingerprint@40", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines function get_saved_fingerprint", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::get_saved_fingerprint@127", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines function main", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::main@669", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines function play_animation_if_needed", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::play_animation_if_needed@364", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines function recv_exact", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::recv_exact@163", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines function save_server_fingerprint", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::save_server_fingerprint@122", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "client.py defines function socks5_connect", "relation": "defines", "source": "file:client.py", "target": "sym:client.py::socks5_connect@173", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "identity.py imports external argparse", "relation": "imports", "source": "file:identity.py", "target": "ext:argparse", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "identity.py imports external cryptography.hazmat.primitives", "relation": "imports", "source": "file:identity.py", "target": "ext:cryptography.hazmat.primitives", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "identity.py imports external cryptography.hazmat.primitives.asymmetric", "relation": "imports", "source": "file:identity.py", "target": "ext:cryptography.hazmat.primitives.asymmetric", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "identity.py imports external json", "relation": "imports", "source": "file:identity.py", "target": "ext:json", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "identity.py imports external os", "relation": "imports", "source": "file:identity.py", "target": "ext:os", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "identity.py imports external sys", "relation": "imports", "source": "file:identity.py", "target": "ext:sys", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "identity.py imports external time", "relation": "imports", "source": "file:identity.py", "target": "ext:time", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "identity.py defines class Identity", "relation": "defines", "source": "file:identity.py", "target": "sym:identity.py::Identity@32", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "identity.py defines class TrustStore", "relation": "defines", "source": "file:identity.py", "target": "sym:identity.py::TrustStore@78", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "identity.py defines method __init__", "relation": "defines", "source": "file:identity.py", "target": "sym:identity.py::__init__@33", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "identity.py defines method __init__", "relation": "defines", "source": "file:identity.py", "target": "sym:identity.py::__init__@79", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "identity.py defines method _load", "relation": "defines", "source": "file:identity.py", "target": "sym:identity.py::_load@83", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "identity.py defines method _save", "relation": "defines", "source": "file:identity.py", "target": "sym:identity.py::_save@91", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "identity.py defines method attest", "relation": "defines", "source": "file:identity.py", "target": "sym:identity.py::attest@114", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "identity.py defines function fingerprint", "relation": "defines", "source": "file:identity.py", "target": "sym:identity.py::fingerprint@25", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "identity.py defines method fingerprint", "relation": "defines", "source": "file:identity.py", "target": "sym:identity.py::fingerprint@62", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "identity.py defines method get", "relation": "defines", "source": "file:identity.py", "target": "sym:identity.py::get@98", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "identity.py defines function gopher2_home", "relation": "defines", "source": "file:identity.py", "target": "sym:identity.py::gopher2_home@13", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "identity.py defines function identity_path", "relation": "defines", "source": "file:identity.py", "target": "sym:identity.py::identity_path@17", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "identity.py defines method load_or_create", "relation": "defines", "source": "file:identity.py", "target": "sym:identity.py::load_or_create@37", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "identity.py defines function main", "relation": "defines", "source": "file:identity.py", "target": "sym:identity.py::main@150", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "identity.py defines method public_hex", "relation": "defines", "source": "file:identity.py", "target": "sym:identity.py::public_hex@56", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "identity.py defines method score", "relation": "defines", "source": "file:identity.py", "target": "sym:identity.py::score@137", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "identity.py defines method set_level", "relation": "defines", "source": "file:identity.py", "target": "sym:identity.py::set_level@106", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "identity.py defines method sign", "relation": "defines", "source": "file:identity.py", "target": "sym:identity.py::sign@65", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "identity.py defines function trust_path", "relation": "defines", "source": "file:identity.py", "target": "sym:identity.py::trust_path@21", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "identity.py defines method verify", "relation": "defines", "source": "file:identity.py", "target": "sym:identity.py::verify@69", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "identity.py defines method verify_attestation", "relation": "defines", "source": "file:identity.py", "target": "sym:identity.py::verify_attestation@130", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "image_renderer.py imports external PIL", "relation": "imports", "source": "file:image_renderer.py", "target": "ext:PIL", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "image_renderer.py imports external functools", "relation": "imports", "source": "file:image_renderer.py", "target": "ext:functools", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "image_renderer.py imports external os", "relation": "imports", "source": "file:image_renderer.py", "target": "ext:os", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "image_renderer.py imports external re", "relation": "imports", "source": "file:image_renderer.py", "target": "ext:re", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "image_renderer.py imports external shutil", "relation": "imports", "source": "file:image_renderer.py", "target": "ext:shutil", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "image_renderer.py imports external typing", "relation": "imports", "source": "file:image_renderer.py", "target": "ext:typing", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "image_renderer.py defines function _composite", "relation": "defines", "source": "file:image_renderer.py", "target": "sym:image_renderer.py::_composite@55", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "image_renderer.py defines function _frame_to_halfblock", "relation": "defines", "source": "file:image_renderer.py", "target": "sym:image_renderer.py::_frame_to_halfblock@65", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "image_renderer.py defines function _render_cached", "relation": "defines", "source": "file:image_renderer.py", "target": "sym:image_renderer.py::_render_cached@99", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "image_renderer.py defines function parse_img_tag", "relation": "defines", "source": "file:image_renderer.py", "target": "sym:image_renderer.py::parse_img_tag@201", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "image_renderer.py defines function render_image", "relation": "defines", "source": "file:image_renderer.py", "target": "sym:image_renderer.py::render_image@132", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "image_renderer.py defines function resolve_public_path", "relation": "defines", "source": "file:image_renderer.py", "target": "sym:image_renderer.py::resolve_public_path@37", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "image_renderer.py defines function split_animation", "relation": "defines", "source": "file:image_renderer.py", "target": "sym:image_renderer.py::split_animation@154", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "image_renderer.py defines function split_inline_animation", "relation": "defines", "source": "file:image_renderer.py", "target": "sym:image_renderer.py::split_inline_animation@184", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "image_renderer.py defines function terminal_width", "relation": "defines", "source": "file:image_renderer.py", "target": "sym:image_renderer.py::terminal_width@32", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "install.sh defines function error", "relation": "defines", "source": "file:install.sh", "target": "sym:install.sh::error@13", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "install.sh defines function log", "relation": "defines", "source": "file:install.sh", "target": "sym:install.sh::log@9", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py imports external PIL", "relation": "imports", "source": "file:server.py", "target": "ext:PIL", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "server.py imports external cryptography.hazmat.primitives", "relation": "imports", "source": "file:server.py", "target": "ext:cryptography.hazmat.primitives", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "server.py imports external cryptography.hazmat.primitives.asymmetric", "relation": "imports", "source": "file:server.py", "target": "ext:cryptography.hazmat.primitives.asymmetric", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "server.py imports external cryptography.hazmat.primitives.ciphers.aead", "relation": "imports", "source": "file:server.py", "target": "ext:cryptography.hazmat.primitives.ciphers.aead", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "server.py imports external cryptography.hazmat.primitives.kdf.hkdf", "relation": "imports", "source": "file:server.py", "target": "ext:cryptography.hazmat.primitives.kdf.hkdf", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "server.py imports external datetime", "relation": "imports", "source": "file:server.py", "target": "ext:datetime", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "server.py imports external html", "relation": "imports", "source": "file:server.py", "target": "ext:html", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "server.py imports external io", "relation": "imports", "source": "file:server.py", "target": "ext:io", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "server.py imports external json", "relation": "imports", "source": "file:server.py", "target": "ext:json", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "server.py imports external logging", "relation": "imports", "source": "file:server.py", "target": "ext:logging", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "server.py imports external os", "relation": "imports", "source": "file:server.py", "target": "ext:os", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "server.py imports external re", "relation": "imports", "source": "file:server.py", "target": "ext:re", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "server.py imports external signal", "relation": "imports", "source": "file:server.py", "target": "ext:signal", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "server.py imports external socket", "relation": "imports", "source": "file:server.py", "target": "ext:socket", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "server.py imports external sys", "relation": "imports", "source": "file:server.py", "target": "ext:sys", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "server.py imports external threading", "relation": "imports", "source": "file:server.py", "target": "ext:threading", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "server.py imports external time", "relation": "imports", "source": "file:server.py", "target": "ext:time", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "server.py imports external urllib.parse", "relation": "imports", "source": "file:server.py", "target": "ext:urllib.parse", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "server.py imports ansi_widgets.py", "relation": "resolved_imports", "source": "file:server.py", "target": "file:ansi_widgets.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "server.py imports identity.py", "relation": "resolved_imports", "source": "file:server.py", "target": "file:identity.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "server.py imports image_renderer.py", "relation": "resolved_imports", "source": "file:server.py", "target": "file:image_renderer.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "server.py defines class SecureSession", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::SecureSession@30", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines method __init__", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::__init__@34", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function _a_repl", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::_a_repl@286", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function _link_repl", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::_link_repl@228", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function _render_gif_block", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::_render_gif_block@607", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function _render_img_block", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::_render_img_block@591", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function _replay_seen", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::_replay_seen@142", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function _serve_selector", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::_serve_selector@639", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function _server_key_path", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::_server_key_path@84", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function _solo_input", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::_solo_input@626", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines method decrypt", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::decrypt@72", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function deny", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::deny@182", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines method derive_shared_key", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::derive_shared_key@47", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines method encrypt", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::encrypt@64", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function escape_ansi", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::escape_ansi@224", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines method get_public_key_bytes", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::get_public_key_bytes@41", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function guestbook_add", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::guestbook_add@446", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function guestbook_load", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::guestbook_load@438", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function handle_client", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::handle_client@667", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function image_to_ansi", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::image_to_ansi@392", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function load_authorized_keys", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::load_authorized_keys@154", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function load_selectors", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::load_selectors@302", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function load_server_key", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::load_server_key@97", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function main", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::main@712", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function markdown_to_ansi", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::markdown_to_ansi@218", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function parse_query", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::parse_query@407", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function recv_exact", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::recv_exact@128", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function render_form_block", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::render_form_block@457", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function render_selector", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::render_selector@490", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function restricted_exec", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::restricted_exec@334", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function safe_print", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::safe_print@330", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function sanitize_text", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::sanitize_text@427", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function split_request", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::split_request@162", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function target", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::target@368", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "server.py defines function verify_auth", "relation": "defines", "source": "file:server.py", "target": "sym:server.py::verify_auth@176", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_smoke.py imports external os", "relation": "imports", "source": "file:tests/test_smoke.py", "target": "ext:os", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_smoke.py imports external sys", "relation": "imports", "source": "file:tests/test_smoke.py", "target": "ext:sys", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_smoke.py imports client.py", "relation": "resolved_imports", "source": "file:tests/test_smoke.py", "target": "file:client.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_smoke.py imports identity.py", "relation": "resolved_imports", "source": "file:tests/test_smoke.py", "target": "file:identity.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_smoke.py imports image_renderer.py", "relation": "resolved_imports", "source": "file:tests/test_smoke.py", "target": "file:image_renderer.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_smoke.py defines function test_identity_sign_verify", "relation": "defines", "source": "file:tests/test_smoke.py", "target": "sym:tests/test_smoke.py::test_identity_sign_verify@20", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_smoke.py defines function test_secure_session_roundtrip", "relation": "defines", "source": "file:tests/test_smoke.py", "target": "sym:tests/test_smoke.py::test_secure_session_roundtrip@11", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_smoke.py defines function test_split_inline_animation", "relation": "defines", "source": "file:tests/test_smoke.py", "target": "sym:tests/test_smoke.py::test_split_inline_animation@38", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_smoke.py defines function test_trust_attestation", "relation": "defines", "source": "file:tests/test_smoke.py", "target": "sym:tests/test_smoke.py::test_trust_attestation@28", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py imports external argparse", "relation": "imports", "source": "file:tui.py", "target": "ext:argparse", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "tui.py imports external functools", "relation": "imports", "source": "file:tui.py", "target": "ext:functools", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "tui.py imports external json", "relation": "imports", "source": "file:tui.py", "target": "ext:json", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "tui.py imports external os", "relation": "imports", "source": "file:tui.py", "target": "ext:os", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "tui.py imports external rich.text", "relation": "imports", "source": "file:tui.py", "target": "ext:rich.text", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "tui.py imports external textual", "relation": "imports", "source": "file:tui.py", "target": "ext:textual", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "tui.py imports external textual.binding", "relation": "imports", "source": "file:tui.py", "target": "ext:textual.binding", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "tui.py imports external textual.command", "relation": "imports", "source": "file:tui.py", "target": "ext:textual.command", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "tui.py imports external textual.containers", "relation": "imports", "source": "file:tui.py", "target": "ext:textual.containers", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "tui.py imports external textual.screen", "relation": "imports", "source": "file:tui.py", "target": "ext:textual.screen", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "tui.py imports external textual.widgets", "relation": "imports", "source": "file:tui.py", "target": "ext:textual.widgets", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "tui.py imports external threading", "relation": "imports", "source": "file:tui.py", "target": "ext:threading", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "tui.py imports external time", "relation": "imports", "source": "file:tui.py", "target": "ext:time", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "tui.py imports external urllib.parse", "relation": "imports", "source": "file:tui.py", "target": "ext:urllib.parse", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "tui.py imports app.py", "relation": "resolved_imports", "source": "file:tui.py", "target": "file:app.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "tui.py imports client.py", "relation": "resolved_imports", "source": "file:tui.py", "target": "file:client.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "tui.py imports identity.py", "relation": "resolved_imports", "source": "file:tui.py", "target": "file:identity.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "tui.py imports image_renderer.py", "relation": "resolved_imports", "source": "file:tui.py", "target": "file:image_renderer.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "tui.py defines class BookmarksScreen", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::BookmarksScreen@170", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines class FormScreen", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::FormScreen@133", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines class GopherCommands", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::GopherCommands@208", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines class GopherTUI", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::GopherTUI@232", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines class Page", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::Page@68", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines class TabState", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::TabState@82", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines class TrustScreen", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::TrustScreen@100", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method __init__", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::__init__@107", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method __init__", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::__init__@136", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method __init__", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::__init__@176", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method __init__", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::__init__@279", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method __init__", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::__init__@69", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method __init__", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::__init__@85", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _ask_trust", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_ask_trust@341", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _bookmark_result", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_bookmark_result@707", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _clean", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_clean@441", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _close_tab", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_close_tab@681", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _current_url", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_current_url@553", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _fetch", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_fetch@399", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _find_next", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_find_next@737", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _flush_digit_buffer", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_flush_digit_buffer@564", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _get_conn", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_get_conn@332", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _load_current", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_load_current@384", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _loaded", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_loaded@420", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _make_page", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_make_page@448", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _new_tab", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_new_tab@358", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _next_frame", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_next_frame@502", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _open_dest", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_open_dest@577", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _open_form", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_open_form@615", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _palette_close_tab", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_palette_close_tab@785", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _palette_new_tab", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_palette_new_tab@782", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _refresh_links", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_refresh_links@524", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _render_page", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_render_page@469", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _set_content", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_set_content@486", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _set_status", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_set_status@533", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _show_frame", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_show_frame@508", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _show_tab", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_show_tab@377", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _start_animation", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_start_animation@495", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method _stop_animation", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::_stop_animation@518", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method action_back", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::action_back@648", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method action_bookmark", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::action_bookmark@690", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method action_bookmarks", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::action_bookmarks@703", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method action_cancel", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::action_cancel@166", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method action_close", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::action_close@204", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method action_close_tab", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::action_close_tab@678", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method action_copy_url", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::action_copy_url@758", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method action_delete", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::action_delete@198", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method action_download", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::action_download@720", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method action_focus_url", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::action_focus_url@643", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method action_forward", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::action_forward@658", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method action_goto_digit", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::action_goto_digit@557", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method action_new_tab", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::action_new_tab@675", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method action_reject", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::action_reject@129", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method action_reload", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::action_reload@668", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method action_search", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::action_search@732", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method action_toggle_theme", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::action_toggle_theme@765", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method action_trust", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::action_trust@126", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines function bookmarks_path", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::bookmarks_path@49", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method compose", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::compose@113", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method compose", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::compose@140", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method compose", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::compose@180", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method compose", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::compose@302", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method discover", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::discover@222", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines function done", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::done@346", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines function done", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::done@616", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines function load_bookmarks", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::load_bookmarks@53", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines function main", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::main@789", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method navigate", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::navigate@585", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method on_button_pressed", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::on_button_pressed@123", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method on_button_pressed", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::on_button_pressed@152", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method on_button_pressed", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::on_button_pressed@190", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method on_input_submitted", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::on_input_submitted@623", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method on_list_view_selected", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::on_list_view_selected@193", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method on_list_view_selected", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::on_list_view_selected@604", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method on_mount", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::on_mount@320", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method on_tabs_tab_activated", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::on_tabs_tab_activated@368", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method on_unmount", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::on_unmount@325", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method open_bookmark", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::open_bookmark@600", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method palette_actions", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::palette_actions@772", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines function parse_url", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::parse_url@38", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines function save_bookmarks", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::save_bookmarks@62", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method search", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::search@209", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines method selector", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::selector@96", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "tui.py defines function show", "relation": "defines", "source": "file:tui.py", "target": "sym:tui.py::show@345", "weight": 0.7}
+{"confidence": "INFERRED", "description": "bar_chart calls _sanitize_key", "relation": "calls", "source": "sym:ansi_widgets.py::bar_chart@20", "target": "sym:ansi_widgets.py::_sanitize_key@9", "weight": 1.0}
+{"confidence": "INFERRED", "description": "bar_chart calls _sanitize_value", "relation": "calls", "source": "sym:ansi_widgets.py::bar_chart@20", "target": "sym:ansi_widgets.py::_sanitize_value@14", "weight": 1.0}
+{"confidence": "INFERRED", "description": "bordered_panel calls get", "relation": "calls", "source": "sym:ansi_widgets.py::bordered_panel@75", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "progress_bar calls _clamp", "relation": "calls", "source": "sym:ansi_widgets.py::progress_bar@101", "target": "sym:ansi_widgets.py::_clamp@6", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_fetch_once calls decrypt", "relation": "calls", "source": "sym:client.py::_fetch_once@278", "target": "sym:client.py::decrypt@87", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_fetch_once calls encrypt", "relation": "calls", "source": "sym:client.py::_fetch_once@278", "target": "sym:client.py::encrypt@77", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_fetch_once calls get_identity", "relation": "calls", "source": "sym:client.py::_fetch_once@278", "target": "sym:client.py::get_identity@208", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_fetch_once calls recv_exact", "relation": "calls", "source": "sym:client.py::_fetch_once@278", "target": "sym:client.py::recv_exact@163", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_fetch_once calls sign", "relation": "calls", "source": "sym:client.py::_fetch_once@278", "target": "sym:identity.py::sign@65", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_open_socket calls socks5_connect", "relation": "calls", "source": "sym:client.py::_open_socket@231", "target": "sym:client.py::socks5_connect@173", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_submit_form calls get", "relation": "calls", "source": "sym:client.py::_submit_form@553", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "browse calls _navigate", "relation": "calls", "source": "sym:client.py::browse@569", "target": "sym:client.py::_navigate@543", "weight": 1.0}
+{"confidence": "INFERRED", "description": "browse calls _submit_form", "relation": "calls", "source": "sym:client.py::browse@569", "target": "sym:client.py::_submit_form@553", "weight": 1.0}
+{"confidence": "INFERRED", "description": "browse calls build_query", "relation": "calls", "source": "sym:client.py::browse@569", "target": "sym:client.py::build_query@494", "weight": 1.0}
+{"confidence": "INFERRED", "description": "browse calls display_content", "relation": "calls", "source": "sym:client.py::browse@569", "target": "sym:client.py::display_content@503", "weight": 1.0}
+{"confidence": "INFERRED", "description": "browse calls fetch_gopher2", "relation": "calls", "source": "sym:client.py::browse@569", "target": "sym:client.py::fetch_gopher2@341", "weight": 1.0}
+{"confidence": "INFERRED", "description": "browse calls play_animation_if_needed", "relation": "calls", "source": "sym:client.py::browse@569", "target": "sym:client.py::play_animation_if_needed@364", "weight": 1.0}
+{"confidence": "INFERRED", "description": "browse calls get", "relation": "calls", "source": "sym:client.py::browse@569", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "connect calls SecureSession", "relation": "calls", "source": "sym:client.py::connect@236", "target": "sym:client.py::SecureSession@26", "weight": 1.0}
+{"confidence": "INFERRED", "description": "connect calls _open_socket", "relation": "calls", "source": "sym:client.py::connect@236", "target": "sym:client.py::_open_socket@231", "weight": 1.0}
+{"confidence": "INFERRED", "description": "connect calls close", "relation": "calls", "source": "sym:client.py::connect@236", "target": "sym:client.py::close@319", "weight": 1.0}
+{"confidence": "INFERRED", "description": "connect calls derive_shared_key", "relation": "calls", "source": "sym:client.py::connect@236", "target": "sym:client.py::derive_shared_key@56", "weight": 1.0}
+{"confidence": "INFERRED", "description": "connect calls get_public_key_bytes", "relation": "calls", "source": "sym:client.py::connect@236", "target": "sym:client.py::get_public_key_bytes@49", "weight": 1.0}
+{"confidence": "INFERRED", "description": "connect calls get_saved_fingerprint", "relation": "calls", "source": "sym:client.py::connect@236", "target": "sym:client.py::get_saved_fingerprint@127", "weight": 1.0}
+{"confidence": "INFERRED", "description": "connect calls recv_exact", "relation": "calls", "source": "sym:client.py::connect@236", "target": "sym:client.py::recv_exact@163", "weight": 1.0}
+{"confidence": "INFERRED", "description": "connect calls save_server_fingerprint", "relation": "calls", "source": "sym:client.py::connect@236", "target": "sym:client.py::save_server_fingerprint@122", "weight": 1.0}
+{"confidence": "INFERRED", "description": "decrypt_response calls decrypt", "relation": "calls", "source": "sym:client.py::decrypt_response@103", "target": "sym:client.py::decrypt@87", "weight": 1.0}
+{"confidence": "INFERRED", "description": "display_content calls extract_forms", "relation": "calls", "source": "sym:client.py::display_content@503", "target": "sym:client.py::extract_forms@477", "weight": 1.0}
+{"confidence": "INFERRED", "description": "display_content calls extract_links", "relation": "calls", "source": "sym:client.py::display_content@503", "target": "sym:client.py::extract_links@467", "weight": 1.0}
+{"confidence": "INFERRED", "description": "display_content calls split_animation", "relation": "calls", "source": "sym:client.py::display_content@503", "target": "sym:image_renderer.py::split_animation@154", "weight": 1.0}
+{"confidence": "INFERRED", "description": "extract_forms calls get", "relation": "calls", "source": "sym:client.py::extract_forms@477", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "fetch calls _fetch_once", "relation": "calls", "source": "sym:client.py::fetch@304", "target": "sym:client.py::_fetch_once@278", "weight": 1.0}
+{"confidence": "INFERRED", "description": "fetch calls close", "relation": "calls", "source": "sym:client.py::fetch@304", "target": "sym:client.py::close@319", "weight": 1.0}
+{"confidence": "INFERRED", "description": "fetch calls connect", "relation": "calls", "source": "sym:client.py::fetch@304", "target": "sym:client.py::connect@236", "weight": 1.0}
+{"confidence": "INFERRED", "description": "fetch_frames calls fetch", "relation": "calls", "source": "sym:client.py::fetch_frames@329", "target": "sym:client.py::fetch@304", "weight": 1.0}
+{"confidence": "INFERRED", "description": "fetch_gopher2 calls Gopher2Connection", "relation": "calls", "source": "sym:client.py::fetch_gopher2@341", "target": "sym:client.py::Gopher2Connection@216", "weight": 1.0}
+{"confidence": "INFERRED", "description": "fetch_gopher2 calls _term_width", "relation": "calls", "source": "sym:client.py::fetch_gopher2@341", "target": "sym:client.py::_term_width@155", "weight": 1.0}
+{"confidence": "INFERRED", "description": "fetch_gopher2 calls fetch", "relation": "calls", "source": "sym:client.py::fetch_gopher2@341", "target": "sym:client.py::fetch@304", "weight": 1.0}
+{"confidence": "INFERRED", "description": "forget_server_fingerprint calls get_known_hosts_path", "relation": "calls", "source": "sym:client.py::forget_server_fingerprint@141", "target": "sym:client.py::get_known_hosts_path@119", "weight": 1.0}
+{"confidence": "INFERRED", "description": "get_identity calls load_or_create", "relation": "calls", "source": "sym:client.py::get_identity@208", "target": "sym:identity.py::load_or_create@37", "weight": 1.0}
+{"confidence": "INFERRED", "description": "get_known_hosts_path calls gopher2_home", "relation": "calls", "source": "sym:client.py::get_known_hosts_path@119", "target": "sym:identity.py::gopher2_home@13", "weight": 1.0}
+{"confidence": "INFERRED", "description": "get_public_key_fingerprint calls get_public_key_bytes", "relation": "calls", "source": "sym:client.py::get_public_key_fingerprint@40", "target": "sym:client.py::get_public_key_bytes@49", "weight": 1.0}
+{"confidence": "INFERRED", "description": "get_saved_fingerprint calls get_known_hosts_path", "relation": "calls", "source": "sym:client.py::get_saved_fingerprint@127", "target": "sym:client.py::get_known_hosts_path@119", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls browse", "relation": "calls", "source": "sym:client.py::main@669", "target": "sym:client.py::browse@569", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls display_content", "relation": "calls", "source": "sym:client.py::main@669", "target": "sym:client.py::display_content@503", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls fetch_gopher2", "relation": "calls", "source": "sym:client.py::main@669", "target": "sym:client.py::fetch_gopher2@341", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls forget_server_fingerprint", "relation": "calls", "source": "sym:client.py::main@669", "target": "sym:client.py::forget_server_fingerprint@141", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls play_animation_if_needed", "relation": "calls", "source": "sym:client.py::main@669", "target": "sym:client.py::play_animation_if_needed@364", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls error", "relation": "calls", "source": "sym:client.py::main@669", "target": "sym:install.sh::error@13", "weight": 1.0}
+{"confidence": "INFERRED", "description": "play_animation_if_needed calls SecureSession", "relation": "calls", "source": "sym:client.py::play_animation_if_needed@364", "target": "sym:client.py::SecureSession@26", "weight": 1.0}
+{"confidence": "INFERRED", "description": "play_animation_if_needed calls decrypt", "relation": "calls", "source": "sym:client.py::play_animation_if_needed@364", "target": "sym:client.py::decrypt@87", "weight": 1.0}
+{"confidence": "INFERRED", "description": "play_animation_if_needed calls derive_shared_key", "relation": "calls", "source": "sym:client.py::play_animation_if_needed@364", "target": "sym:client.py::derive_shared_key@56", "weight": 1.0}
+{"confidence": "INFERRED", "description": "play_animation_if_needed calls encrypt", "relation": "calls", "source": "sym:client.py::play_animation_if_needed@364", "target": "sym:client.py::encrypt@77", "weight": 1.0}
+{"confidence": "INFERRED", "description": "play_animation_if_needed calls get_public_key_bytes", "relation": "calls", "source": "sym:client.py::play_animation_if_needed@364", "target": "sym:client.py::get_public_key_bytes@49", "weight": 1.0}
+{"confidence": "INFERRED", "description": "play_animation_if_needed calls get_saved_fingerprint", "relation": "calls", "source": "sym:client.py::play_animation_if_needed@364", "target": "sym:client.py::get_saved_fingerprint@127", "weight": 1.0}
+{"confidence": "INFERRED", "description": "save_server_fingerprint calls get_known_hosts_path", "relation": "calls", "source": "sym:client.py::save_server_fingerprint@122", "target": "sym:client.py::get_known_hosts_path@119", "weight": 1.0}
+{"confidence": "INFERRED", "description": "socks5_connect calls close", "relation": "calls", "source": "sym:client.py::socks5_connect@173", "target": "sym:client.py::close@319", "weight": 1.0}
+{"confidence": "INFERRED", "description": "socks5_connect calls recv_exact", "relation": "calls", "source": "sym:client.py::socks5_connect@173", "target": "sym:client.py::recv_exact@163", "weight": 1.0}
+{"confidence": "INFERRED", "description": "__init__ calls _load", "relation": "calls", "source": "sym:identity.py::__init__@33", "target": "sym:identity.py::_load@83", "weight": 1.0}
+{"confidence": "INFERRED", "description": "__init__ calls trust_path", "relation": "calls", "source": "sym:identity.py::__init__@33", "target": "sym:identity.py::trust_path@21", "weight": 1.0}
+{"confidence": "INFERRED", "description": "attest calls _save", "relation": "calls", "source": "sym:identity.py::attest@114", "target": "sym:identity.py::_save@91", "weight": 1.0}
+{"confidence": "INFERRED", "description": "attest calls get", "relation": "calls", "source": "sym:identity.py::attest@114", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "attest calls sign", "relation": "calls", "source": "sym:identity.py::attest@114", "target": "sym:identity.py::sign@65", "weight": 1.0}
+{"confidence": "INFERRED", "description": "gopher2_home calls get", "relation": "calls", "source": "sym:identity.py::gopher2_home@13", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "identity_path calls gopher2_home", "relation": "calls", "source": "sym:identity.py::identity_path@17", "target": "sym:identity.py::gopher2_home@13", "weight": 1.0}
+{"confidence": "INFERRED", "description": "load_or_create calls identity_path", "relation": "calls", "source": "sym:identity.py::load_or_create@37", "target": "sym:identity.py::identity_path@17", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls TrustStore", "relation": "calls", "source": "sym:identity.py::main@150", "target": "sym:identity.py::TrustStore@78", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls attest", "relation": "calls", "source": "sym:identity.py::main@150", "target": "sym:identity.py::attest@114", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls get", "relation": "calls", "source": "sym:identity.py::main@150", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls gopher2_home", "relation": "calls", "source": "sym:identity.py::main@150", "target": "sym:identity.py::gopher2_home@13", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls load_or_create", "relation": "calls", "source": "sym:identity.py::main@150", "target": "sym:identity.py::load_or_create@37", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls score", "relation": "calls", "source": "sym:identity.py::main@150", "target": "sym:identity.py::score@137", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls set_level", "relation": "calls", "source": "sym:identity.py::main@150", "target": "sym:identity.py::set_level@106", "weight": 1.0}
+{"confidence": "INFERRED", "description": "score calls get", "relation": "calls", "source": "sym:identity.py::score@137", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "score calls verify_attestation", "relation": "calls", "source": "sym:identity.py::score@137", "target": "sym:identity.py::verify_attestation@130", "weight": 1.0}
+{"confidence": "INFERRED", "description": "set_level calls _save", "relation": "calls", "source": "sym:identity.py::set_level@106", "target": "sym:identity.py::_save@91", "weight": 1.0}
+{"confidence": "INFERRED", "description": "set_level calls get", "relation": "calls", "source": "sym:identity.py::set_level@106", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "trust_path calls gopher2_home", "relation": "calls", "source": "sym:identity.py::trust_path@21", "target": "sym:identity.py::gopher2_home@13", "weight": 1.0}
+{"confidence": "INFERRED", "description": "verify_attestation calls verify", "relation": "calls", "source": "sym:identity.py::verify_attestation@130", "target": "sym:identity.py::verify@69", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_render_cached calls get", "relation": "calls", "source": "sym:image_renderer.py::_render_cached@99", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_render_cached calls _composite", "relation": "calls", "source": "sym:image_renderer.py::_render_cached@99", "target": "sym:image_renderer.py::_composite@55", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_render_cached calls _frame_to_halfblock", "relation": "calls", "source": "sym:image_renderer.py::_render_cached@99", "target": "sym:image_renderer.py::_frame_to_halfblock@65", "weight": 1.0}
+{"confidence": "INFERRED", "description": "parse_img_tag calls search", "relation": "calls", "source": "sym:image_renderer.py::parse_img_tag@201", "target": "sym:tui.py::search@209", "weight": 1.0}
+{"confidence": "INFERRED", "description": "render_image calls _render_cached", "relation": "calls", "source": "sym:image_renderer.py::render_image@132", "target": "sym:image_renderer.py::_render_cached@99", "weight": 1.0}
+{"confidence": "INFERRED", "description": "render_image calls resolve_public_path", "relation": "calls", "source": "sym:image_renderer.py::render_image@132", "target": "sym:image_renderer.py::resolve_public_path@37", "weight": 1.0}
+{"confidence": "INFERRED", "description": "render_image calls terminal_width", "relation": "calls", "source": "sym:image_renderer.py::render_image@132", "target": "sym:image_renderer.py::terminal_width@32", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_render_gif_block calls parse_img_tag", "relation": "calls", "source": "sym:server.py::_render_gif_block@607", "target": "sym:image_renderer.py::parse_img_tag@201", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_render_gif_block calls render_image", "relation": "calls", "source": "sym:server.py::_render_gif_block@607", "target": "sym:image_renderer.py::render_image@132", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_render_gif_block calls image_to_ansi", "relation": "calls", "source": "sym:server.py::_render_gif_block@607", "target": "sym:server.py::image_to_ansi@392", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_render_img_block calls parse_img_tag", "relation": "calls", "source": "sym:server.py::_render_img_block@591", "target": "sym:image_renderer.py::parse_img_tag@201", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_render_img_block calls render_image", "relation": "calls", "source": "sym:server.py::_render_img_block@591", "target": "sym:image_renderer.py::render_image@132", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_render_img_block calls image_to_ansi", "relation": "calls", "source": "sym:server.py::_render_img_block@591", "target": "sym:server.py::image_to_ansi@392", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_serve_selector calls get", "relation": "calls", "source": "sym:server.py::_serve_selector@639", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_serve_selector calls encrypt", "relation": "calls", "source": "sym:server.py::_serve_selector@639", "target": "sym:server.py::encrypt@64", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_serve_selector calls render_selector", "relation": "calls", "source": "sym:server.py::_serve_selector@639", "target": "sym:server.py::render_selector@490", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_serve_selector calls split_request", "relation": "calls", "source": "sym:server.py::_serve_selector@639", "target": "sym:server.py::split_request@162", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_serve_selector calls verify_auth", "relation": "calls", "source": "sym:server.py::_serve_selector@639", "target": "sym:server.py::verify_auth@176", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_server_key_path calls get", "relation": "calls", "source": "sym:server.py::_server_key_path@84", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_server_key_path calls gopher2_home", "relation": "calls", "source": "sym:server.py::_server_key_path@84", "target": "sym:identity.py::gopher2_home@13", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_solo_input calls render_form_block", "relation": "calls", "source": "sym:server.py::_solo_input@626", "target": "sym:server.py::render_form_block@457", "weight": 1.0}
+{"confidence": "INFERRED", "description": "guestbook_add calls guestbook_load", "relation": "calls", "source": "sym:server.py::guestbook_add@446", "target": "sym:server.py::guestbook_load@438", "weight": 1.0}
+{"confidence": "INFERRED", "description": "guestbook_add calls sanitize_text", "relation": "calls", "source": "sym:server.py::guestbook_add@446", "target": "sym:server.py::sanitize_text@427", "weight": 1.0}
+{"confidence": "INFERRED", "description": "handle_client calls close", "relation": "calls", "source": "sym:server.py::handle_client@667", "target": "sym:client.py::close@319", "weight": 1.0}
+{"confidence": "INFERRED", "description": "handle_client calls error", "relation": "calls", "source": "sym:server.py::handle_client@667", "target": "sym:install.sh::error@13", "weight": 1.0}
+{"confidence": "INFERRED", "description": "handle_client calls SecureSession", "relation": "calls", "source": "sym:server.py::handle_client@667", "target": "sym:server.py::SecureSession@30", "weight": 1.0}
+{"confidence": "INFERRED", "description": "handle_client calls _serve_selector", "relation": "calls", "source": "sym:server.py::handle_client@667", "target": "sym:server.py::_serve_selector@639", "weight": 1.0}
+{"confidence": "INFERRED", "description": "handle_client calls decrypt", "relation": "calls", "source": "sym:server.py::handle_client@667", "target": "sym:server.py::decrypt@72", "weight": 1.0}
+{"confidence": "INFERRED", "description": "handle_client calls derive_shared_key", "relation": "calls", "source": "sym:server.py::handle_client@667", "target": "sym:server.py::derive_shared_key@47", "weight": 1.0}
+{"confidence": "INFERRED", "description": "handle_client calls get_public_key_bytes", "relation": "calls", "source": "sym:server.py::handle_client@667", "target": "sym:server.py::get_public_key_bytes@41", "weight": 1.0}
+{"confidence": "INFERRED", "description": "handle_client calls load_server_key", "relation": "calls", "source": "sym:server.py::handle_client@667", "target": "sym:server.py::load_server_key@97", "weight": 1.0}
+{"confidence": "INFERRED", "description": "handle_client calls recv_exact", "relation": "calls", "source": "sym:server.py::handle_client@667", "target": "sym:server.py::recv_exact@128", "weight": 1.0}
+{"confidence": "INFERRED", "description": "image_to_ansi calls render_image", "relation": "calls", "source": "sym:server.py::image_to_ansi@392", "target": "sym:image_renderer.py::render_image@132", "weight": 1.0}
+{"confidence": "INFERRED", "description": "load_server_key calls _server_key_path", "relation": "calls", "source": "sym:server.py::load_server_key@97", "target": "sym:server.py::_server_key_path@84", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls close", "relation": "calls", "source": "sym:server.py::main@712", "target": "sym:client.py::close@319", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls load_selectors", "relation": "calls", "source": "sym:server.py::main@712", "target": "sym:server.py::load_selectors@302", "weight": 1.0}
+{"confidence": "INFERRED", "description": "markdown_to_ansi calls get", "relation": "calls", "source": "sym:server.py::markdown_to_ansi@218", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "markdown_to_ansi calls escape_ansi", "relation": "calls", "source": "sym:server.py::markdown_to_ansi@218", "target": "sym:server.py::escape_ansi@224", "weight": 1.0}
+{"confidence": "INFERRED", "description": "render_form_block calls sanitize_text", "relation": "calls", "source": "sym:server.py::render_form_block@457", "target": "sym:server.py::sanitize_text@427", "weight": 1.0}
+{"confidence": "INFERRED", "description": "render_selector calls get", "relation": "calls", "source": "sym:server.py::render_selector@490", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "render_selector calls parse_img_tag", "relation": "calls", "source": "sym:server.py::render_selector@490", "target": "sym:image_renderer.py::parse_img_tag@201", "weight": 1.0}
+{"confidence": "INFERRED", "description": "render_selector calls render_image", "relation": "calls", "source": "sym:server.py::render_selector@490", "target": "sym:image_renderer.py::render_image@132", "weight": 1.0}
+{"confidence": "INFERRED", "description": "render_selector calls _render_img_block", "relation": "calls", "source": "sym:server.py::render_selector@490", "target": "sym:server.py::_render_img_block@591", "weight": 1.0}
+{"confidence": "INFERRED", "description": "render_selector calls guestbook_add", "relation": "calls", "source": "sym:server.py::render_selector@490", "target": "sym:server.py::guestbook_add@446", "weight": 1.0}
+{"confidence": "INFERRED", "description": "render_selector calls guestbook_load", "relation": "calls", "source": "sym:server.py::render_selector@490", "target": "sym:server.py::guestbook_load@438", "weight": 1.0}
+{"confidence": "INFERRED", "description": "render_selector calls image_to_ansi", "relation": "calls", "source": "sym:server.py::render_selector@490", "target": "sym:server.py::image_to_ansi@392", "weight": 1.0}
+{"confidence": "INFERRED", "description": "render_selector calls markdown_to_ansi", "relation": "calls", "source": "sym:server.py::render_selector@490", "target": "sym:server.py::markdown_to_ansi@218", "weight": 1.0}
+{"confidence": "INFERRED", "description": "render_selector calls parse_query", "relation": "calls", "source": "sym:server.py::render_selector@490", "target": "sym:server.py::parse_query@407", "weight": 1.0}
+{"confidence": "INFERRED", "description": "render_selector calls render_form_block", "relation": "calls", "source": "sym:server.py::render_selector@490", "target": "sym:server.py::render_form_block@457", "weight": 1.0}
+{"confidence": "INFERRED", "description": "render_selector calls restricted_exec", "relation": "calls", "source": "sym:server.py::render_selector@490", "target": "sym:server.py::restricted_exec@334", "weight": 1.0}
+{"confidence": "INFERRED", "description": "render_selector calls sanitize_text", "relation": "calls", "source": "sym:server.py::render_selector@490", "target": "sym:server.py::sanitize_text@427", "weight": 1.0}
+{"confidence": "INFERRED", "description": "verify_auth calls get", "relation": "calls", "source": "sym:server.py::verify_auth@176", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "verify_auth calls verify", "relation": "calls", "source": "sym:server.py::verify_auth@176", "target": "sym:identity.py::verify@69", "weight": 1.0}
+{"confidence": "INFERRED", "description": "verify_auth calls _replay_seen", "relation": "calls", "source": "sym:server.py::verify_auth@176", "target": "sym:server.py::_replay_seen@142", "weight": 1.0}
+{"confidence": "INFERRED", "description": "verify_auth calls deny", "relation": "calls", "source": "sym:server.py::verify_auth@176", "target": "sym:server.py::deny@182", "weight": 1.0}
+{"confidence": "INFERRED", "description": "verify_auth calls load_authorized_keys", "relation": "calls", "source": "sym:server.py::verify_auth@176", "target": "sym:server.py::load_authorized_keys@154", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_identity_sign_verify calls load_or_create", "relation": "calls", "source": "sym:tests/test_smoke.py::test_identity_sign_verify@20", "target": "sym:identity.py::load_or_create@37", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_identity_sign_verify calls sign", "relation": "calls", "source": "sym:tests/test_smoke.py::test_identity_sign_verify@20", "target": "sym:identity.py::sign@65", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_identity_sign_verify calls verify", "relation": "calls", "source": "sym:tests/test_smoke.py::test_identity_sign_verify@20", "target": "sym:identity.py::verify@69", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_split_inline_animation calls split_inline_animation", "relation": "calls", "source": "sym:tests/test_smoke.py::test_split_inline_animation@38", "target": "sym:image_renderer.py::split_inline_animation@184", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_trust_attestation calls TrustStore", "relation": "calls", "source": "sym:tests/test_smoke.py::test_trust_attestation@28", "target": "sym:identity.py::TrustStore@78", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_trust_attestation calls attest", "relation": "calls", "source": "sym:tests/test_smoke.py::test_trust_attestation@28", "target": "sym:identity.py::attest@114", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_trust_attestation calls load_or_create", "relation": "calls", "source": "sym:tests/test_smoke.py::test_trust_attestation@28", "target": "sym:identity.py::load_or_create@37", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_trust_attestation calls score", "relation": "calls", "source": "sym:tests/test_smoke.py::test_trust_attestation@28", "target": "sym:identity.py::score@137", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_trust_attestation calls set_level", "relation": "calls", "source": "sym:tests/test_smoke.py::test_trust_attestation@28", "target": "sym:identity.py::set_level@106", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_trust_attestation calls verify_attestation", "relation": "calls", "source": "sym:tests/test_smoke.py::test_trust_attestation@28", "target": "sym:identity.py::verify_attestation@130", "weight": 1.0}
+{"confidence": "INFERRED", "description": "__init__ calls TrustStore", "relation": "calls", "source": "sym:tui.py::__init__@69", "target": "sym:identity.py::TrustStore@78", "weight": 1.0}
+{"confidence": "INFERRED", "description": "__init__ calls load_bookmarks", "relation": "calls", "source": "sym:tui.py::__init__@69", "target": "sym:tui.py::load_bookmarks@53", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_ask_trust calls get", "relation": "calls", "source": "sym:tui.py::_ask_trust@341", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_ask_trust calls TrustScreen", "relation": "calls", "source": "sym:tui.py::_ask_trust@341", "target": "sym:tui.py::TrustScreen@100", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_bookmark_result calls open_bookmark", "relation": "calls", "source": "sym:tui.py::_bookmark_result@707", "target": "sym:tui.py::open_bookmark@600", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_bookmark_result calls save_bookmarks", "relation": "calls", "source": "sym:tui.py::_bookmark_result@707", "target": "sym:tui.py::save_bookmarks@62", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_clean calls extract_forms", "relation": "calls", "source": "sym:tui.py::_clean@441", "target": "sym:client.py::extract_forms@477", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_clean calls extract_links", "relation": "calls", "source": "sym:tui.py::_clean@441", "target": "sym:client.py::extract_links@467", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_fetch calls fetch", "relation": "calls", "source": "sym:tui.py::_fetch@399", "target": "sym:client.py::fetch@304", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_fetch calls fetch_frames", "relation": "calls", "source": "sym:tui.py::_fetch@399", "target": "sym:client.py::fetch_frames@329", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_fetch calls _get_conn", "relation": "calls", "source": "sym:tui.py::_fetch@399", "target": "sym:tui.py::_get_conn@332", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_find_next calls _set_status", "relation": "calls", "source": "sym:tui.py::_find_next@737", "target": "sym:tui.py::_set_status@533", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_flush_digit_buffer calls _current_url", "relation": "calls", "source": "sym:tui.py::_flush_digit_buffer@564", "target": "sym:tui.py::_current_url@553", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_flush_digit_buffer calls _open_dest", "relation": "calls", "source": "sym:tui.py::_flush_digit_buffer@564", "target": "sym:tui.py::_open_dest@577", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_flush_digit_buffer calls _set_status", "relation": "calls", "source": "sym:tui.py::_flush_digit_buffer@564", "target": "sym:tui.py::_set_status@533", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_get_conn calls Gopher2Connection", "relation": "calls", "source": "sym:tui.py::_get_conn@332", "target": "sym:client.py::Gopher2Connection@216", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_load_current calls _fetch", "relation": "calls", "source": "sym:tui.py::_load_current@384", "target": "sym:tui.py::_fetch@399", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_load_current calls _set_status", "relation": "calls", "source": "sym:tui.py::_load_current@384", "target": "sym:tui.py::_set_status@533", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_load_current calls _stop_animation", "relation": "calls", "source": "sym:tui.py::_load_current@384", "target": "sym:tui.py::_stop_animation@518", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_loaded calls _make_page", "relation": "calls", "source": "sym:tui.py::_loaded@420", "target": "sym:tui.py::_make_page@448", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_loaded calls _refresh_links", "relation": "calls", "source": "sym:tui.py::_loaded@420", "target": "sym:tui.py::_refresh_links@524", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_loaded calls _render_page", "relation": "calls", "source": "sym:tui.py::_loaded@420", "target": "sym:tui.py::_render_page@469", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_loaded calls _set_status", "relation": "calls", "source": "sym:tui.py::_loaded@420", "target": "sym:tui.py::_set_status@533", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_loaded calls _stop_animation", "relation": "calls", "source": "sym:tui.py::_loaded@420", "target": "sym:tui.py::_stop_animation@518", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_make_page calls split_animation", "relation": "calls", "source": "sym:tui.py::_make_page@448", "target": "sym:image_renderer.py::split_animation@154", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_make_page calls split_inline_animation", "relation": "calls", "source": "sym:tui.py::_make_page@448", "target": "sym:image_renderer.py::split_inline_animation@184", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_make_page calls Page", "relation": "calls", "source": "sym:tui.py::_make_page@448", "target": "sym:tui.py::Page@68", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_make_page calls _clean", "relation": "calls", "source": "sym:tui.py::_make_page@448", "target": "sym:tui.py::_clean@441", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_new_tab calls TabState", "relation": "calls", "source": "sym:tui.py::_new_tab@358", "target": "sym:tui.py::TabState@82", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_new_tab calls parse_url", "relation": "calls", "source": "sym:tui.py::_new_tab@358", "target": "sym:tui.py::parse_url@38", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_next_frame calls _show_frame", "relation": "calls", "source": "sym:tui.py::_next_frame@502", "target": "sym:tui.py::_show_frame@508", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_open_dest calls navigate", "relation": "calls", "source": "sym:tui.py::_open_dest@577", "target": "sym:tui.py::navigate@585", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_open_dest calls parse_url", "relation": "calls", "source": "sym:tui.py::_open_dest@577", "target": "sym:tui.py::parse_url@38", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_open_form calls build_query", "relation": "calls", "source": "sym:tui.py::_open_form@615", "target": "sym:client.py::build_query@494", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_open_form calls get", "relation": "calls", "source": "sym:tui.py::_open_form@615", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_open_form calls FormScreen", "relation": "calls", "source": "sym:tui.py::_open_form@615", "target": "sym:tui.py::FormScreen@133", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_open_form calls navigate", "relation": "calls", "source": "sym:tui.py::_open_form@615", "target": "sym:tui.py::navigate@585", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_palette_close_tab calls _close_tab", "relation": "calls", "source": "sym:tui.py::_palette_close_tab@785", "target": "sym:tui.py::_close_tab@681", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_palette_new_tab calls _current_url", "relation": "calls", "source": "sym:tui.py::_palette_new_tab@782", "target": "sym:tui.py::_current_url@553", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_palette_new_tab calls _new_tab", "relation": "calls", "source": "sym:tui.py::_palette_new_tab@782", "target": "sym:tui.py::_new_tab@358", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_refresh_links calls get", "relation": "calls", "source": "sym:tui.py::_refresh_links@524", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_render_page calls _refresh_links", "relation": "calls", "source": "sym:tui.py::_render_page@469", "target": "sym:tui.py::_refresh_links@524", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_render_page calls _set_content", "relation": "calls", "source": "sym:tui.py::_render_page@469", "target": "sym:tui.py::_set_content@486", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_render_page calls _set_status", "relation": "calls", "source": "sym:tui.py::_render_page@469", "target": "sym:tui.py::_set_status@533", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_render_page calls _start_animation", "relation": "calls", "source": "sym:tui.py::_render_page@469", "target": "sym:tui.py::_start_animation@495", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_render_page calls _stop_animation", "relation": "calls", "source": "sym:tui.py::_render_page@469", "target": "sym:tui.py::_stop_animation@518", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_set_status calls get_identity", "relation": "calls", "source": "sym:tui.py::_set_status@533", "target": "sym:client.py::get_identity@208", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_set_status calls get", "relation": "calls", "source": "sym:tui.py::_set_status@533", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_set_status calls score", "relation": "calls", "source": "sym:tui.py::_set_status@533", "target": "sym:identity.py::score@137", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_show_tab calls _load_current", "relation": "calls", "source": "sym:tui.py::_show_tab@377", "target": "sym:tui.py::_load_current@384", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_show_tab calls _render_page", "relation": "calls", "source": "sym:tui.py::_show_tab@377", "target": "sym:tui.py::_render_page@469", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_start_animation calls _show_frame", "relation": "calls", "source": "sym:tui.py::_start_animation@495", "target": "sym:tui.py::_show_frame@508", "weight": 1.0}
+{"confidence": "INFERRED", "description": "action_back calls _show_tab", "relation": "calls", "source": "sym:tui.py::action_back@648", "target": "sym:tui.py::_show_tab@377", "weight": 1.0}
+{"confidence": "INFERRED", "description": "action_bookmark calls get", "relation": "calls", "source": "sym:tui.py::action_bookmark@690", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "action_bookmark calls _current_url", "relation": "calls", "source": "sym:tui.py::action_bookmark@690", "target": "sym:tui.py::_current_url@553", "weight": 1.0}
+{"confidence": "INFERRED", "description": "action_bookmark calls save_bookmarks", "relation": "calls", "source": "sym:tui.py::action_bookmark@690", "target": "sym:tui.py::save_bookmarks@62", "weight": 1.0}
+{"confidence": "INFERRED", "description": "action_bookmarks calls BookmarksScreen", "relation": "calls", "source": "sym:tui.py::action_bookmarks@703", "target": "sym:tui.py::BookmarksScreen@170", "weight": 1.0}
+{"confidence": "INFERRED", "description": "action_close_tab calls _close_tab", "relation": "calls", "source": "sym:tui.py::action_close_tab@678", "target": "sym:tui.py::_close_tab@681", "weight": 1.0}
+{"confidence": "INFERRED", "description": "action_copy_url calls _current_url", "relation": "calls", "source": "sym:tui.py::action_copy_url@758", "target": "sym:tui.py::_current_url@553", "weight": 1.0}
+{"confidence": "INFERRED", "description": "action_forward calls _show_tab", "relation": "calls", "source": "sym:tui.py::action_forward@658", "target": "sym:tui.py::_show_tab@377", "weight": 1.0}
+{"confidence": "INFERRED", "description": "action_goto_digit calls _set_status", "relation": "calls", "source": "sym:tui.py::action_goto_digit@557", "target": "sym:tui.py::_set_status@533", "weight": 1.0}
+{"confidence": "INFERRED", "description": "action_new_tab calls _current_url", "relation": "calls", "source": "sym:tui.py::action_new_tab@675", "target": "sym:tui.py::_current_url@553", "weight": 1.0}
+{"confidence": "INFERRED", "description": "action_new_tab calls _new_tab", "relation": "calls", "source": "sym:tui.py::action_new_tab@675", "target": "sym:tui.py::_new_tab@358", "weight": 1.0}
+{"confidence": "INFERRED", "description": "action_reload calls _load_current", "relation": "calls", "source": "sym:tui.py::action_reload@668", "target": "sym:tui.py::_load_current@384", "weight": 1.0}
+{"confidence": "INFERRED", "description": "bookmarks_path calls gopher2_home", "relation": "calls", "source": "sym:tui.py::bookmarks_path@49", "target": "sym:identity.py::gopher2_home@13", "weight": 1.0}
+{"confidence": "INFERRED", "description": "compose calls get", "relation": "calls", "source": "sym:tui.py::compose@113", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "discover calls get", "relation": "calls", "source": "sym:tui.py::discover@222", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "discover calls palette_actions", "relation": "calls", "source": "sym:tui.py::discover@222", "target": "sym:tui.py::palette_actions@772", "weight": 1.0}
+{"confidence": "INFERRED", "description": "done calls build_query", "relation": "calls", "source": "sym:tui.py::done@616", "target": "sym:client.py::build_query@494", "weight": 1.0}
+{"confidence": "INFERRED", "description": "done calls get", "relation": "calls", "source": "sym:tui.py::done@616", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "done calls navigate", "relation": "calls", "source": "sym:tui.py::done@616", "target": "sym:tui.py::navigate@585", "weight": 1.0}
+{"confidence": "INFERRED", "description": "load_bookmarks calls bookmarks_path", "relation": "calls", "source": "sym:tui.py::load_bookmarks@53", "target": "sym:tui.py::bookmarks_path@49", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls GopherTUI", "relation": "calls", "source": "sym:tui.py::main@789", "target": "sym:tui.py::GopherTUI@232", "weight": 1.0}
+{"confidence": "INFERRED", "description": "navigate calls _load_current", "relation": "calls", "source": "sym:tui.py::navigate@585", "target": "sym:tui.py::_load_current@384", "weight": 1.0}
+{"confidence": "INFERRED", "description": "on_button_pressed calls get", "relation": "calls", "source": "sym:tui.py::on_button_pressed@123", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "on_input_submitted calls _find_next", "relation": "calls", "source": "sym:tui.py::on_input_submitted@623", "target": "sym:tui.py::_find_next@737", "weight": 1.0}
+{"confidence": "INFERRED", "description": "on_input_submitted calls action_back", "relation": "calls", "source": "sym:tui.py::on_input_submitted@623", "target": "sym:tui.py::action_back@648", "weight": 1.0}
+{"confidence": "INFERRED", "description": "on_input_submitted calls action_forward", "relation": "calls", "source": "sym:tui.py::on_input_submitted@623", "target": "sym:tui.py::action_forward@658", "weight": 1.0}
+{"confidence": "INFERRED", "description": "on_input_submitted calls action_reload", "relation": "calls", "source": "sym:tui.py::on_input_submitted@623", "target": "sym:tui.py::action_reload@668", "weight": 1.0}
+{"confidence": "INFERRED", "description": "on_input_submitted calls navigate", "relation": "calls", "source": "sym:tui.py::on_input_submitted@623", "target": "sym:tui.py::navigate@585", "weight": 1.0}
+{"confidence": "INFERRED", "description": "on_input_submitted calls parse_url", "relation": "calls", "source": "sym:tui.py::on_input_submitted@623", "target": "sym:tui.py::parse_url@38", "weight": 1.0}
+{"confidence": "INFERRED", "description": "on_list_view_selected calls get", "relation": "calls", "source": "sym:tui.py::on_list_view_selected@193", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "on_list_view_selected calls _open_dest", "relation": "calls", "source": "sym:tui.py::on_list_view_selected@193", "target": "sym:tui.py::_open_dest@577", "weight": 1.0}
+{"confidence": "INFERRED", "description": "on_list_view_selected calls _open_form", "relation": "calls", "source": "sym:tui.py::on_list_view_selected@193", "target": "sym:tui.py::_open_form@615", "weight": 1.0}
+{"confidence": "INFERRED", "description": "on_mount calls _new_tab", "relation": "calls", "source": "sym:tui.py::on_mount@320", "target": "sym:tui.py::_new_tab@358", "weight": 1.0}
+{"confidence": "INFERRED", "description": "on_tabs_tab_activated calls _show_tab", "relation": "calls", "source": "sym:tui.py::on_tabs_tab_activated@368", "target": "sym:tui.py::_show_tab@377", "weight": 1.0}
+{"confidence": "INFERRED", "description": "on_unmount calls close", "relation": "calls", "source": "sym:tui.py::on_unmount@325", "target": "sym:client.py::close@319", "weight": 1.0}
+{"confidence": "INFERRED", "description": "on_unmount calls _stop_animation", "relation": "calls", "source": "sym:tui.py::on_unmount@325", "target": "sym:tui.py::_stop_animation@518", "weight": 1.0}
+{"confidence": "INFERRED", "description": "open_bookmark calls navigate", "relation": "calls", "source": "sym:tui.py::open_bookmark@600", "target": "sym:tui.py::navigate@585", "weight": 1.0}
+{"confidence": "INFERRED", "description": "open_bookmark calls parse_url", "relation": "calls", "source": "sym:tui.py::open_bookmark@600", "target": "sym:tui.py::parse_url@38", "weight": 1.0}
+{"confidence": "INFERRED", "description": "save_bookmarks calls bookmarks_path", "relation": "calls", "source": "sym:tui.py::save_bookmarks@62", "target": "sym:tui.py::bookmarks_path@49", "weight": 1.0}
+{"confidence": "INFERRED", "description": "search calls get", "relation": "calls", "source": "sym:tui.py::search@209", "target": "sym:identity.py::get@98", "weight": 1.0}
+{"confidence": "INFERRED", "description": "search calls palette_actions", "relation": "calls", "source": "sym:tui.py::search@209", "target": "sym:tui.py::palette_actions@772", "weight": 1.0}
+{"confidence": "INFERRED", "description": "show calls TrustScreen", "relation": "calls", "source": "sym:tui.py::show@345", "target": "sym:tui.py::TrustScreen@100", "weight": 1.0}

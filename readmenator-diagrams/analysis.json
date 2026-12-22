@@ -1,0 +1,2414 @@
+{
+ "metadata": {
+  "generated_at": "2026-12-22T05:13:22.403466+00:00",
+  "source_tree_hash": "69d415de2ebcba66c82937ad5bf3c19db03d2f7174d71147309f7cc416e4cdab",
+  "repo_name": "gopher2",
+  "depth_level": 1,
+  "depth_cap": 3,
+  "file_coverage_summary": {
+   "total_files": 9,
+   "analyzed": 9,
+   "not_analyzed": 0,
+   "not_analyzed_by_reason": {}
+  },
+  "tree_spec": {}
+ },
+ "description": "Static architecture map of 9 files (py, sh) in 2 components: root: tui, root: server. Structure is extracted statically without LLM calls; component prose may be enriched locally.",
+ "files": {
+  "ansi_widgets.py": {
+   "language": "py",
+   "symbols": 7
+  },
+  "app.py": {
+   "language": "py",
+   "symbols": 0
+  },
+  "client.py": {
+   "language": "py",
+   "symbols": 34
+  },
+  "identity.py": {
+   "language": "py",
+   "symbols": 21
+  },
+  "image_renderer.py": {
+   "language": "py",
+   "symbols": 9
+  },
+  "install.sh": {
+   "language": "sh",
+   "symbols": 2
+  },
+  "server.py": {
+   "language": "py",
+   "symbols": 35
+  },
+  "tests/test_smoke.py": {
+   "language": "py",
+   "symbols": 4
+  },
+  "tui.py": {
+   "language": "py",
+   "symbols": 84
+  }
+ },
+ "methods_index": {
+  "ansi_widgets.py|ansi_widgets.py::_clamp": {
+   "file_path": "ansi_widgets.py",
+   "qualified_name": "ansi_widgets.py::_clamp",
+   "start_line": 6,
+   "end_line": 8,
+   "type": "FUNCTION",
+   "content_hash": "494268a8b715650f"
+  },
+  "ansi_widgets.py|ansi_widgets.py::_sanitize_key": {
+   "file_path": "ansi_widgets.py",
+   "qualified_name": "ansi_widgets.py::_sanitize_key",
+   "start_line": 9,
+   "end_line": 13,
+   "type": "FUNCTION",
+   "content_hash": "65a85fd2aeddd295"
+  },
+  "ansi_widgets.py|ansi_widgets.py::_sanitize_value": {
+   "file_path": "ansi_widgets.py",
+   "qualified_name": "ansi_widgets.py::_sanitize_value",
+   "start_line": 14,
+   "end_line": 19,
+   "type": "FUNCTION",
+   "content_hash": "17b328aabf810d98"
+  },
+  "ansi_widgets.py|ansi_widgets.py::bar_chart": {
+   "file_path": "ansi_widgets.py",
+   "qualified_name": "ansi_widgets.py::bar_chart",
+   "start_line": 20,
+   "end_line": 74,
+   "type": "FUNCTION",
+   "content_hash": "e9ac4b4343d48984"
+  },
+  "ansi_widgets.py|ansi_widgets.py::bordered_panel": {
+   "file_path": "ansi_widgets.py",
+   "qualified_name": "ansi_widgets.py::bordered_panel",
+   "start_line": 75,
+   "end_line": 100,
+   "type": "FUNCTION",
+   "content_hash": "6e176147aa2f5c21"
+  },
+  "ansi_widgets.py|ansi_widgets.py::progress_bar": {
+   "file_path": "ansi_widgets.py",
+   "qualified_name": "ansi_widgets.py::progress_bar",
+   "start_line": 101,
+   "end_line": 110,
+   "type": "FUNCTION",
+   "content_hash": "d84e2a5bf37c1cd5"
+  },
+  "ansi_widgets.py|ansi_widgets.py::ansi_time_theme": {
+   "file_path": "ansi_widgets.py",
+   "qualified_name": "ansi_widgets.py::ansi_time_theme",
+   "start_line": 111,
+   "end_line": 120,
+   "type": "FUNCTION",
+   "content_hash": "abde1b73d177767b"
+  },
+  "client.py|client.py::SecureSession": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::SecureSession",
+   "start_line": 26,
+   "end_line": 33,
+   "type": "CLASS",
+   "content_hash": "775dee5cdeada347"
+  },
+  "client.py|client.py::__init__": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::__init__",
+   "start_line": 220,
+   "end_line": 230,
+   "type": "FUNCTION",
+   "content_hash": "7208e8181e8a0566"
+  },
+  "client.py|client.py::get_public_key_fingerprint": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::get_public_key_fingerprint",
+   "start_line": 40,
+   "end_line": 48,
+   "type": "FUNCTION",
+   "content_hash": "8ec452e09ed79edc"
+  },
+  "client.py|client.py::get_public_key_bytes": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::get_public_key_bytes",
+   "start_line": 49,
+   "end_line": 55,
+   "type": "FUNCTION",
+   "content_hash": "6149cecc3a4bffca"
+  },
+  "client.py|client.py::derive_shared_key": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::derive_shared_key",
+   "start_line": 56,
+   "end_line": 76,
+   "type": "FUNCTION",
+   "content_hash": "cbc9816a3a7ddbc8"
+  },
+  "client.py|client.py::encrypt": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::encrypt",
+   "start_line": 77,
+   "end_line": 86,
+   "type": "FUNCTION",
+   "content_hash": "2e80b522916a4b4d"
+  },
+  "client.py|client.py::decrypt": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::decrypt",
+   "start_line": 87,
+   "end_line": 102,
+   "type": "FUNCTION",
+   "content_hash": "3d876842785082f8"
+  },
+  "client.py|client.py::decrypt_response": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::decrypt_response",
+   "start_line": 103,
+   "end_line": 118,
+   "type": "FUNCTION",
+   "content_hash": "9d7a25a1d4389a05"
+  },
+  "client.py|client.py::get_known_hosts_path": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::get_known_hosts_path",
+   "start_line": 119,
+   "end_line": 121,
+   "type": "FUNCTION",
+   "content_hash": "081df9d806a65d4f"
+  },
+  "client.py|client.py::save_server_fingerprint": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::save_server_fingerprint",
+   "start_line": 122,
+   "end_line": 126,
+   "type": "FUNCTION",
+   "content_hash": "fde46ed2b5ef2b3a"
+  },
+  "client.py|client.py::get_saved_fingerprint": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::get_saved_fingerprint",
+   "start_line": 127,
+   "end_line": 140,
+   "type": "FUNCTION",
+   "content_hash": "79ef55ed37bf9490"
+  },
+  "client.py|client.py::forget_server_fingerprint": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::forget_server_fingerprint",
+   "start_line": 141,
+   "end_line": 154,
+   "type": "FUNCTION",
+   "content_hash": "40f1860d6d932e4b"
+  },
+  "client.py|client.py::_term_width": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::_term_width",
+   "start_line": 155,
+   "end_line": 162,
+   "type": "FUNCTION",
+   "content_hash": "f735e94d4140eef4"
+  },
+  "client.py|client.py::recv_exact": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::recv_exact",
+   "start_line": 163,
+   "end_line": 172,
+   "type": "FUNCTION",
+   "content_hash": "da74c81f8d12793a"
+  },
+  "client.py|client.py::socks5_connect": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::socks5_connect",
+   "start_line": 173,
+   "end_line": 207,
+   "type": "FUNCTION",
+   "content_hash": "e5c6ca8fcba76376"
+  },
+  "client.py|client.py::get_identity": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::get_identity",
+   "start_line": 208,
+   "end_line": 215,
+   "type": "FUNCTION",
+   "content_hash": "3f7711784a78d321"
+  },
+  "client.py|client.py::Gopher2Connection": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::Gopher2Connection",
+   "start_line": 216,
+   "end_line": 219,
+   "type": "CLASS",
+   "content_hash": "07b0974461e175eb"
+  },
+  "client.py|client.py::_open_socket": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::_open_socket",
+   "start_line": 231,
+   "end_line": 235,
+   "type": "FUNCTION",
+   "content_hash": "2c173ed74e960ee5"
+  },
+  "client.py|client.py::connect": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::connect",
+   "start_line": 236,
+   "end_line": 277,
+   "type": "FUNCTION",
+   "content_hash": "8cfddfadaa0bf269"
+  },
+  "client.py|client.py::_fetch_once": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::_fetch_once",
+   "start_line": 278,
+   "end_line": 303,
+   "type": "FUNCTION",
+   "content_hash": "da884a67e0687573"
+  },
+  "client.py|client.py::fetch": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::fetch",
+   "start_line": 304,
+   "end_line": 318,
+   "type": "FUNCTION",
+   "content_hash": "e5ba00e27ed0127a"
+  },
+  "client.py|client.py::close": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::close",
+   "start_line": 319,
+   "end_line": 328,
+   "type": "FUNCTION",
+   "content_hash": "b5286602e6893481"
+  },
+  "client.py|client.py::fetch_frames": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::fetch_frames",
+   "start_line": 329,
+   "end_line": 340,
+   "type": "FUNCTION",
+   "content_hash": "085932c797f2005a"
+  },
+  "client.py|client.py::fetch_gopher2": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::fetch_gopher2",
+   "start_line": 341,
+   "end_line": 363,
+   "type": "FUNCTION",
+   "content_hash": "d4786442e78cade8"
+  },
+  "client.py|client.py::play_animation_if_needed": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::play_animation_if_needed",
+   "start_line": 364,
+   "end_line": 466,
+   "type": "FUNCTION",
+   "content_hash": "0deca0cfcfc431b3"
+  },
+  "client.py|client.py::extract_links": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::extract_links",
+   "start_line": 467,
+   "end_line": 476,
+   "type": "FUNCTION",
+   "content_hash": "7e79bec42a39ac94"
+  },
+  "client.py|client.py::extract_forms": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::extract_forms",
+   "start_line": 477,
+   "end_line": 493,
+   "type": "FUNCTION",
+   "content_hash": "8582e951a4da7e83"
+  },
+  "client.py|client.py::build_query": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::build_query",
+   "start_line": 494,
+   "end_line": 502,
+   "type": "FUNCTION",
+   "content_hash": "48a5adf8c88a4eff"
+  },
+  "client.py|client.py::display_content": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::display_content",
+   "start_line": 503,
+   "end_line": 542,
+   "type": "FUNCTION",
+   "content_hash": "795b1adb61a8bcb0"
+  },
+  "client.py|client.py::_navigate": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::_navigate",
+   "start_line": 543,
+   "end_line": 552,
+   "type": "FUNCTION",
+   "content_hash": "cbeaca7a719b9c72"
+  },
+  "client.py|client.py::_submit_form": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::_submit_form",
+   "start_line": 553,
+   "end_line": 568,
+   "type": "FUNCTION",
+   "content_hash": "cd6ca1d39e1d9961"
+  },
+  "client.py|client.py::browse": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::browse",
+   "start_line": 569,
+   "end_line": 668,
+   "type": "FUNCTION",
+   "content_hash": "26c4de7f00a536a1"
+  },
+  "client.py|client.py::main": {
+   "file_path": "client.py",
+   "qualified_name": "client.py::main",
+   "start_line": 669,
+   "end_line": 720,
+   "type": "FUNCTION",
+   "content_hash": "bb3ecc189c196e5e"
+  },
+  "identity.py|identity.py::gopher2_home": {
+   "file_path": "identity.py",
+   "qualified_name": "identity.py::gopher2_home",
+   "start_line": 13,
+   "end_line": 16,
+   "type": "FUNCTION",
+   "content_hash": "152c27948562b095"
+  },
+  "identity.py|identity.py::identity_path": {
+   "file_path": "identity.py",
+   "qualified_name": "identity.py::identity_path",
+   "start_line": 17,
+   "end_line": 20,
+   "type": "FUNCTION",
+   "content_hash": "0985448bac440d84"
+  },
+  "identity.py|identity.py::trust_path": {
+   "file_path": "identity.py",
+   "qualified_name": "identity.py::trust_path",
+   "start_line": 21,
+   "end_line": 24,
+   "type": "FUNCTION",
+   "content_hash": "8f73d03c13ec3de3"
+  },
+  "identity.py|identity.py::fingerprint": {
+   "file_path": "identity.py",
+   "qualified_name": "identity.py::fingerprint",
+   "start_line": 62,
+   "end_line": 64,
+   "type": "FUNCTION",
+   "content_hash": "5a3e38aa27041b9f"
+  },
+  "identity.py|identity.py::Identity": {
+   "file_path": "identity.py",
+   "qualified_name": "identity.py::Identity",
+   "start_line": 32,
+   "end_line": 32,
+   "type": "CLASS",
+   "content_hash": "864b9f1215c95eb2"
+  },
+  "identity.py|identity.py::__init__": {
+   "file_path": "identity.py",
+   "qualified_name": "identity.py::__init__",
+   "start_line": 79,
+   "end_line": 82,
+   "type": "FUNCTION",
+   "content_hash": "072badb242e0514b"
+  },
+  "identity.py|identity.py::load_or_create": {
+   "file_path": "identity.py",
+   "qualified_name": "identity.py::load_or_create",
+   "start_line": 37,
+   "end_line": 55,
+   "type": "FUNCTION",
+   "content_hash": "24e0b50f715d09cd"
+  },
+  "identity.py|identity.py::public_hex": {
+   "file_path": "identity.py",
+   "qualified_name": "identity.py::public_hex",
+   "start_line": 56,
+   "end_line": 61,
+   "type": "FUNCTION",
+   "content_hash": "66dad34c453fc777"
+  },
+  "identity.py|identity.py::sign": {
+   "file_path": "identity.py",
+   "qualified_name": "identity.py::sign",
+   "start_line": 65,
+   "end_line": 68,
+   "type": "FUNCTION",
+   "content_hash": "e339e13a3fe16a22"
+  },
+  "identity.py|identity.py::verify": {
+   "file_path": "identity.py",
+   "qualified_name": "identity.py::verify",
+   "start_line": 69,
+   "end_line": 77,
+   "type": "FUNCTION",
+   "content_hash": "6c19d4c1496d8418"
+  },
+  "identity.py|identity.py::TrustStore": {
+   "file_path": "identity.py",
+   "qualified_name": "identity.py::TrustStore",
+   "start_line": 78,
+   "end_line": 78,
+   "type": "CLASS",
+   "content_hash": "fc5e61362cfbd7f8"
+  },
+  "identity.py|identity.py::_load": {
+   "file_path": "identity.py",
+   "qualified_name": "identity.py::_load",
+   "start_line": 83,
+   "end_line": 90,
+   "type": "FUNCTION",
+   "content_hash": "d5b5e4d4dc31dad6"
+  },
+  "identity.py|identity.py::_save": {
+   "file_path": "identity.py",
+   "qualified_name": "identity.py::_save",
+   "start_line": 91,
+   "end_line": 97,
+   "type": "FUNCTION",
+   "content_hash": "027773d9d6be677d"
+  },
+  "identity.py|identity.py::get": {
+   "file_path": "identity.py",
+   "qualified_name": "identity.py::get",
+   "start_line": 98,
+   "end_line": 105,
+   "type": "FUNCTION",
+   "content_hash": "53c97755198452e2"
+  },
+  "identity.py|identity.py::set_level": {
+   "file_path": "identity.py",
+   "qualified_name": "identity.py::set_level",
+   "start_line": 106,
+   "end_line": 113,
+   "type": "FUNCTION",
+   "content_hash": "02233e0af4681f80"
+  },
+  "identity.py|identity.py::attest": {
+   "file_path": "identity.py",
+   "qualified_name": "identity.py::attest",
+   "start_line": 114,
+   "end_line": 129,
+   "type": "FUNCTION",
+   "content_hash": "059400a39b384aec"
+  },
+  "identity.py|identity.py::verify_attestation": {
+   "file_path": "identity.py",
+   "qualified_name": "identity.py::verify_attestation",
+   "start_line": 130,
+   "end_line": 136,
+   "type": "FUNCTION",
+   "content_hash": "72582daf9dbaa35a"
+  },
+  "identity.py|identity.py::score": {
+   "file_path": "identity.py",
+   "qualified_name": "identity.py::score",
+   "start_line": 137,
+   "end_line": 149,
+   "type": "FUNCTION",
+   "content_hash": "f0c862cbf611245f"
+  },
+  "identity.py|identity.py::main": {
+   "file_path": "identity.py",
+   "qualified_name": "identity.py::main",
+   "start_line": 150,
+   "end_line": 187,
+   "type": "FUNCTION",
+   "content_hash": "31f805f2c9f2e816"
+  },
+  "image_renderer.py|image_renderer.py::terminal_width": {
+   "file_path": "image_renderer.py",
+   "qualified_name": "image_renderer.py::terminal_width",
+   "start_line": 32,
+   "end_line": 36,
+   "type": "FUNCTION",
+   "content_hash": "df834ee8674ee9cc"
+  },
+  "image_renderer.py|image_renderer.py::resolve_public_path": {
+   "file_path": "image_renderer.py",
+   "qualified_name": "image_renderer.py::resolve_public_path",
+   "start_line": 37,
+   "end_line": 54,
+   "type": "FUNCTION",
+   "content_hash": "ee060a84404685ce"
+  },
+  "image_renderer.py|image_renderer.py::_composite": {
+   "file_path": "image_renderer.py",
+   "qualified_name": "image_renderer.py::_composite",
+   "start_line": 55,
+   "end_line": 64,
+   "type": "FUNCTION",
+   "content_hash": "d9b5a6294902a160"
+  },
+  "image_renderer.py|image_renderer.py::_frame_to_halfblock": {
+   "file_path": "image_renderer.py",
+   "qualified_name": "image_renderer.py::_frame_to_halfblock",
+   "start_line": 65,
+   "end_line": 98,
+   "type": "FUNCTION",
+   "content_hash": "c910bae791de7e37"
+  },
+  "image_renderer.py|image_renderer.py::_render_cached": {
+   "file_path": "image_renderer.py",
+   "qualified_name": "image_renderer.py::_render_cached",
+   "start_line": 99,
+   "end_line": 131,
+   "type": "FUNCTION",
+   "content_hash": "58f9153bb6740ea0"
+  },
+  "image_renderer.py|image_renderer.py::render_image": {
+   "file_path": "image_renderer.py",
+   "qualified_name": "image_renderer.py::render_image",
+   "start_line": 132,
+   "end_line": 153,
+   "type": "FUNCTION",
+   "content_hash": "f3df8a6f3a0aa168"
+  },
+  "image_renderer.py|image_renderer.py::split_animation": {
+   "file_path": "image_renderer.py",
+   "qualified_name": "image_renderer.py::split_animation",
+   "start_line": 154,
+   "end_line": 183,
+   "type": "FUNCTION",
+   "content_hash": "2c4bcc4bf839342c"
+  },
+  "image_renderer.py|image_renderer.py::split_inline_animation": {
+   "file_path": "image_renderer.py",
+   "qualified_name": "image_renderer.py::split_inline_animation",
+   "start_line": 184,
+   "end_line": 200,
+   "type": "FUNCTION",
+   "content_hash": "e0c324432218eb27"
+  },
+  "image_renderer.py|image_renderer.py::parse_img_tag": {
+   "file_path": "image_renderer.py",
+   "qualified_name": "image_renderer.py::parse_img_tag",
+   "start_line": 201,
+   "end_line": 206,
+   "type": "FUNCTION",
+   "content_hash": "d06fd50b8ba77931"
+  },
+  "install.sh|install.sh::log": {
+   "file_path": "install.sh",
+   "qualified_name": "install.sh::log",
+   "start_line": 9,
+   "end_line": 12,
+   "type": "FUNCTION",
+   "content_hash": "9ffa3c6f3c187046"
+  },
+  "install.sh|install.sh::error": {
+   "file_path": "install.sh",
+   "qualified_name": "install.sh::error",
+   "start_line": 13,
+   "end_line": 77,
+   "type": "FUNCTION",
+   "content_hash": "911bba31ffff4401"
+  },
+  "server.py|server.py::SecureSession": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::SecureSession",
+   "start_line": 30,
+   "end_line": 33,
+   "type": "CLASS",
+   "content_hash": "2be8653dee80b81d"
+  },
+  "server.py|server.py::__init__": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::__init__",
+   "start_line": 34,
+   "end_line": 40,
+   "type": "FUNCTION",
+   "content_hash": "10f19ee1e6a1b2dc"
+  },
+  "server.py|server.py::get_public_key_bytes": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::get_public_key_bytes",
+   "start_line": 41,
+   "end_line": 46,
+   "type": "FUNCTION",
+   "content_hash": "49d830dec362dd8c"
+  },
+  "server.py|server.py::derive_shared_key": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::derive_shared_key",
+   "start_line": 47,
+   "end_line": 63,
+   "type": "FUNCTION",
+   "content_hash": "153998e2421aefe8"
+  },
+  "server.py|server.py::encrypt": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::encrypt",
+   "start_line": 64,
+   "end_line": 71,
+   "type": "FUNCTION",
+   "content_hash": "4144a147e0013cec"
+  },
+  "server.py|server.py::decrypt": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::decrypt",
+   "start_line": 72,
+   "end_line": 83,
+   "type": "FUNCTION",
+   "content_hash": "57c99593a3be40d7"
+  },
+  "server.py|server.py::_server_key_path": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::_server_key_path",
+   "start_line": 84,
+   "end_line": 96,
+   "type": "FUNCTION",
+   "content_hash": "e947aa0d8e34d86f"
+  },
+  "server.py|server.py::load_server_key": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::load_server_key",
+   "start_line": 97,
+   "end_line": 127,
+   "type": "FUNCTION",
+   "content_hash": "4f3aa1d070da171e"
+  },
+  "server.py|server.py::recv_exact": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::recv_exact",
+   "start_line": 128,
+   "end_line": 141,
+   "type": "FUNCTION",
+   "content_hash": "a71be5c1e7ff066d"
+  },
+  "server.py|server.py::_replay_seen": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::_replay_seen",
+   "start_line": 142,
+   "end_line": 153,
+   "type": "FUNCTION",
+   "content_hash": "92865879be86c277"
+  },
+  "server.py|server.py::load_authorized_keys": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::load_authorized_keys",
+   "start_line": 154,
+   "end_line": 161,
+   "type": "FUNCTION",
+   "content_hash": "caad48b61136f54b"
+  },
+  "server.py|server.py::split_request": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::split_request",
+   "start_line": 162,
+   "end_line": 175,
+   "type": "FUNCTION",
+   "content_hash": "21bf48d5c02232eb"
+  },
+  "server.py|server.py::verify_auth": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::verify_auth",
+   "start_line": 176,
+   "end_line": 181,
+   "type": "FUNCTION",
+   "content_hash": "9194e591c3c41b8c"
+  },
+  "server.py|server.py::deny": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::deny",
+   "start_line": 182,
+   "end_line": 217,
+   "type": "FUNCTION",
+   "content_hash": "a0c4780a39dcf03b"
+  },
+  "server.py|server.py::markdown_to_ansi": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::markdown_to_ansi",
+   "start_line": 218,
+   "end_line": 223,
+   "type": "FUNCTION",
+   "content_hash": "183636d49b35a89c"
+  },
+  "server.py|server.py::escape_ansi": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::escape_ansi",
+   "start_line": 224,
+   "end_line": 227,
+   "type": "FUNCTION",
+   "content_hash": "6a4bd1df6305cbec"
+  },
+  "server.py|server.py::_link_repl": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::_link_repl",
+   "start_line": 228,
+   "end_line": 285,
+   "type": "FUNCTION",
+   "content_hash": "1565a0f456428378"
+  },
+  "server.py|server.py::_a_repl": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::_a_repl",
+   "start_line": 286,
+   "end_line": 301,
+   "type": "FUNCTION",
+   "content_hash": "6b0d728a85418ce3"
+  },
+  "server.py|server.py::load_selectors": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::load_selectors",
+   "start_line": 302,
+   "end_line": 329,
+   "type": "FUNCTION",
+   "content_hash": "60bece0584654b23"
+  },
+  "server.py|server.py::safe_print": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::safe_print",
+   "start_line": 330,
+   "end_line": 333,
+   "type": "FUNCTION",
+   "content_hash": "70203257ca6549c0"
+  },
+  "server.py|server.py::restricted_exec": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::restricted_exec",
+   "start_line": 334,
+   "end_line": 367,
+   "type": "FUNCTION",
+   "content_hash": "c96012a9319e891b"
+  },
+  "server.py|server.py::target": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::target",
+   "start_line": 368,
+   "end_line": 391,
+   "type": "FUNCTION",
+   "content_hash": "36347a48b5f98191"
+  },
+  "server.py|server.py::image_to_ansi": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::image_to_ansi",
+   "start_line": 392,
+   "end_line": 406,
+   "type": "FUNCTION",
+   "content_hash": "e62d9f17e34e8710"
+  },
+  "server.py|server.py::parse_query": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::parse_query",
+   "start_line": 407,
+   "end_line": 426,
+   "type": "FUNCTION",
+   "content_hash": "d79b50a24e0d42f5"
+  },
+  "server.py|server.py::sanitize_text": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::sanitize_text",
+   "start_line": 427,
+   "end_line": 437,
+   "type": "FUNCTION",
+   "content_hash": "25043cf9c65319fa"
+  },
+  "server.py|server.py::guestbook_load": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::guestbook_load",
+   "start_line": 438,
+   "end_line": 445,
+   "type": "FUNCTION",
+   "content_hash": "78fbce3fd368840e"
+  },
+  "server.py|server.py::guestbook_add": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::guestbook_add",
+   "start_line": 446,
+   "end_line": 456,
+   "type": "FUNCTION",
+   "content_hash": "9de24abd9205f6be"
+  },
+  "server.py|server.py::render_form_block": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::render_form_block",
+   "start_line": 457,
+   "end_line": 489,
+   "type": "FUNCTION",
+   "content_hash": "05819ff558013339"
+  },
+  "server.py|server.py::render_selector": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::render_selector",
+   "start_line": 490,
+   "end_line": 590,
+   "type": "FUNCTION",
+   "content_hash": "9df7d58082f9de1a"
+  },
+  "server.py|server.py::_render_img_block": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::_render_img_block",
+   "start_line": 591,
+   "end_line": 606,
+   "type": "FUNCTION",
+   "content_hash": "fa5154955caccd5e"
+  },
+  "server.py|server.py::_render_gif_block": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::_render_gif_block",
+   "start_line": 607,
+   "end_line": 625,
+   "type": "FUNCTION",
+   "content_hash": "069fa5dd0e5c381e"
+  },
+  "server.py|server.py::_solo_input": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::_solo_input",
+   "start_line": 626,
+   "end_line": 638,
+   "type": "FUNCTION",
+   "content_hash": "29df2992b2063a63"
+  },
+  "server.py|server.py::_serve_selector": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::_serve_selector",
+   "start_line": 639,
+   "end_line": 666,
+   "type": "FUNCTION",
+   "content_hash": "9b1cb869be93fb6a"
+  },
+  "server.py|server.py::handle_client": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::handle_client",
+   "start_line": 667,
+   "end_line": 711,
+   "type": "FUNCTION",
+   "content_hash": "ca89e5b8a36601f4"
+  },
+  "server.py|server.py::main": {
+   "file_path": "server.py",
+   "qualified_name": "server.py::main",
+   "start_line": 712,
+   "end_line": 735,
+   "type": "FUNCTION",
+   "content_hash": "9e5672e41bb8e266"
+  },
+  "tests/test_smoke.py|tests/test_smoke.py::test_secure_session_roundtrip": {
+   "file_path": "tests/test_smoke.py",
+   "qualified_name": "tests/test_smoke.py::test_secure_session_roundtrip",
+   "start_line": 11,
+   "end_line": 19,
+   "type": "FUNCTION",
+   "content_hash": "0645d8af4955a9dd"
+  },
+  "tests/test_smoke.py|tests/test_smoke.py::test_identity_sign_verify": {
+   "file_path": "tests/test_smoke.py",
+   "qualified_name": "tests/test_smoke.py::test_identity_sign_verify",
+   "start_line": 20,
+   "end_line": 27,
+   "type": "FUNCTION",
+   "content_hash": "7328a1691aab65b2"
+  },
+  "tests/test_smoke.py|tests/test_smoke.py::test_trust_attestation": {
+   "file_path": "tests/test_smoke.py",
+   "qualified_name": "tests/test_smoke.py::test_trust_attestation",
+   "start_line": 28,
+   "end_line": 37,
+   "type": "FUNCTION",
+   "content_hash": "82bfc9edf0d6b0e0"
+  },
+  "tests/test_smoke.py|tests/test_smoke.py::test_split_inline_animation": {
+   "file_path": "tests/test_smoke.py",
+   "qualified_name": "tests/test_smoke.py::test_split_inline_animation",
+   "start_line": 38,
+   "end_line": 46,
+   "type": "FUNCTION",
+   "content_hash": "f804782700456880"
+  },
+  "tui.py|tui.py::parse_url": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::parse_url",
+   "start_line": 38,
+   "end_line": 48,
+   "type": "FUNCTION",
+   "content_hash": "56cba75286357480"
+  },
+  "tui.py|tui.py::bookmarks_path": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::bookmarks_path",
+   "start_line": 49,
+   "end_line": 52,
+   "type": "FUNCTION",
+   "content_hash": "f4b84d640684fe50"
+  },
+  "tui.py|tui.py::load_bookmarks": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::load_bookmarks",
+   "start_line": 53,
+   "end_line": 61,
+   "type": "FUNCTION",
+   "content_hash": "e2ea0f9080fe415e"
+  },
+  "tui.py|tui.py::save_bookmarks": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::save_bookmarks",
+   "start_line": 62,
+   "end_line": 67,
+   "type": "FUNCTION",
+   "content_hash": "dac16775a432bd21"
+  },
+  "tui.py|tui.py::Page": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::Page",
+   "start_line": 68,
+   "end_line": 68,
+   "type": "CLASS",
+   "content_hash": "26db5bb816852159"
+  },
+  "tui.py|tui.py::__init__": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::__init__",
+   "start_line": 279,
+   "end_line": 301,
+   "type": "FUNCTION",
+   "content_hash": "b63494c44867356b"
+  },
+  "tui.py|tui.py::TabState": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::TabState",
+   "start_line": 82,
+   "end_line": 84,
+   "type": "CLASS",
+   "content_hash": "3403b9141c41ef50"
+  },
+  "tui.py|tui.py::selector": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::selector",
+   "start_line": 96,
+   "end_line": 99,
+   "type": "FUNCTION",
+   "content_hash": "6b7b845c2c2b15e2"
+  },
+  "tui.py|tui.py::TrustScreen": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::TrustScreen",
+   "start_line": 100,
+   "end_line": 106,
+   "type": "CLASS",
+   "content_hash": "54eadd9e9d3723f6"
+  },
+  "tui.py|tui.py::compose": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::compose",
+   "start_line": 302,
+   "end_line": 319,
+   "type": "FUNCTION",
+   "content_hash": "7f9c2eacfebb7301"
+  },
+  "tui.py|tui.py::on_button_pressed": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::on_button_pressed",
+   "start_line": 190,
+   "end_line": 192,
+   "type": "FUNCTION",
+   "content_hash": "9b42c3741adeea05"
+  },
+  "tui.py|tui.py::action_trust": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::action_trust",
+   "start_line": 126,
+   "end_line": 128,
+   "type": "FUNCTION",
+   "content_hash": "3250fc113aa25356"
+  },
+  "tui.py|tui.py::action_reject": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::action_reject",
+   "start_line": 129,
+   "end_line": 132,
+   "type": "FUNCTION",
+   "content_hash": "f78341d0c7446c34"
+  },
+  "tui.py|tui.py::FormScreen": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::FormScreen",
+   "start_line": 133,
+   "end_line": 135,
+   "type": "CLASS",
+   "content_hash": "a3c8bbd602fbfa4d"
+  },
+  "tui.py|tui.py::action_cancel": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::action_cancel",
+   "start_line": 166,
+   "end_line": 169,
+   "type": "FUNCTION",
+   "content_hash": "c33472991a4c49d2"
+  },
+  "tui.py|tui.py::BookmarksScreen": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::BookmarksScreen",
+   "start_line": 170,
+   "end_line": 175,
+   "type": "CLASS",
+   "content_hash": "ddde233e53b4a4d2"
+  },
+  "tui.py|tui.py::on_list_view_selected": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::on_list_view_selected",
+   "start_line": 604,
+   "end_line": 614,
+   "type": "FUNCTION",
+   "content_hash": "eb082209dab41b8d"
+  },
+  "tui.py|tui.py::action_delete": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::action_delete",
+   "start_line": 198,
+   "end_line": 203,
+   "type": "FUNCTION",
+   "content_hash": "585b1d64721465c3"
+  },
+  "tui.py|tui.py::action_close": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::action_close",
+   "start_line": 204,
+   "end_line": 207,
+   "type": "FUNCTION",
+   "content_hash": "654f2956ec7a84e7"
+  },
+  "tui.py|tui.py::GopherCommands": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::GopherCommands",
+   "start_line": 208,
+   "end_line": 208,
+   "type": "CLASS",
+   "content_hash": "23506f2e0433d842"
+  },
+  "tui.py|tui.py::search": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::search",
+   "start_line": 209,
+   "end_line": 221,
+   "type": "FUNCTION",
+   "content_hash": "fafccbe8e0083a1f"
+  },
+  "tui.py|tui.py::discover": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::discover",
+   "start_line": 222,
+   "end_line": 231,
+   "type": "FUNCTION",
+   "content_hash": "409d0e33a004539c"
+  },
+  "tui.py|tui.py::GopherTUI": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::GopherTUI",
+   "start_line": 232,
+   "end_line": 278,
+   "type": "CLASS",
+   "content_hash": "b66175ac4358bc05"
+  },
+  "tui.py|tui.py::on_mount": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::on_mount",
+   "start_line": 320,
+   "end_line": 324,
+   "type": "FUNCTION",
+   "content_hash": "fd880dc51c717e23"
+  },
+  "tui.py|tui.py::on_unmount": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::on_unmount",
+   "start_line": 325,
+   "end_line": 331,
+   "type": "FUNCTION",
+   "content_hash": "96816278a51a314f"
+  },
+  "tui.py|tui.py::_get_conn": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_get_conn",
+   "start_line": 332,
+   "end_line": 340,
+   "type": "FUNCTION",
+   "content_hash": "54ebc7367a0e609b"
+  },
+  "tui.py|tui.py::_ask_trust": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_ask_trust",
+   "start_line": 341,
+   "end_line": 344,
+   "type": "FUNCTION",
+   "content_hash": "4972451704378800"
+  },
+  "tui.py|tui.py::show": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::show",
+   "start_line": 345,
+   "end_line": 345,
+   "type": "FUNCTION",
+   "content_hash": "e9543f3187272148"
+  },
+  "tui.py|tui.py::done": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::done",
+   "start_line": 616,
+   "end_line": 622,
+   "type": "FUNCTION",
+   "content_hash": "2c7f33b5304bea60"
+  },
+  "tui.py|tui.py::_new_tab": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_new_tab",
+   "start_line": 358,
+   "end_line": 367,
+   "type": "FUNCTION",
+   "content_hash": "605ac19af36ffe69"
+  },
+  "tui.py|tui.py::on_tabs_tab_activated": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::on_tabs_tab_activated",
+   "start_line": 368,
+   "end_line": 376,
+   "type": "FUNCTION",
+   "content_hash": "f42c7260be18d589"
+  },
+  "tui.py|tui.py::_show_tab": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_show_tab",
+   "start_line": 377,
+   "end_line": 383,
+   "type": "FUNCTION",
+   "content_hash": "13afec386f7f62bf"
+  },
+  "tui.py|tui.py::_load_current": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_load_current",
+   "start_line": 384,
+   "end_line": 398,
+   "type": "FUNCTION",
+   "content_hash": "4698266a94d0c026"
+  },
+  "tui.py|tui.py::_fetch": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_fetch",
+   "start_line": 399,
+   "end_line": 419,
+   "type": "FUNCTION",
+   "content_hash": "a08b7f043d786571"
+  },
+  "tui.py|tui.py::_loaded": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_loaded",
+   "start_line": 420,
+   "end_line": 440,
+   "type": "FUNCTION",
+   "content_hash": "b933681aceabe878"
+  },
+  "tui.py|tui.py::_clean": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_clean",
+   "start_line": 441,
+   "end_line": 447,
+   "type": "FUNCTION",
+   "content_hash": "a35a458e4f9550c7"
+  },
+  "tui.py|tui.py::_make_page": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_make_page",
+   "start_line": 448,
+   "end_line": 468,
+   "type": "FUNCTION",
+   "content_hash": "9e2236cbf28c0104"
+  },
+  "tui.py|tui.py::_render_page": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_render_page",
+   "start_line": 469,
+   "end_line": 485,
+   "type": "FUNCTION",
+   "content_hash": "e8f2fb8439bae827"
+  },
+  "tui.py|tui.py::_set_content": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_set_content",
+   "start_line": 486,
+   "end_line": 494,
+   "type": "FUNCTION",
+   "content_hash": "9957b322ce80360a"
+  },
+  "tui.py|tui.py::_start_animation": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_start_animation",
+   "start_line": 495,
+   "end_line": 501,
+   "type": "FUNCTION",
+   "content_hash": "5406b05ab08fae50"
+  },
+  "tui.py|tui.py::_next_frame": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_next_frame",
+   "start_line": 502,
+   "end_line": 507,
+   "type": "FUNCTION",
+   "content_hash": "3fee60837688413c"
+  },
+  "tui.py|tui.py::_show_frame": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_show_frame",
+   "start_line": 508,
+   "end_line": 517,
+   "type": "FUNCTION",
+   "content_hash": "2739313d25810e7d"
+  },
+  "tui.py|tui.py::_stop_animation": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_stop_animation",
+   "start_line": 518,
+   "end_line": 523,
+   "type": "FUNCTION",
+   "content_hash": "c792c032d22f9090"
+  },
+  "tui.py|tui.py::_refresh_links": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_refresh_links",
+   "start_line": 524,
+   "end_line": 532,
+   "type": "FUNCTION",
+   "content_hash": "8e5a0f70cbc870a4"
+  },
+  "tui.py|tui.py::_set_status": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_set_status",
+   "start_line": 533,
+   "end_line": 552,
+   "type": "FUNCTION",
+   "content_hash": "756ce250a37aaac2"
+  },
+  "tui.py|tui.py::_current_url": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_current_url",
+   "start_line": 553,
+   "end_line": 556,
+   "type": "FUNCTION",
+   "content_hash": "de4daebead9d53d0"
+  },
+  "tui.py|tui.py::action_goto_digit": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::action_goto_digit",
+   "start_line": 557,
+   "end_line": 563,
+   "type": "FUNCTION",
+   "content_hash": "1b1556437d31aa47"
+  },
+  "tui.py|tui.py::_flush_digit_buffer": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_flush_digit_buffer",
+   "start_line": 564,
+   "end_line": 576,
+   "type": "FUNCTION",
+   "content_hash": "a690fa7e759e3204"
+  },
+  "tui.py|tui.py::_open_dest": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_open_dest",
+   "start_line": 577,
+   "end_line": 584,
+   "type": "FUNCTION",
+   "content_hash": "39f778ec48b341e2"
+  },
+  "tui.py|tui.py::navigate": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::navigate",
+   "start_line": 585,
+   "end_line": 599,
+   "type": "FUNCTION",
+   "content_hash": "af8050d905713ace"
+  },
+  "tui.py|tui.py::open_bookmark": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::open_bookmark",
+   "start_line": 600,
+   "end_line": 603,
+   "type": "FUNCTION",
+   "content_hash": "d1e670adb41ba59c"
+  },
+  "tui.py|tui.py::_open_form": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_open_form",
+   "start_line": 615,
+   "end_line": 615,
+   "type": "FUNCTION",
+   "content_hash": "e58fcd7eae431097"
+  },
+  "tui.py|tui.py::on_input_submitted": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::on_input_submitted",
+   "start_line": 623,
+   "end_line": 642,
+   "type": "FUNCTION",
+   "content_hash": "c8e7ee943ece3e84"
+  },
+  "tui.py|tui.py::action_focus_url": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::action_focus_url",
+   "start_line": 643,
+   "end_line": 647,
+   "type": "FUNCTION",
+   "content_hash": "75df4a67480fbe28"
+  },
+  "tui.py|tui.py::action_back": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::action_back",
+   "start_line": 648,
+   "end_line": 657,
+   "type": "FUNCTION",
+   "content_hash": "27ccebc0fcb2a501"
+  },
+  "tui.py|tui.py::action_forward": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::action_forward",
+   "start_line": 658,
+   "end_line": 667,
+   "type": "FUNCTION",
+   "content_hash": "c4238c68e30e30b8"
+  },
+  "tui.py|tui.py::action_reload": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::action_reload",
+   "start_line": 668,
+   "end_line": 674,
+   "type": "FUNCTION",
+   "content_hash": "758c208c7f85de76"
+  },
+  "tui.py|tui.py::action_new_tab": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::action_new_tab",
+   "start_line": 675,
+   "end_line": 677,
+   "type": "FUNCTION",
+   "content_hash": "3a7701f196816993"
+  },
+  "tui.py|tui.py::action_close_tab": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::action_close_tab",
+   "start_line": 678,
+   "end_line": 680,
+   "type": "FUNCTION",
+   "content_hash": "c10916498c837282"
+  },
+  "tui.py|tui.py::_close_tab": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_close_tab",
+   "start_line": 681,
+   "end_line": 689,
+   "type": "FUNCTION",
+   "content_hash": "de86ed539d9af568"
+  },
+  "tui.py|tui.py::action_bookmark": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::action_bookmark",
+   "start_line": 690,
+   "end_line": 702,
+   "type": "FUNCTION",
+   "content_hash": "267080ad08ede579"
+  },
+  "tui.py|tui.py::action_bookmarks": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::action_bookmarks",
+   "start_line": 703,
+   "end_line": 706,
+   "type": "FUNCTION",
+   "content_hash": "fbed50c69d560d81"
+  },
+  "tui.py|tui.py::_bookmark_result": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_bookmark_result",
+   "start_line": 707,
+   "end_line": 719,
+   "type": "FUNCTION",
+   "content_hash": "465cd2ddd71520c2"
+  },
+  "tui.py|tui.py::action_download": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::action_download",
+   "start_line": 720,
+   "end_line": 731,
+   "type": "FUNCTION",
+   "content_hash": "1c2b0d0a2e67b9ea"
+  },
+  "tui.py|tui.py::action_search": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::action_search",
+   "start_line": 732,
+   "end_line": 736,
+   "type": "FUNCTION",
+   "content_hash": "fa10a33cfc355f7d"
+  },
+  "tui.py|tui.py::_find_next": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_find_next",
+   "start_line": 737,
+   "end_line": 757,
+   "type": "FUNCTION",
+   "content_hash": "3acf812a0947ca27"
+  },
+  "tui.py|tui.py::action_copy_url": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::action_copy_url",
+   "start_line": 758,
+   "end_line": 764,
+   "type": "FUNCTION",
+   "content_hash": "6c78cc81bfd12591"
+  },
+  "tui.py|tui.py::action_toggle_theme": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::action_toggle_theme",
+   "start_line": 765,
+   "end_line": 771,
+   "type": "FUNCTION",
+   "content_hash": "49c0d0b72f896da3"
+  },
+  "tui.py|tui.py::palette_actions": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::palette_actions",
+   "start_line": 772,
+   "end_line": 781,
+   "type": "FUNCTION",
+   "content_hash": "3e9b3fa5fee4d7cf"
+  },
+  "tui.py|tui.py::_palette_new_tab": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_palette_new_tab",
+   "start_line": 782,
+   "end_line": 784,
+   "type": "FUNCTION",
+   "content_hash": "b78f39856a4ec356"
+  },
+  "tui.py|tui.py::_palette_close_tab": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::_palette_close_tab",
+   "start_line": 785,
+   "end_line": 788,
+   "type": "FUNCTION",
+   "content_hash": "5bf85d192c5ffae8"
+  },
+  "tui.py|tui.py::main": {
+   "file_path": "tui.py",
+   "qualified_name": "tui.py::main",
+   "start_line": 789,
+   "end_line": 804,
+   "type": "FUNCTION",
+   "content_hash": "9e787b0b611089bc"
+  }
+ },
+ "components": [
+  {
+   "name": "root: tui",
+   "description": "root: tui groups 5 files (py) around gopher2_home, identity_path, trust_path, fingerprint, Identity. Author: Gris Iscomeback Email: grisiscomeback[at]gmail[dot]com License: GPL v3...",
+   "key_entities": [
+    {
+     "qualified_name": "identity.py::gopher2_home",
+     "reference_file": "identity.py",
+     "reference_start_line": 13,
+     "reference_end_line": 16
+    },
+    {
+     "qualified_name": "identity.py::identity_path",
+     "reference_file": "identity.py",
+     "reference_start_line": 17,
+     "reference_end_line": 20
+    },
+    {
+     "qualified_name": "identity.py::trust_path",
+     "reference_file": "identity.py",
+     "reference_start_line": 21,
+     "reference_end_line": 24
+    },
+    {
+     "qualified_name": "identity.py::fingerprint",
+     "reference_file": "identity.py",
+     "reference_start_line": 25,
+     "reference_end_line": 31
+    },
+    {
+     "qualified_name": "identity.py::Identity",
+     "reference_file": "identity.py",
+     "reference_start_line": 32,
+     "reference_end_line": 32
+    },
+    {
+     "qualified_name": "identity.py::__init__",
+     "reference_file": "identity.py",
+     "reference_start_line": 33,
+     "reference_end_line": 36
+    },
+    {
+     "qualified_name": "identity.py::load_or_create",
+     "reference_file": "identity.py",
+     "reference_start_line": 37,
+     "reference_end_line": 55
+    },
+    {
+     "qualified_name": "identity.py::public_hex",
+     "reference_file": "identity.py",
+     "reference_start_line": 56,
+     "reference_end_line": 61
+    }
+   ],
+   "source_cluster_ids": [],
+   "file_methods": [
+    {
+     "file_path": "app.py",
+     "methods": []
+    },
+    {
+     "file_path": "client.py",
+     "methods": [
+      "client.py::SecureSession",
+      "client.py::__init__",
+      "client.py::get_public_key_fingerprint",
+      "client.py::get_public_key_bytes",
+      "client.py::derive_shared_key",
+      "client.py::encrypt",
+      "client.py::decrypt",
+      "client.py::decrypt_response",
+      "client.py::get_known_hosts_path",
+      "client.py::save_server_fingerprint",
+      "client.py::get_saved_fingerprint",
+      "client.py::forget_server_fingerprint",
+      "client.py::_term_width",
+      "client.py::recv_exact",
+      "client.py::socks5_connect",
+      "client.py::get_identity",
+      "client.py::Gopher2Connection",
+      "client.py::__init__",
+      "client.py::_open_socket",
+      "client.py::connect",
+      "client.py::_fetch_once",
+      "client.py::fetch",
+      "client.py::close",
+      "client.py::fetch_frames",
+      "client.py::fetch_gopher2",
+      "client.py::play_animation_if_needed",
+      "client.py::extract_links",
+      "client.py::extract_forms",
+      "client.py::build_query",
+      "client.py::display_content",
+      "client.py::_navigate",
+      "client.py::_submit_form",
+      "client.py::browse",
+      "client.py::main"
+     ]
+    },
+    {
+     "file_path": "identity.py",
+     "methods": [
+      "identity.py::gopher2_home",
+      "identity.py::identity_path",
+      "identity.py::trust_path",
+      "identity.py::fingerprint",
+      "identity.py::Identity",
+      "identity.py::__init__",
+      "identity.py::load_or_create",
+      "identity.py::public_hex",
+      "identity.py::fingerprint",
+      "identity.py::sign",
+      "identity.py::verify",
+      "identity.py::TrustStore",
+      "identity.py::__init__",
+      "identity.py::_load",
+      "identity.py::_save",
+      "identity.py::get",
+      "identity.py::set_level",
+      "identity.py::attest",
+      "identity.py::verify_attestation",
+      "identity.py::score",
+      "identity.py::main"
+     ]
+    },
+    {
+     "file_path": "tests/test_smoke.py",
+     "methods": [
+      "tests/test_smoke.py::test_secure_session_roundtrip",
+      "tests/test_smoke.py::test_identity_sign_verify",
+      "tests/test_smoke.py::test_trust_attestation",
+      "tests/test_smoke.py::test_split_inline_animation"
+     ]
+    },
+    {
+     "file_path": "tui.py",
+     "methods": [
+      "tui.py::parse_url",
+      "tui.py::bookmarks_path",
+      "tui.py::load_bookmarks",
+      "tui.py::save_bookmarks",
+      "tui.py::Page",
+      "tui.py::__init__",
+      "tui.py::TabState",
+      "tui.py::__init__",
+      "tui.py::selector",
+      "tui.py::TrustScreen",
+      "tui.py::__init__",
+      "tui.py::compose",
+      "tui.py::on_button_pressed",
+      "tui.py::action_trust",
+      "tui.py::action_reject",
+      "tui.py::FormScreen",
+      "tui.py::__init__",
+      "tui.py::compose",
+      "tui.py::on_button_pressed",
+      "tui.py::action_cancel",
+      "tui.py::BookmarksScreen",
+      "tui.py::__init__",
+      "tui.py::compose",
+      "tui.py::on_button_pressed",
+      "tui.py::on_list_view_selected",
+      "tui.py::action_delete",
+      "tui.py::action_close",
+      "tui.py::GopherCommands",
+      "tui.py::search",
+      "tui.py::discover",
+      "tui.py::GopherTUI",
+      "tui.py::__init__",
+      "tui.py::compose",
+      "tui.py::on_mount",
+      "tui.py::on_unmount",
+      "tui.py::_get_conn",
+      "tui.py::_ask_trust",
+      "tui.py::show",
+      "tui.py::done",
+      "tui.py::_new_tab",
+      "tui.py::on_tabs_tab_activated",
+      "tui.py::_show_tab",
+      "tui.py::_load_current",
+      "tui.py::_fetch",
+      "tui.py::_loaded",
+      "tui.py::_clean",
+      "tui.py::_make_page",
+      "tui.py::_render_page",
+      "tui.py::_set_content",
+      "tui.py::_start_animation",
+      "tui.py::_next_frame",
+      "tui.py::_show_frame",
+      "tui.py::_stop_animation",
+      "tui.py::_refresh_links",
+      "tui.py::_set_status",
+      "tui.py::_current_url",
+      "tui.py::action_goto_digit",
+      "tui.py::_flush_digit_buffer",
+      "tui.py::_open_dest",
+      "tui.py::navigate",
+      "tui.py::open_bookmark",
+      "tui.py::on_list_view_selected",
+      "tui.py::_open_form",
+      "tui.py::done",
+      "tui.py::on_input_submitted",
+      "tui.py::action_focus_url",
+      "tui.py::action_back",
+      "tui.py::action_forward",
+      "tui.py::action_reload",
+      "tui.py::action_new_tab",
+      "tui.py::action_close_tab",
+      "tui.py::_close_tab",
+      "tui.py::action_bookmark",
+      "tui.py::action_bookmarks",
+      "tui.py::_bookmark_result",
+      "tui.py::action_download",
+      "tui.py::action_search",
+      "tui.py::_find_next",
+      "tui.py::action_copy_url",
+      "tui.py::action_toggle_theme",
+      "tui.py::palette_actions",
+      "tui.py::_palette_new_tab",
+      "tui.py::_palette_close_tab",
+      "tui.py::main"
+     ]
+    }
+   ],
+   "component_id": "1",
+   "can_expand": false,
+   "components": [],
+   "components_relations": [],
+   "layer": "utility",
+   "symbol_count": 143,
+   "top_symbols": [
+    {
+     "n": "gopher2_home",
+     "k": "function"
+    },
+    {
+     "n": "identity_path",
+     "k": "function"
+    },
+    {
+     "n": "trust_path",
+     "k": "function"
+    }
+   ],
+   "top_symbols_more": 121,
+   "hub": true
+  },
+  {
+   "name": "root: server",
+   "description": "root: server groups 3 files (py) around terminal_width, resolve_public_path, _composite, _frame_to_halfblock, _render_cached. improved replacement for image_to_ansi / image_to_bash Combines the best of...",
+   "key_entities": [
+    {
+     "qualified_name": "image_renderer.py::terminal_width",
+     "reference_file": "image_renderer.py",
+     "reference_start_line": 32,
+     "reference_end_line": 36
+    },
+    {
+     "qualified_name": "image_renderer.py::resolve_public_path",
+     "reference_file": "image_renderer.py",
+     "reference_start_line": 37,
+     "reference_end_line": 54
+    },
+    {
+     "qualified_name": "image_renderer.py::_composite",
+     "reference_file": "image_renderer.py",
+     "reference_start_line": 55,
+     "reference_end_line": 64
+    },
+    {
+     "qualified_name": "image_renderer.py::_frame_to_halfblock",
+     "reference_file": "image_renderer.py",
+     "reference_start_line": 65,
+     "reference_end_line": 98
+    },
+    {
+     "qualified_name": "image_renderer.py::_render_cached",
+     "reference_file": "image_renderer.py",
+     "reference_start_line": 99,
+     "reference_end_line": 131
+    },
+    {
+     "qualified_name": "image_renderer.py::render_image",
+     "reference_file": "image_renderer.py",
+     "reference_start_line": 132,
+     "reference_end_line": 153
+    },
+    {
+     "qualified_name": "image_renderer.py::split_animation",
+     "reference_file": "image_renderer.py",
+     "reference_start_line": 154,
+     "reference_end_line": 183
+    },
+    {
+     "qualified_name": "image_renderer.py::split_inline_animation",
+     "reference_file": "image_renderer.py",
+     "reference_start_line": 184,
+     "reference_end_line": 200
+    }
+   ],
+   "source_cluster_ids": [],
+   "file_methods": [
+    {
+     "file_path": "ansi_widgets.py",
+     "methods": [
+      "ansi_widgets.py::_clamp",
+      "ansi_widgets.py::_sanitize_key",
+      "ansi_widgets.py::_sanitize_value",
+      "ansi_widgets.py::bar_chart",
+      "ansi_widgets.py::bordered_panel",
+      "ansi_widgets.py::progress_bar",
+      "ansi_widgets.py::ansi_time_theme"
+     ]
+    },
+    {
+     "file_path": "image_renderer.py",
+     "methods": [
+      "image_renderer.py::terminal_width",
+      "image_renderer.py::resolve_public_path",
+      "image_renderer.py::_composite",
+      "image_renderer.py::_frame_to_halfblock",
+      "image_renderer.py::_render_cached",
+      "image_renderer.py::render_image",
+      "image_renderer.py::split_animation",
+      "image_renderer.py::split_inline_animation",
+      "image_renderer.py::parse_img_tag"
+     ]
+    },
+    {
+     "file_path": "server.py",
+     "methods": [
+      "server.py::SecureSession",
+      "server.py::__init__",
+      "server.py::get_public_key_bytes",
+      "server.py::derive_shared_key",
+      "server.py::encrypt",
+      "server.py::decrypt",
+      "server.py::_server_key_path",
+      "server.py::load_server_key",
+      "server.py::recv_exact",
+      "server.py::_replay_seen",
+      "server.py::load_authorized_keys",
+      "server.py::split_request",
+      "server.py::verify_auth",
+      "server.py::deny",
+      "server.py::markdown_to_ansi",
+      "server.py::escape_ansi",
+      "server.py::_link_repl",
+      "server.py::_a_repl",
+      "server.py::load_selectors",
+      "server.py::safe_print",
+      "server.py::restricted_exec",
+      "server.py::target",
+      "server.py::image_to_ansi",
+      "server.py::parse_query",
+      "server.py::sanitize_text",
+      "server.py::guestbook_load",
+      "server.py::guestbook_add",
+      "server.py::render_form_block",
+      "server.py::render_selector",
+      "server.py::_render_img_block",
+      "server.py::_render_gif_block",
+      "server.py::_solo_input",
+      "server.py::_serve_selector",
+      "server.py::handle_client",
+      "server.py::main"
+     ]
+    }
+   ],
+   "component_id": "2",
+   "can_expand": false,
+   "components": [],
+   "components_relations": [],
+   "layer": "presentation",
+   "symbol_count": 51,
+   "top_symbols": [
+    {
+     "n": "terminal_width",
+     "k": "function"
+    },
+    {
+     "n": "resolve_public_path",
+     "k": "function"
+    },
+    {
+     "n": "_composite",
+     "k": "function"
+    }
+   ],
+   "top_symbols_more": 48,
+   "hub": false
+  }
+ ],
+ "components_relations": [
+  {
+   "relation": "calls into",
+   "src_name": "root: tui",
+   "dst_name": "root: server",
+   "evidence": "3 imports, 5 calls across the boundary",
+   "import_count": 3,
+   "call_count": 5,
+   "key_edges": [
+    {
+     "source": "client.py|client.py::display_content",
+     "target": "image_renderer.py|image_renderer.py::split_animation",
+     "call_sites": [
+      {
+       "line": 509,
+       "column": 29
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "tests/test_smoke.py|tests/test_smoke.py::test_split_inline_animation",
+     "target": "image_renderer.py|image_renderer.py::split_inline_animation",
+     "call_sites": [
+      {
+       "line": 41,
+       "column": 34
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "tests/test_smoke.py|tests/test_smoke.py::test_split_inline_animation",
+     "target": "image_renderer.py|image_renderer.py::split_inline_animation",
+     "call_sites": [
+      {
+       "line": 46,
+       "column": 11
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "tui.py|tui.py::_make_page",
+     "target": "image_renderer.py|image_renderer.py::split_inline_animation",
+     "call_sites": [
+      {
+       "line": 452,
+       "column": 17
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "tui.py|tui.py::_make_page",
+     "target": "image_renderer.py|image_renderer.py::split_animation",
+     "call_sites": [
+      {
+       "line": 460,
+       "column": 30
+      }
+     ],
+     "description": ""
+    }
+   ],
+   "src_id": "1",
+   "dst_id": "2",
+   "is_static": true,
+   "all_edges": [
+    {
+     "source": "client.py|client.py::display_content",
+     "target": "image_renderer.py|image_renderer.py::split_animation",
+     "call_sites": [
+      {
+       "line": 509,
+       "column": 29
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "tests/test_smoke.py|tests/test_smoke.py::test_split_inline_animation",
+     "target": "image_renderer.py|image_renderer.py::split_inline_animation",
+     "call_sites": [
+      {
+       "line": 41,
+       "column": 34
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "tests/test_smoke.py|tests/test_smoke.py::test_split_inline_animation",
+     "target": "image_renderer.py|image_renderer.py::split_inline_animation",
+     "call_sites": [
+      {
+       "line": 46,
+       "column": 11
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "tui.py|tui.py::_make_page",
+     "target": "image_renderer.py|image_renderer.py::split_inline_animation",
+     "call_sites": [
+      {
+       "line": 452,
+       "column": 17
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "tui.py|tui.py::_make_page",
+     "target": "image_renderer.py|image_renderer.py::split_animation",
+     "call_sites": [
+      {
+       "line": 460,
+       "column": 30
+      }
+     ],
+     "description": ""
+    }
+   ]
+  },
+  {
+   "relation": "calls into",
+   "src_name": "root: server",
+   "dst_name": "root: tui",
+   "evidence": "1 imports, 26 calls across the boundary",
+   "import_count": 1,
+   "call_count": 26,
+   "key_edges": [
+    {
+     "source": "ansi_widgets.py|ansi_widgets.py::bordered_panel",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 82,
+       "column": 12
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "image_renderer.py|image_renderer.py::_render_cached",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 117,
+       "column": 37
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "image_renderer.py|image_renderer.py::parse_img_tag",
+     "target": "tui.py|tui.py::search",
+     "call_sites": [
+      {
+       "line": 203,
+       "column": 8
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::_server_key_path",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 85,
+       "column": 10
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::_server_key_path",
+     "target": "identity.py|identity.py::gopher2_home",
+     "call_sites": [
+      {
+       "line": 91,
+       "column": 12
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 123,
+       "column": 8
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::verify_auth",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 188,
+       "column": 18
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::verify_auth",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 188,
+       "column": 36
+      }
+     ],
+     "description": ""
+    }
+   ],
+   "src_id": "2",
+   "dst_id": "1",
+   "is_static": true,
+   "all_edges": [
+    {
+     "source": "ansi_widgets.py|ansi_widgets.py::bordered_panel",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 82,
+       "column": 12
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "image_renderer.py|image_renderer.py::_render_cached",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 117,
+       "column": 37
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "image_renderer.py|image_renderer.py::parse_img_tag",
+     "target": "tui.py|tui.py::search",
+     "call_sites": [
+      {
+       "line": 203,
+       "column": 8
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::_server_key_path",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 85,
+       "column": 10
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::_server_key_path",
+     "target": "identity.py|identity.py::gopher2_home",
+     "call_sites": [
+      {
+       "line": 91,
+       "column": 12
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 123,
+       "column": 8
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::verify_auth",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 188,
+       "column": 18
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::verify_auth",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 188,
+       "column": 36
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::verify_auth",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 188,
+       "column": 54
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::verify_auth",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 189,
+       "column": 12
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::verify_auth",
+     "target": "identity.py|identity.py::fingerprint",
+     "call_sites": [
+      {
+       "line": 204,
+       "column": 30
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::verify_auth",
+     "target": "identity.py|identity.py::verify",
+     "call_sites": [
+      {
+       "line": 208,
+       "column": 11
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::markdown_to_ansi",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 274,
+       "column": 16
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::render_selector",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 495,
+       "column": 32
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::render_selector",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 496,
+       "column": 17
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::render_selector",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 521,
+       "column": 14
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::render_selector",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 522,
+       "column": 21
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::render_selector",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 527,
+       "column": 32
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::render_selector",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 528,
+       "column": 52
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::render_selector",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 529,
+       "column": 53
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::render_selector",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 533,
+       "column": 11
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::render_selector",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 534,
+       "column": 26
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::render_selector",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 534,
+       "column": 53
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::_serve_selector",
+     "target": "identity.py|identity.py::get",
+     "call_sites": [
+      {
+       "line": 654,
+       "column": 15
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::handle_client",
+     "target": "client.py|client.py::close",
+     "call_sites": [
+      {
+       "line": 710,
+       "column": 8
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "server.py|server.py::main",
+     "target": "client.py|client.py::close",
+     "call_sites": [
+      {
+       "line": 732,
+       "column": 8
+      }
+     ],
+     "description": ""
+    }
+   ]
+  }
+ ]
+}

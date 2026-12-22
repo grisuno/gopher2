@@ -14,56 +14,98 @@
 - Imported by: `server.py`
 
 ## app.py
-- Doc: Autor: Gris Iscomeback Correo electrónico: grisiscomeback[at]gmail[dot]com Fecha de creación...
+- Doc: Author: Gris Iscomeback Email: grisiscomeback[at]gmail[dot]com License: GPL v3  Description...
 - Layer: utility
 - Language: py
+- Imported by: `tui.py`
 
 ## client.py
-- Doc: SecureSession: Negocia una clave AES efímera mediante ECDH (X25519) y HKDF.
+- Doc: SecureSession: Negotiates an ephemeral AES key via ECDH (X25519) and HKDF.
 - Layer: infrastructure
 - Language: py
 - Symbols:
-  - `SecureSession` (class, line 24) `class SecureSession`
-  - `decrypt_response` (method, line 101) `def decrypt_response(b64_data)`
-  - `get_known_hosts_path` (method, line 117) `def get_known_hosts_path()`
-  - `save_server_fingerprint` (method, line 121) `def save_server_fingerprint(host, port, fingerprint)`
-  - `get_saved_fingerprint` (method, line 126) `def get_saved_fingerprint(host, port)`
-  - `_term_width` (method, line 139) `def _term_width(default)`
-  - `fetch_gopher2` (method, line 147) `def fetch_gopher2(url)`
-  - `play_animation_if_needed` (method, line 220) `def play_animation_if_needed(base_selector, host, port, session)`
-  - `extract_links` (method, line 325) `def extract_links(content)`
-  - `extract_forms` (method, line 335) `def extract_forms(content)`
-  - `build_query` (method, line 352) `def build_query(action, answers)`
-  - `display_content` (method, line 361) `def display_content(content)`
-  - `_navigate` (method, line 401) `def _navigate(dest, host0, port0, history, idx)`
-  - `_submit_form` (method, line 411) `def _submit_form(form)`
-  - `browse` (method, line 427) `def browse(start_url)`
-  - `main` (method, line 527) `def main()`
-  - `__init__` (method, line 32) `def __init__(self)`
-  - `get_public_key_fingerprint` (method, line 38) `def get_public_key_fingerprint(self)`
-  - `get_public_key_bytes` (method, line 47) `def get_public_key_bytes(self)`
-  - `derive_shared_key` (method, line 54) `def derive_shared_key(self, peer_public_key_bytes)`
-  - `encrypt` (method, line 75) `def encrypt(self, plaintext)`
-  - `decrypt` (method, line 85) `def decrypt(self, data)`
-- Depends on: `image_renderer.py`
+  - `SecureSession` (class, line 26) `class SecureSession`
+  - `decrypt_response` (function, line 103) `def decrypt_response(b64_data)`
+  - `get_known_hosts_path` (function, line 119) `def get_known_hosts_path()`
+  - `save_server_fingerprint` (function, line 122) `def save_server_fingerprint(host, port, fingerprint)`
+  - `get_saved_fingerprint` (function, line 127) `def get_saved_fingerprint(host, port)`
+  - `forget_server_fingerprint` (function, line 141) `def forget_server_fingerprint(host, port)`
+  - `_term_width` (function, line 155) `def _term_width(default)`
+  - `recv_exact` (function, line 163) `def recv_exact(sock, n)`
+  - `socks5_connect` (function, line 173) `def socks5_connect(proxy, host, port, timeout)`
+  - `get_identity` (function, line 208) `def get_identity()`
+  - `Gopher2Connection` (class, line 216) `class Gopher2Connection`
+  - `fetch_frames` (function, line 329) `def fetch_frames(conn, base_selector, max_frames)`
+  - `fetch_gopher2` (function, line 341) `def fetch_gopher2(url, socks, trust_prompt)`
+  - `play_animation_if_needed` (function, line 364) `def play_animation_if_needed(base_selector, host, port, session)`
+  - `extract_links` (function, line 467) `def extract_links(content)`
+  - `extract_forms` (function, line 477) `def extract_forms(content)`
+  - `build_query` (function, line 494) `def build_query(action, answers)`
+  - `display_content` (function, line 503) `def display_content(content)`
+  - `_navigate` (function, line 543) `def _navigate(dest, host0, port0, history, idx)`
+  - `_submit_form` (function, line 553) `def _submit_form(form)`
+  - `browse` (function, line 569) `def browse(start_url, socks)`
+  - `main` (function, line 669) `def main()`
+  - `__init__` (method, line 34) `def __init__(self)`
+  - `get_public_key_fingerprint` (method, line 40) `def get_public_key_fingerprint(self)`
+  - `get_public_key_bytes` (method, line 49) `def get_public_key_bytes(self)`
+  - `derive_shared_key` (method, line 56) `def derive_shared_key(self, peer_public_key_bytes)`
+  - `encrypt` (method, line 77) `def encrypt(self, plaintext)`
+  - `decrypt` (method, line 87) `def decrypt(self, data)`
+  - `__init__` (method, line 220) `def __init__(self, host, port, socks, trust_prompt, timeout)`
+  - `_open_socket` (method, line 231) `def _open_socket(self)`
+  - `connect` (method, line 236) `def connect(self)`
+  - `_fetch_once` (method, line 278) `def _fetch_once(self, selector, width, sign)`
+  - `fetch` (method, line 304) `def fetch(self, selector, width, sign)`
+  - `close` (method, line 319) `def close(self)`
+- Depends on: `identity.py`, `image_renderer.py`
+- Imported by: `tests/test_smoke.py`, `tui.py`
+
+## identity.py
+- Layer: utility
+- Language: py
+- Symbols:
+  - `gopher2_home` (function, line 13) `def gopher2_home()`
+  - `identity_path` (function, line 17) `def identity_path()`
+  - `trust_path` (function, line 21) `def trust_path()`
+  - `fingerprint` (function, line 25) `def fingerprint(pub_hex)`
+  - `Identity` (class, line 32) `class Identity`
+  - `TrustStore` (class, line 78) `class TrustStore`
+  - `main` (function, line 150) `def main(argv)`
+  - `__init__` (method, line 33) `def __init__(self, private_key)`
+  - `load_or_create` (method, line 37) `def load_or_create(cls, path)`
+  - `public_hex` (method, line 56) `def public_hex(self)`
+  - `fingerprint` (method, line 62) `def fingerprint(self)`
+  - `sign` (method, line 65) `def sign(self, data)`
+  - `verify` (method, line 69) `def verify(pub_hex, data, sig_hex)`
+  - `__init__` (method, line 79) `def __init__(self, path)`
+  - `_load` (method, line 83) `def _load(self)`
+  - `_save` (method, line 91) `def _save(self)`
+  - `get` (method, line 98) `def get(self, peer)`
+  - `set_level` (method, line 106) `def set_level(self, peer, level, notes)`
+  - `attest` (method, line 114) `def attest(self, peer, identity)`
+  - `verify_attestation` (method, line 130) `def verify_attestation(att)`
+  - `score` (method, line 137) `def score(self, peer)`
+- Imported by: `client.py`, `server.py`, `tests/test_smoke.py`, `tui.py`
 
 ## image_renderer.py
-- Doc: — reemplazo mejorado de image_to_ansi / image_to_bash Mezcla lo mejor de LazyOwn/banner.py +...
+- Doc: improved replacement for image_to_ansi / image_to_bash Combines the best of LazyOwn/banner.py...
 - Layer: presentation
 - Language: py
 - Symbols:
-  - `terminal_width` (function, line 29) `def terminal_width(default)`
-  - `resolve_public_path` (function, line 34) `def resolve_public_path(image_path, base_dir)`
-  - `_composite` (function, line 52) `def _composite(img)`
-  - `_frame_to_halfblock` (function, line 62) `def _frame_to_halfblock(img_rgb, width)`
-  - `_render_cached` (function, line 96) `def _render_cached(full_path, mtime, width, max_frames)`
-  - `render_image` (function, line 128) `def render_image(image_path, width, max_frames, base_dir)`
-  - `split_animation` (function, line 150) `def split_animation(payload)`
-  - `parse_img_tag` (function, line 165) `def parse_img_tag(tag_body, default_width)`
-- Imported by: `client.py`, `server.py`
+  - `terminal_width` (function, line 32) `def terminal_width(default)`
+  - `resolve_public_path` (function, line 37) `def resolve_public_path(image_path, base_dir)`
+  - `_composite` (function, line 55) `def _composite(img)`
+  - `_frame_to_halfblock` (function, line 65) `def _frame_to_halfblock(img_rgb, width)`
+  - `_render_cached` (function, line 99) `def _render_cached(full_path, mtime, width, max_frames)`
+  - `render_image` (function, line 132) `def render_image(image_path, width, max_frames, base_dir)`
+  - `split_animation` (function, line 154) `def split_animation(payload)`
+  - `split_inline_animation` (function, line 184) `def split_inline_animation(payload)`
+  - `parse_img_tag` (function, line 201) `def parse_img_tag(tag_body, default_width)`
+- Imported by: `client.py`, `server.py`, `tests/test_smoke.py`, `tui.py`
 
 ## install.sh
-- Doc: Instalador para Gopher 2.0 (servidor y cliente)
+- Doc: Installer for Gopher 2.0 (server and client)
 - Layer: utility
 - Language: sh
 - Symbols:
@@ -71,35 +113,133 @@
   - `error` (function, line 13)
 
 ## server.py
-- Doc: markdown_to_ansi: Markdown -> ANSI.
+- Doc: split_request: Separa 'selector\x1fW=NN\x1fPK=..\x1fTS=..\x1fSIG=..' en (selector, campos).
 - Layer: utility
 - Language: py
 - Symbols:
-  - `SecureSession` (class, line 24) `class SecureSession`
-  - `load_server_key` (method, line 78) `def load_server_key()`
-  - `markdown_to_ansi` (method, line 104) `def markdown_to_ansi(md_text)`
-  - `load_selectors` (method, line 188) `def load_selectors()`
-  - `safe_print` (method, line 216) `def safe_print()`
-  - `restricted_exec` (method, line 220) `def restricted_exec(code, context_vars)`
-  - `image_to_ansi` (method, line 278) `def image_to_ansi(image_path, width)`
-  - `parse_query` (method, line 293) `def parse_query(selector)`
-  - `sanitize_text` (method, line 313) `def sanitize_text(s, maxlen)`
-  - `guestbook_load` (method, line 324) `def guestbook_load()`
-  - `guestbook_add` (method, line 332) `def guestbook_add(nick, msg)`
-  - `render_form_block` (method, line 343) `def render_form_block(action, inner)`
-  - `render_selector` (method, line 376) `def render_selector(selector, selectors_db, img_width)`
-  - `handle_client` (method, line 509) `def handle_client(conn, addr, selectors_db)`
-  - `main` (method, line 568) `def main()`
-  - `__init__` (method, line 28) `def __init__(self, private_key)`
-  - `get_public_key_bytes` (method, line 35) `def get_public_key_bytes(self)`
-  - `derive_shared_key` (method, line 41) `def derive_shared_key(self, peer_public_key_bytes)`
-  - `encrypt` (method, line 58) `def encrypt(self, plaintext)`
-  - `decrypt` (method, line 66) `def decrypt(self, data)`
-  - `escape_ansi` (method, line 110) `def escape_ansi(text)`
-  - `_link_repl` (method, line 114) `def _link_repl(m)`
-  - `_a_repl` (method, line 172) `def _a_repl(m)`
-  - `target` (method, line 254) `def target()`
-  - `_render_img_block` (method, line 421) `def _render_img_block(block)`
-  - `_render_gif_block` (method, line 437) `def _render_gif_block(m)`
-  - `_solo_input` (method, line 456) `def _solo_input(m)`
-- Depends on: `ansi_widgets.py`, `image_renderer.py`
+  - `SecureSession` (class, line 30) `class SecureSession`
+  - `_server_key_path` (function, line 84) `def _server_key_path()`
+  - `load_server_key` (function, line 97) `def load_server_key()`
+  - `recv_exact` (function, line 128) `def recv_exact(conn, n)`
+  - `_replay_seen` (function, line 142) `def _replay_seen(sig_hex, ts)`
+  - `load_authorized_keys` (function, line 154) `def load_authorized_keys()`
+  - `split_request` (function, line 162) `def split_request(selector)`
+  - `verify_auth` (function, line 176) `def verify_auth(base_selector, fields)`
+  - `markdown_to_ansi` (function, line 218) `def markdown_to_ansi(md_text)`
+  - `load_selectors` (function, line 302) `def load_selectors()`
+  - `safe_print` (function, line 330) `def safe_print()`
+  - `restricted_exec` (function, line 334) `def restricted_exec(code, context_vars)`
+  - `image_to_ansi` (function, line 392) `def image_to_ansi(image_path, width)`
+  - `parse_query` (function, line 407) `def parse_query(selector)`
+  - `sanitize_text` (function, line 427) `def sanitize_text(s, maxlen)`
+  - `guestbook_load` (function, line 438) `def guestbook_load()`
+  - `guestbook_add` (function, line 446) `def guestbook_add(nick, msg)`
+  - `render_form_block` (function, line 457) `def render_form_block(action, inner)`
+  - `render_selector` (function, line 490) `def render_selector(selector, selectors_db, img_width, auth)`
+  - `_serve_selector` (function, line 639) `def _serve_selector(session, conn, selector, selectors_db)`
+  - `handle_client` (function, line 667) `def handle_client(conn, addr, selectors_db)`
+  - `main` (function, line 712) `def main()`
+  - `__init__` (method, line 34) `def __init__(self, private_key)`
+  - `get_public_key_bytes` (method, line 41) `def get_public_key_bytes(self)`
+  - `derive_shared_key` (method, line 47) `def derive_shared_key(self, peer_public_key_bytes)`
+  - `encrypt` (method, line 64) `def encrypt(self, plaintext)`
+  - `decrypt` (method, line 72) `def decrypt(self, data)`
+  - `deny` (function, line 182) `def deny(reason)`
+  - `escape_ansi` (function, line 224) `def escape_ansi(text)`
+  - `_link_repl` (function, line 228) `def _link_repl(m)`
+  - `_a_repl` (function, line 286) `def _a_repl(m)`
+  - `target` (function, line 368) `def target()`
+  - `_render_img_block` (function, line 591) `def _render_img_block(block)`
+  - `_render_gif_block` (function, line 607) `def _render_gif_block(m)`
+  - `_solo_input` (function, line 626) `def _solo_input(m)`
+- Depends on: `ansi_widgets.py`, `identity.py`, `image_renderer.py`
+
+## tui.py
+- Layer: utility
+- Language: py
+- Symbols:
+  - `parse_url` (function, line 38) `def parse_url(url, default_host, default_port)`
+  - `bookmarks_path` (function, line 49) `def bookmarks_path()`
+  - `load_bookmarks` (function, line 53) `def load_bookmarks()`
+  - `save_bookmarks` (function, line 62) `def save_bookmarks(items)`
+  - `Page` (class, line 68) `class Page`
+  - `TabState` (class, line 82) `class TabState`
+  - `TrustScreen` (class, line 100) `class TrustScreen`
+  - `FormScreen` (class, line 133) `class FormScreen`
+  - `BookmarksScreen` (class, line 170) `class BookmarksScreen`
+  - `GopherCommands` (class, line 208) `class GopherCommands(Provider)`
+  - `GopherTUI` (class, line 232) `class GopherTUI(App)`
+  - `main` (function, line 789) `def main()`
+  - `__init__` (method, line 69) `def __init__(self, selector, raw, prefix, suffix, links, forms, frames, dur)`
+  - `__init__` (method, line 85) `def __init__(self, host, port, selector)`
+  - `selector` (method, line 96) `def selector(self)`
+  - `__init__` (method, line 107) `def __init__(self, host, port, fingerprint)`
+  - `compose` (method, line 113) `def compose(self)`
+  - `on_button_pressed` (method, line 123) `def on_button_pressed(self, event)`
+  - `action_trust` (method, line 126) `def action_trust(self)`
+  - `action_reject` (method, line 129) `def action_reject(self)`
+  - `__init__` (method, line 136) `def __init__(self, form)`
+  - `compose` (method, line 140) `def compose(self)`
+  - `on_button_pressed` (method, line 152) `def on_button_pressed(self, event)`
+  - `action_cancel` (method, line 166) `def action_cancel(self)`
+  - `__init__` (method, line 176) `def __init__(self, bookmarks)`
+  - `compose` (method, line 180) `def compose(self)`
+  - `on_button_pressed` (method, line 190) `def on_button_pressed(self, event)`
+  - `on_list_view_selected` (method, line 193) `def on_list_view_selected(self, event)`
+  - `action_delete` (method, line 198) `def action_delete(self)`
+  - `action_close` (method, line 204) `def action_close(self)`
+  - `search` (method, line 209) `def search(self, query)`
+  - `discover` (method, line 222) `def discover(self)`
+  - `__init__` (method, line 279) `def __init__(self, start_url, socks)`
+  - `compose` (method, line 302) `def compose(self)`
+  - `on_mount` (method, line 320) `def on_mount(self)`
+  - `on_unmount` (method, line 325) `def on_unmount(self)`
+  - `_get_conn` (method, line 332) `def _get_conn(self, host, port)`
+  - `_ask_trust` (method, line 341) `def _ask_trust(self, host, port, fingerprint)`
+  - `_new_tab` (method, line 358) `def _new_tab(self, url)`
+  - `on_tabs_tab_activated` (method, line 368) `def on_tabs_tab_activated(self, event)`
+  - `_show_tab` (method, line 377) `def _show_tab(self, tab)`
+  - `_load_current` (method, line 384) `def _load_current(self)`
+  - `_fetch` (method, line 399) `def _fetch(self, host, port, selector, tab_index, gen, width)`
+  - `_loaded` (method, line 420) `def _loaded(self, tab_index, gen, selector, content, error)`
+  - `_clean` (method, line 441) `def _clean(self, text, links, forms)`
+  - `_make_page` (method, line 448) `def _make_page(self, selector, content)`
+  - `_render_page` (method, line 469) `def _render_page(self, tab, page)`
+  - `_set_content` (method, line 486) `def _set_content(self, text)`
+  - `_start_animation` (method, line 495) `def _start_animation(self, frames, dur_ms)`
+  - `_next_frame` (method, line 502) `def _next_frame(self)`
+  - `_show_frame` (method, line 508) `def _show_frame(self)`
+  - `_stop_animation` (method, line 518) `def _stop_animation(self)`
+  - `_refresh_links` (method, line 524) `def _refresh_links(self)`
+  - `_set_status` (method, line 533) `def _set_status(self, msg)`
+  - `_current_url` (method, line 553) `def _current_url(self)`
+  - `action_goto_digit` (method, line 557) `def action_goto_digit(self, digit)`
+  - `_flush_digit_buffer` (method, line 564) `def _flush_digit_buffer(self)`
+  - `_open_dest` (method, line 577) `def _open_dest(self, dest)`
+  - `navigate` (method, line 585) `def navigate(self, selector, host, port)`
+  - `open_bookmark` (method, line 600) `def open_bookmark(self, url)`
+  - `on_list_view_selected` (method, line 604) `def on_list_view_selected(self, event)`
+  - `_open_form` (method, line 615) `def _open_form(self, form)`
+  - `on_input_submitted` (method, line 623) `def on_input_submitted(self, event)`
+  - `action_focus_url` (method, line 643) `def action_focus_url(self)`
+  - `action_back` (method, line 648) `def action_back(self)`
+  - `action_forward` (method, line 658) `def action_forward(self)`
+  - `action_reload` (method, line 668) `def action_reload(self)`
+  - `action_new_tab` (method, line 675) `def action_new_tab(self)`
+  - `action_close_tab` (method, line 678) `def action_close_tab(self)`
+  - `_close_tab` (method, line 681) `def _close_tab(self)`
+  - `action_bookmark` (method, line 690) `def action_bookmark(self)`
+  - `action_bookmarks` (method, line 703) `def action_bookmarks(self)`
+  - `_bookmark_result` (method, line 707) `def _bookmark_result(self, result)`
+  - `action_download` (method, line 720) `def action_download(self)`
+  - `action_search` (method, line 732) `def action_search(self)`
+  - `_find_next` (method, line 737) `def _find_next(self, query)`
+  - `action_copy_url` (method, line 758) `def action_copy_url(self)`
+  - `action_toggle_theme` (method, line 765) `def action_toggle_theme(self)`
+  - `palette_actions` (method, line 772) `def palette_actions(self)`
+  - `_palette_new_tab` (method, line 782) `def _palette_new_tab(self)`
+  - `_palette_close_tab` (method, line 785) `def _palette_close_tab(self)`
+  - `show` (function, line 345) `def show()`
+  - `done` (function, line 616) `def done(answers)`
+  - `done` (function, line 346) `def done(ok)`
+- Depends on: `app.py`, `client.py`, `identity.py`, `image_renderer.py`

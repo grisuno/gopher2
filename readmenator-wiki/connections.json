@@ -1,1 +1,58 @@
-[]
+[
+  {
+    "community_a": 0,
+    "community_b": 1,
+    "connection_type": "depends_on",
+    "explanation": "Extracted import edge crosses communities: client.py imports image_renderer.py.",
+    "strength": 0.9,
+    "confidence": "EXTRACTED"
+  },
+  {
+    "community_a": 1,
+    "community_b": 0,
+    "connection_type": "bridges",
+    "explanation": "Inferred cross-community bridge: ansi_widgets.py reaches client.py in 3 hops.",
+    "strength": 0.7,
+    "confidence": "INFERRED"
+  },
+  {
+    "community_a": 1,
+    "community_b": 0,
+    "connection_type": "bridges",
+    "explanation": "Inferred cross-community bridge: ansi_widgets.py reaches tests/test_smoke.py in 3 hops.",
+    "strength": 0.7,
+    "confidence": "INFERRED"
+  },
+  {
+    "community_a": 1,
+    "community_b": 0,
+    "connection_type": "bridges",
+    "explanation": "Inferred cross-community bridge: ansi_widgets.py reaches tui.py in 3 hops.",
+    "strength": 0.7,
+    "confidence": "INFERRED"
+  },
+  {
+    "community_a": 0,
+    "community_b": 1,
+    "connection_type": "bridges",
+    "explanation": "Inferred cross-community bridge: app.py reaches server.py in 3 hops.",
+    "strength": 0.7,
+    "confidence": "INFERRED"
+  },
+  {
+    "community_a": 1,
+    "community_b": 0,
+    "connection_type": "bridges",
+    "explanation": "Inferred cross-community bridge: ansi_widgets.py reaches app.py in 4 hops.",
+    "strength": 0.6,
+    "confidence": "INFERRED"
+  },
+  {
+    "community_a": 0,
+    "community_b": 2,
+    "connection_type": "shares_context",
+    "explanation": "Inferred shared context (layer utility) with no import path between community 0 (root: tui) and community 2 (orphans).",
+    "strength": 0.5,
+    "confidence": "INFERRED"
+  }
+]

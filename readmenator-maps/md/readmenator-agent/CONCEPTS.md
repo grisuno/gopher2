@@ -1,0 +1,120 @@
+# Concepts
+
+Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges (INFERRED).
+
+- `path` | files=5 | mentions=11 | `client.py`, `identity.py`, `image_renderer.py`, `server.py`, `tui.py`
+- `server` | files=5 | mentions=11 | `app.py`, `client.py`, `image_renderer.py`, `install.sh`, `server.py`
+- `public` | files=4 | mentions=12 | `client.py`, `identity.py`, `image_renderer.py`, `server.py`
+- `animation` | files=4 | mentions=9 | `client.py`, `image_renderer.py`, `tests/test_smoke.py`, `tui.py`
+- `get` | files=4 | mentions=8 | `client.py`, `identity.py`, `server.py`, `tui.py`
+- `split` | files=4 | mentions=6 | `client.py`, `image_renderer.py`, `server.py`, `tests/test_smoke.py`
+- `gopher` | files=4 | mentions=5 | `app.py`, `client.py`, `install.sh`, `tui.py`
+- `action` | files=3 | mentions=21 | `client.py`, `server.py`, `tui.py`
+- `ansi` | files=3 | mentions=14 | `ansi_widgets.py`, `image_renderer.py`, `server.py`
+- `key` | files=3 | mentions=12 | `ansi_widgets.py`, `client.py`, `server.py`
+- `width` | files=3 | mentions=10 | `client.py`, `image_renderer.py`, `server.py`
+- `frame` | files=3 | mentions=9 | `client.py`, `image_renderer.py`, `tui.py`
+- `load` | files=3 | mentions=8 | `identity.py`, `server.py`, `tui.py`
+- `render` | files=3 | mentions=8 | `image_renderer.py`, `server.py`, `tui.py`
+- `block` | files=3 | mentions=7 | `client.py`, `image_renderer.py`, `server.py`
+- `form` | files=3 | mentions=7 | `client.py`, `server.py`, `tui.py`
+- `identity` | files=3 | mentions=7 | `client.py`, `identity.py`, `tests/test_smoke.py`
+- `selector` | files=3 | mentions=7 | `client.py`, `server.py`, `tui.py`
+- `client` | files=3 | mentions=6 | `client.py`, `install.sh`, `server.py`
+- `links` | files=3 | mentions=6 | `client.py`, `server.py`, `tui.py`
+- `terminal` | files=3 | mentions=6 | `client.py`, `image_renderer.py`, `server.py`
+- `trust` | files=3 | mentions=6 | `identity.py`, `tests/test_smoke.py`, `tui.py`
+- `bytes` | files=3 | mentions=4 | `client.py`, `image_renderer.py`, `server.py`
+- `error` | files=3 | mentions=4 | `client.py`, `image_renderer.py`, `install.sh`
+- `gopher2` | files=3 | mentions=4 | `client.py`, `identity.py`, `image_renderer.py`
+- `verify` | files=3 | mentions=4 | `identity.py`, `server.py`, `tests/test_smoke.py`
+- `ask` | files=3 | mentions=3 | `client.py`, `server.py`, `tui.py`
+- `parse` | files=3 | mentions=3 | `image_renderer.py`, `server.py`, `tui.py`
+- `save` | files=3 | mentions=3 | `client.py`, `identity.py`, `tui.py`
+- `secure` | files=3 | mentions=3 | `client.py`, `server.py`, `tests/test_smoke.py`
+- `session` | files=3 | mentions=3 | `client.py`, `server.py`, `tests/test_smoke.py`
+- `image` | files=2 | mentions=9 | `image_renderer.py`, `server.py`
+- `fingerprint` | files=2 | mentions=7 | `client.py`, `identity.py`
+- `x1f` | files=2 | mentions=7 | `client.py`, `server.py`
+- `close` | files=2 | mentions=5 | `client.py`, `tui.py`
+- `decrypt` | files=2 | mentions=5 | `client.py`, `server.py`
+- `fetch` | files=2 | mentions=5 | `client.py`, `tui.py`
+- `frames` | files=2 | mentions=5 | `client.py`, `image_renderer.py`
+- `gif` | files=2 | mentions=5 | `image_renderer.py`, `server.py`
+- `open` | files=2 | mentions=5 | `client.py`, `tui.py`
+- `cache` | files=2 | mentions=4 | `image_renderer.py`, `server.py`
+- `content` | files=2 | mentions=4 | `client.py`, `tui.py`
+- `encrypt` | files=2 | mentions=4 | `client.py`, `server.py`
+- `inline` | files=2 | mentions=4 | `image_renderer.py`, `tests/test_smoke.py`
+- `over` | files=2 | mentions=4 | `image_renderer.py`, `server.py`
+- `renderer` | files=2 | mentions=4 | `image_renderer.py`, `server.py`
+- `return` | files=2 | mentions=4 | `client.py`, `image_renderer.py`
+- `returns` | files=2 | mentions=4 | `client.py`, `image_renderer.py`
+- `anim` | files=2 | mentions=3 | `client.py`, `image_renderer.py`
+- `animated` | files=2 | mentions=3 | `client.py`, `image_renderer.py`
+
+## Verb Edges
+
+- `animation` --depends_on--> `gopher2` (strength 1.00)
+- `animation` --depends_on--> `path` (strength 1.00)
+- `animation` --depends_on--> `public` (strength 1.00)
+- `action` --depends_on--> `gopher2` (strength 0.88)
+- `action` --depends_on--> `path` (strength 0.88)
+- `action` --depends_on--> `public` (strength 0.88)
+- `ask` --depends_on--> `gopher2` (strength 0.88)
+- `ask` --depends_on--> `path` (strength 0.88)
+- `ask` --depends_on--> `public` (strength 0.88)
+- `form` --depends_on--> `gopher2` (strength 0.88)
+- `form` --depends_on--> `path` (strength 0.88)
+- `form` --depends_on--> `public` (strength 0.88)
+- `get` --depends_on--> `gopher2` (strength 0.88)
+- `get` --depends_on--> `path` (strength 0.88)
+- `get` --depends_on--> `public` (strength 0.88)
+- `links` --depends_on--> `gopher2` (strength 0.88)
+- `links` --depends_on--> `path` (strength 0.88)
+- `links` --depends_on--> `public` (strength 0.88)
+- `path` --depends_on--> `gopher2` (strength 0.88)
+- `path` --depends_on--> `public` (strength 0.88)
+- `secure` --depends_on--> `gopher2` (strength 0.88)
+- `secure` --depends_on--> `path` (strength 0.88)
+- `secure` --depends_on--> `public` (strength 0.88)
+- `selector` --depends_on--> `gopher2` (strength 0.88)
+- `selector` --depends_on--> `path` (strength 0.88)
+- `selector` --depends_on--> `public` (strength 0.88)
+- `session` --depends_on--> `gopher2` (strength 0.88)
+- `session` --depends_on--> `path` (strength 0.88)
+- `session` --depends_on--> `public` (strength 0.88)
+- `split` --depends_on--> `gopher2` (strength 0.88)
+- `split` --depends_on--> `path` (strength 0.88)
+- `split` --depends_on--> `public` (strength 0.88)
+- `animation` --depends_on--> `server` (strength 0.75)
+- `trust` --depends_on--> `gopher2` (strength 0.75)
+- `trust` --depends_on--> `path` (strength 0.75)
+- `trust` --depends_on--> `public` (strength 0.75)
+- `action` --depends_on--> `server` (strength 0.62)
+- `animation` --depends_on--> `anim` (strength 0.62)
+- `animation` --depends_on--> `animated` (strength 0.62)
+- `animation` --depends_on--> `block` (strength 0.62)
+- `animation` --depends_on--> `bytes` (strength 0.62)
+- `animation` --depends_on--> `error` (strength 0.62)
+- `animation` --depends_on--> `fingerprint` (strength 0.62)
+- `animation` --depends_on--> `frame` (strength 0.62)
+- `animation` --depends_on--> `frames` (strength 0.62)
+- `animation` --depends_on--> `get` (strength 0.62)
+- `animation` --depends_on--> `identity` (strength 0.62)
+- `animation` --depends_on--> `return` (strength 0.62)
+- `animation` --depends_on--> `returns` (strength 0.62)
+- `animation` --depends_on--> `save` (strength 0.62)
+
+## Dialectic
+
+- Thesis: `action` centralizes 3 files; Antithesis: `animation` pulls 4 files with 2 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
+- Thesis: `action` centralizes 3 files; Antithesis: `ask` pulls 3 files with 3 shared (Jaccard 1.00); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `action` centralizes 3 files; Antithesis: `block` pulls 3 files with 2 shared (Jaccard 0.50); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `action` centralizes 3 files; Antithesis: `bytes` pulls 3 files with 2 shared (Jaccard 0.50); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `action` centralizes 3 files; Antithesis: `client` pulls 3 files with 2 shared (Jaccard 0.50); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `action` centralizes 3 files; Antithesis: `close` pulls 2 files with 2 shared (Jaccard 0.67); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `action` centralizes 3 files; Antithesis: `content` pulls 2 files with 2 shared (Jaccard 0.67); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `action` centralizes 3 files; Antithesis: `decrypt` pulls 2 files with 2 shared (Jaccard 0.67); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `action` centralizes 3 files; Antithesis: `encrypt` pulls 2 files with 2 shared (Jaccard 0.67); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `action` centralizes 3 files; Antithesis: `fetch` pulls 2 files with 2 shared (Jaccard 0.67); Synthesis: should they merge, split by layer, or keep `bridges` explicit?

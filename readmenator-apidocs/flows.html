@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gopher2: architecture and execution flows</title>
+<style>
+:root{--bg:#0b0f17;--panel:#111827;--panel2:#0f172a;--line:#1f2937;--text:#e5e7eb;--muted:#94a3b8;--accent:#22d3ee;--accent2:#38bdf8;--bad:#f87171;--good:#34d399;--chip:#1e293b;--fv-box:#111c2e;--fv-entry:#0b3a4a;--fv-ext:#1d1838;--fv-cycle:#2a1630;--fv-dec:#1e1b4b;--fv-stop:#3f1d1d;--fv-hub:#0b3b2e;--fv-purple:#a78bfa;--fv-pink:#f472b6}
+:root[data-theme="light"]{--bg:#f8fafc;--panel:#ffffff;--panel2:#f1f5f9;--line:#e2e8f0;--text:#0f172a;--muted:#475569;--accent:#0891b2;--accent2:#0284c7;--bad:#b91c1c;--good:#047857;--chip:#e2e8f0;--fv-box:#eef6ff;--fv-entry:#cffafe;--fv-ext:#f3e8ff;--fv-cycle:#fce7f3;--fv-dec:#ede9fe;--fv-stop:#fee2e2;--fv-hub:#d1fae5;--fv-purple:#7c3aed;--fv-pink:#db2777}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f8fafc;--panel:#ffffff;--panel2:#f1f5f9;--line:#e2e8f0;--text:#0f172a;--muted:#475569;--accent:#0891b2;--accent2:#0284c7;--bad:#b91c1c;--good:#047857;--chip:#e2e8f0;--fv-box:#eef6ff;--fv-entry:#cffafe;--fv-ext:#f3e8ff;--fv-cycle:#fce7f3;--fv-dec:#ede9fe;--fv-stop:#fee2e2;--fv-hub:#d1fae5;--fv-purple:#7c3aed;--fv-pink:#db2777}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+header{display:flex;gap:14px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0}header .sp{margin-left:auto}header button{background:var(--chip);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer}
+main{padding:12px 24px 60px;max-width:1500px;margin:0 auto}
+
+.fv-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:18px 0;overflow:hidden}
+.fv-head{padding:14px 16px 6px}
+.fv-head h3{margin:0 0 4px;font-size:17px}
+.fv-meta{color:var(--muted);font-size:13px;margin:2px 0}
+.fv-cap{color:var(--muted);font-size:13.5px;margin:6px 0 0;max-width:980px}
+.fv-bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel2);align-items:center}
+.fv-bar button{background:var(--chip);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:4px 10px;cursor:pointer;font-size:13px}
+.fv-bar button:hover{border-color:var(--accent)}
+.fv-bar .fv-hint{color:var(--muted);font-size:12px;margin-left:auto}
+.fv-stage{position:relative;overflow:hidden;cursor:grab;background:var(--bg);touch-action:none}
+.fv-stage.drag{cursor:grabbing}
+.fv-stage svg{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none}
+.fv-card.full{position:fixed;inset:0;z-index:50;margin:0;border-radius:0;display:flex;flex-direction:column}
+.fv-card.full .fv-stage{flex:1;height:auto!important}
+.fv-panel{position:absolute;right:10px;top:10px;width:min(380px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;background:var(--panel);border:1px solid var(--accent);border-radius:10px;padding:12px 14px;box-shadow:0 14px 40px rgba(0,0,0,.45);display:none;font-size:13.5px;cursor:auto}
+.fv-panel.open{display:block}
+.fv-panel h4{margin:0 0 6px;font-size:15px;word-break:break-word}
+.fv-panel pre{white-space:pre-wrap;margin:6px 0}
+.fv-panel table{width:100%;border-collapse:collapse;font-size:12.5px}
+.fv-panel td{border-top:1px solid var(--line);padding:4px 4px;vertical-align:top}
+.fv-panel .x{float:right;cursor:pointer;color:var(--muted);border:0;background:none;font-size:16px}
+.fv-svg-text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.fv-node{cursor:pointer}
+.fv-node:hover .fv-shape{stroke-width:2.6}
+.fv-dim .fv-edge,.fv-dim .fv-node{opacity:.18}
+.fv-dim .fv-on{opacity:1}
+.fv-toc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.fv-toc a{background:var(--chip);border-radius:999px;padding:3px 11px;font-size:13px}
+.fv-edge,.fv-node{animation:fv-in .5s ease both}
+@keyframes fv-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fv-edge,.fv-node{animation:none}}
+
+#rm-cfg-scrim{position:fixed;inset:0;z-index:90;background:rgba(2,6,23,.6);opacity:0;pointer-events:none;transition:opacity .2s}
+#rm-cfg-scrim.open{opacity:1;pointer-events:auto}
+#rm-cfg-modal{position:fixed;z-index:91;top:50%;left:50%;transform:translate(-50%,-50%) scale(.98);width:min(560px,calc(100vw - 32px));max-height:min(82vh,760px);overflow:auto;background:var(--mask,var(--panel,#0b1224));color:var(--ink,var(--text,#f8fafc));border:1px solid var(--accent,#22d3ee);border-radius:14px;padding:18px 20px;box-shadow:0 24px 70px rgba(0,0,0,.5);display:none}
+#rm-cfg-modal.open{display:block;transform:translate(-50%,-50%) scale(1)}
+#rm-cfg-modal h2{margin:0 0 4px;font-size:16px}
+#rm-cfg-modal .rm-cfg-sub{color:var(--muted,#94a3b8);font-size:12px;margin:0 0 12px;line-height:1.6}
+#rm-cfg-modal .rm-cfg-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--border,var(--line,#1e293b))}
+#rm-cfg-modal label{font-size:12px;font-weight:600}
+#rm-cfg-modal .rm-cfg-help{font-size:11px;color:var(--muted,#94a3b8);grid-column:1/-1;margin:-4px 0 0}
+#rm-cfg-modal input[type="number"],#rm-cfg-modal input[type="text"],#rm-cfg-modal select,#rm-cfg-modal textarea{width:100%;background:var(--canvas,var(--bg,#020617));border:1px solid var(--border,var(--line,#1e293b));border-radius:8px;color:var(--ink,var(--text,#f8fafc));padding:6px 8px;font:inherit;font-size:12px}
+#rm-cfg-modal textarea{resize:vertical;min-height:56px;line-height:1.5}
+#rm-cfg-modal .rm-cfg-sec{margin:14px 0 2px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#94a3b8)}
+.rm-home-icon{width:12px;height:12px;flex:none;vertical-align:-1px}
+a.home .rm-home-icon{margin-right:5px}
+#rm-cfg-modal input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent,#22d3ee)}
+#rm-cfg-modal .rm-cfg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#rm-cfg-modal .rm-cfg-actions button{font-size:12px;border-radius:9px;padding:7px 12px;cursor:pointer}
+#rm-cfg-status{font-size:11.5px;color:var(--muted,#94a3b8);margin-top:10px;min-height:18px}
+@media (prefers-reduced-motion:reduce){#rm-cfg-scrim,#rm-cfg-modal{transition:none}}
+:root{--accent:#22d3ee;--accent2:#f472b6}header a.home{border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:13px}header a.home svg{width:12px;height:12px;vertical-align:-1px}</style>
+</head>
+<body>
+<header><h1>gopher2: architecture and execution flows</h1><a href="index.html">API reference</a><span class="sp"></span><button id="fv-theme" title="Toggle dark and light theme">Theme</button><button type="button" data-rm-config title="Viewer config (no reload)">Config</button></header>
+<main><p class="fv-cap">Every diagram is computed from the source with zero tokens and laid out offline: tiers come from a feedback-arc-set ordering of the component graph, flows from the resolved call graph and the Python syntax tree. Click any box for its signature, docs, and files.</p><div id="fv-host"></div></main>
+<script type="application/json" id="fv-data">{"graphs":[{"id":"architecture","title":"Tiered architecture","kind":"architecture","caption":"Each box is a component (a community of files). Arrows go from the dependent to the dependency, so the top tier orchestrates and the bottom tier is the foundation. Arrow labels count imports; thick arrows are the heaviest quarter. Red dashed arrows point upward: they are the smallest set of imports that creates every cycle and breaks the layering. Click a component to list its files.","w":479.8,"h":328.0,"meta":{"lane_titles":{"0":"Tier 1  -  entry / orchestration","1":"Tier 2  -  foundation"},"stats":{"components":3,"edges":2,"reduced":0,"cycles":[["root: tui","root: server"]],"tiers":2,"entry_components":["root: tui","root: server"]},"upward":[["root: server","root: tui",1]]},"lanes":[{"t":"Tier 1  -  entry / orchestration","y":18.0,"h":131.0},{"t":"Tier 2  -  foundation","y":185.0,"h":131.0}],"nodes":[{"id":"c0","t":"root: tui","l":["4 files, 139 symbols","Core / utility","key: identity.py, client.py, app.py"],"s":"component","o":"entry","d":{"kind":"component","summary":"4 files, 139 symbols; imports out 2, imported 1 times; part of an import cycle","layers":[["utility",3],["infrastructure",1]],"files":[{"f":"identity.py","p":"identity.py","i":4,"n":21},{"f":"client.py","p":"client.py","i":2,"n":34},{"f":"app.py","p":"app.py Author: Gris Iscomeback Email: grisiscomeback[at]gmail[dot]com License: GPL v3 Description: convenience launcher for the Gopher 2.0 server.","i":1,"n":0},{"f":"tui.py","p":"tui.py","i":0,"n":84}]},"x":151.5,"y":96.5,"w":255.0,"h":81.0},{"id":"c1","t":"root: server","l":["3 files, 51 symbols","Presentation / entry","key: image_renderer.py,..."],"s":"component","o":"entry","d":{"kind":"component","summary":"3 files, 51 symbols; imports out 1, imported 2 times; part of an import cycle","layers":[["presentation",2],["utility",1]],"files":[{"f":"image_renderer.py","p":"image_renderer.py - improved replacement for image_to_ansi / image_to_bash Combines the best of LazyOwn/banner.py with gopher2 optimizations: - half-block \"▀\" with fg=top, bg=bottom (vertical double resolution) - LANCZOS resize + terminal aspect correction (~0.5) - fast path without getpixel() (getdata / tobytes, ~10-20x faster) - RGBA -\u003e composite over background (black) for PNG/GIF with transparency - animated GIF: returns a list of ANSI frames + durations - in-memory LRU cache + optional disk cache (avoids re-render) - adaptive width: width=0/auto -\u003e detects COLUMNS, clamp 20..160 - path sanitizing same as server.py (only /public/, no ..)","i":6,"n":9},{"f":"ansi_widgets.py","p":"ansi_widgets.py","i":1,"n":7},{"f":"server.py","p":"server.py","i":0,"n":35}]},"x":151.5,"y":263.5,"w":195.6,"h":81.0},{"id":"d:(root)","t":"(root)","l":["1 files, 2 symbols","Core / utility","key: install.sh"],"s":"component","o":"default","d":{"kind":"component","summary":"1 files, 2 symbols; imports out 0, imported 0 times","layers":[["utility",1]],"files":[{"f":"install.sh","p":"install.sh - Installer for Gopher 2.0 (server and client)","i":0,"n":2}]},"x":384.4,"y":96.5,"w":142.8,"h":81.0}],"edges":[{"s":"c0","t":"c1","l":"2","y":"heavy","p":[[151.5,137.0],[151.5,180.0],[151.5,180.0],[151.5,223.0]]},{"s":"c1","t":"c0","l":"1 upward","y":"upward","p":[[249.3,263.5],[319.0,263.5],[319.0,96.5],[279.0,96.5]]}],"participants":[],"messages":[]},{"id":"control:server.py::main","title":"Control flow of server.main","kind":"control","caption":"Top to bottom: diamonds are decisions (yes goes right, no continues down), hexagons are loops with a dashed arrow back, rounded ends are returns and raises. Boxes name the project functions called at that step; click one to read what they do.","w":391.0,"h":650.0,"meta":{"entry":"server.main","file":"server.py","line":712,"score":9,"reasons":["entry-style name `main`","defined in entry file `server.py`","called from the `__main__` guard"]},"lanes":[],"nodes":[{"id":"s1","t":"start server.main","l":[],"s":"terminal","o":"entry","d":{"kind":"terminal","file":"server.py","line":0,"stmt":"start server.main"},"x":102.0,"y":42.0,"w":153.2,"h":36.0},{"id":"s2","t":"load_selectors()","l":[],"s":"box","o":"default","d":{"kind":"box","file":"server.py","line":715,"stmt":"load_selectors()","calls":[{"n":"load_selectors","d":""}]},"x":102.0,"y":132.0,"w":145.6,"h":36.0},{"id":"s3","t":"not QUIET?","l":[],"s":"decision","o":"decision","d":{"kind":"decision","file":"server.py","line":716,"stmt":"not QUIET?"},"x":102.0,"y":235.0,"w":156.0,"h":62.0},{"id":"s4","t":"try","l":[],"s":"io","o":"default","d":{"kind":"io","file":"server.py","line":725,"stmt":"try"},"x":262.0,"y":338.0,"w":96.0,"h":36.0},{"id":"s5","t":"while True","l":[],"s":"loop","o":"decision","d":{"kind":"loop","file":"server.py","line":726,"stmt":"while True"},"x":262.0,"y":428.0,"w":130.0,"h":36.0},{"id":"s6","t":"close()","l":[],"s":"box","o":"default","d":{"kind":"box","file":"server.py","line":732,"stmt":"close()","calls":[{"n":"close","d":""}]},"x":262.0,"y":518.0,"w":96.0,"h":36.0},{"id":"s7","t":"end","l":[],"s":"terminal","o":"entry","d":{"kind":"terminal","file":"server.py","line":0,"stmt":"end"},"x":262.0,"y":608.0,"w":96.0,"h":36.0}],"edges":[{"s":"s1","t":"s2","l":"","y":"solid","p":[[102.0,60.0],[102.0,87.0],[102.0,87.0],[102.0,114.0]]},{"s":"s2","t":"s3","l":"","y":"solid","p":[[102.0,150.0],[102.0,177.0],[102.0,177.0],[102.0,204.0]]},{"s":"s3","t":"s4","l":"yes","y":"solid","p":[[102.0,266.0],[102.0,293.0],[262.0,293.0],[262.0,320.0]]},{"s":"s3","t":"s4","l":"no","y":"solid","p":[[102.0,266.0],[102.0,293.0],[262.0,293.0],[262.0,320.0]]},{"s":"s4","t":"s5","l":"","y":"solid","p":[[262.0,356.0],[262.0,383.0],[262.0,383.0],[262.0,410.0]]},{"s":"s5","t":"s5","l":"each","y":"back","p":[[327.0,428.0],[367.0,428.0],[367.0,428.0],[327.0,428.0]]},{"s":"s5","t":"s6","l":"done","y":"solid","p":[[262.0,446.0],[262.0,473.0],[262.0,473.0],[262.0,500.0]]},{"s":"s4","t":"s6","l":"except KeyboardInterrupt","y":"solid","p":[[262.0,356.0],[262.0,428.0],[262.0,428.0],[262.0,500.0]]},{"s":"s6","t":"s7","l":"","y":"solid","p":[[262.0,536.0],[262.0,563.0],[262.0,563.0],[262.0,590.0]]}],"participants":[],"messages":[]},{"id":"calltree:server.py::main","title":"Call tree of server.main","kind":"calltree","caption":"Read left to right: every arrow is a call, numbered in the order it happens inside the caller. Dashed arrows reach a function already expanded elsewhere; red arrows are recursion. Same-file functions are blue, other files purple. Click a box for its signature and docs.","w":395.4,"h":99.0,"meta":{"entry":"server.main","file":"server.py","line":712,"score":9,"reasons":["entry-style name `main`","defined in entry file `server.py`","called from the `__main__` guard"]},"lanes":[],"nodes":[{"id":"server.py::main","t":"server.main","l":["server.py:712"],"s":"box","o":"entry","d":{"kind":"function","file":"server.py","line":712,"qual":"main","sig":"def main()","doc":""},"x":78.9,"y":49.5,"w":109.8,"h":51.0},{"id":"server.py::load_selectors","t":"server.load_selectors","l":["server.py:302"],"s":"box","o":"default","d":{"kind":"function","file":"server.py","line":302,"qual":"load_selectors","sig":"def load_selectors()","doc":""},"x":279.6,"y":49.5,"w":183.6,"h":51.0}],"edges":[{"s":"server.py::main","t":"server.py::load_selectors","l":"1","y":"solid","p":[[133.8,49.5],[160.8,49.5],[160.8,49.5],[187.8,49.5]]}],"participants":[],"messages":[]},{"id":"calltree:client.py::\u003cmain\u003e","title":"Call tree of client (__main__)","kind":"calltree","caption":"Read left to right: every arrow is a call, numbered in the order it happens inside the caller. Dashed arrows reach a function already expanded elsewhere; red arrows are recursion. Same-file functions are blue, other files purple. Click a box for its signature and docs.","w":1720.2,"h":1074.0,"meta":{"entry":"client (__main__)","file":"client.py","line":719,"score":8,"reasons":["`if __name__ == \"__main__\"` guard"]},"lanes":[],"nodes":[{"id":"client.py::\u003cmain\u003e","t":"client (__main__)","l":["client.py"],"s":"box","o":"entry","d":{"kind":"entry","file":"client.py","qual":"\u003cmain\u003e"},"x":100.6,"y":49.5,"w":153.2,"h":51.0},{"id":"client.py::main","t":"client.main","l":["client.py:669"],"s":"box","o":"default","d":{"kind":"function","file":"client.py","line":669,"qual":"main","sig":"def main()","doc":""},"x":286.1,"y":49.5,"w":109.8,"h":51.0},{"id":"client.py::forget_server_fingerprint","t":"client.forget_server_fingerprint","l":["client.py:141"],"s":"box","o":"default","d":{"kind":"function","file":"client.py","line":141,"qual":"forget_server_fingerprint","sig":"def forget_server_fingerprint(host, port)","doc":""},"x":528.6,"y":49.5,"w":267.2,"h":51.0},{"id":"client.py::get_known_hosts_path","t":"client.get_known_hosts_path","l":["client.py:119"],"s":"box","o":"default","d":{"kind":"function","file":"client.py","line":119,"qual":"get_known_hosts_path","sig":"def get_known_hosts_path()","doc":""},"x":853.6,"y":49.5,"w":229.2,"h":51.0},{"id":"identity.py::gopher2_home","t":"identity.gopher2_home","l":["identity.py:13"],"s":"box","o":"external","d":{"kind":"function","file":"identity.py","line":13,"qual":"gopher2_home","sig":"def gopher2_home()","doc":""},"x":1212.8,"y":49.5,"w":183.6,"h":51.0},{"id":"client.py::browse","t":"client.browse","l":["Browser mode (no trackers):","back/forward history, go N, reload.","client.py:569"],"s":"box","o":"default","d":{"kind":"function","file":"client.py","line":569,"qual":"browse","sig":"def browse(start_url, socks)","doc":"Browser mode (no trackers): back/forward history, go N, reload."},"x":528.6,"y":149.5,"w":255.0,"h":81.0},{"id":"client.py::fetch_gopher2","t":"client.fetch_gopher2","l":["Return (content, host, port,","connection) so animation can follow.","client.py:341"],"s":"box","o":"default","d":{"kind":"function","file":"client.py","line":341,"qual":"fetch_gopher2","sig":"def fetch_gopher2(url, socks, trust_prompt)","doc":"Return (content, host, port, connection) so animation can follow."},"x":853.6,"y":149.5,"w":261.6,"h":81.0},{"id":"client.py::Gopher2Connection","t":"client.Gopher2Connection","l":["Persistent encrypted connection","(X25519 + HKDF + AES-256-GCM).","client.py:216"],"s":"box","o":"default","d":{"kind":"class","file":"client.py","line":216,"qual":"Gopher2Connection","sig":"class Gopher2Connection","doc":"Persistent encrypted connection (X25519 + HKDF + AES-256-GCM)."},"x":1212.8,"y":149.5,"w":228.6,"h":81.0},{"id":"client.py::_term_width","t":"client._term_width","l":["client.py:155"],"s":"box","o":"default","d":{"kind":"function","file":"client.py","line":155,"qual":"_term_width","sig":"def _term_width(default)","doc":""},"x":1212.8,"y":249.5,"w":160.8,"h":51.0},{"id":"client.py::play_animation_if_needed","t":"client.play_animation_if_needed","l":["Play the animation if base_selector ==","'/anim'.","client.py:364"],"s":"box","o":"default","d":{"kind":"function","file":"client.py","line":364,"qual":"play_animation_if_needed","sig":"def play_animation_if_needed(base_selector, host, port, session)","doc":"Play the animation if base_selector == '/anim'."},"x":853.6,"y":264.5,"w":274.8,"h":81.0},{"id":"client.py::SecureSession","t":"client.SecureSession","l":["Negotiates an ephemeral AES key via","ECDH (X25519) and HKDF.","client.py:26"],"s":"box","o":"default","d":{"kind":"class","file":"client.py","line":26,"qual":"SecureSession","sig":"class SecureSession","doc":"Negotiates an ephemeral AES key via ECDH (X25519) and HKDF."},"x":1212.8,"y":349.5,"w":255.0,"h":81.0},{"id":"client.py::get_public_key_bytes","t":"client.SecureSession.get_public_key_bytes","l":["Return the serialized public key (32","bytes).","client.py:49"],"s":"box","o":"default","d":{"kind":"method","file":"client.py","line":49,"qual":"SecureSession.get_public_key_bytes","sig":"def get_public_key_bytes(self)","doc":"Return the serialized public key (32 bytes)."},"x":1212.8,"y":464.5,"w":335.6,"h":81.0},{"id":"client.py::get_saved_fingerprint","t":"client.get_saved_fingerprint","l":["client.py:127"],"s":"box","o":"default","d":{"kind":"function","file":"client.py","line":127,"qual":"get_saved_fingerprint","sig":"def get_saved_fingerprint(host, port)","doc":""},"x":1212.8,"y":564.5,"w":236.8,"h":51.0},{"id":"client.py::derive_shared_key","t":"client.SecureSession.derive_shared_key","l":["Deriva la clave compartida usando ECDH","+ HKDF.","client.py:56"],"s":"box","o":"default","d":{"kind":"method","file":"client.py","line":56,"qual":"SecureSession.derive_shared_key","sig":"def derive_shared_key(self, peer_public_key_bytes)","doc":"Deriva la clave compartida usando ECDH + HKDF."},"x":1212.8,"y":664.5,"w":312.8,"h":81.0},{"id":"client.py::encrypt","t":"client.SecureSession.encrypt","l":["Encrypt plaintext -\u003e nonce (12) +","ciphertext + tag (16).","client.py:77"],"s":"box","o":"default","d":{"kind":"method","file":"client.py","line":77,"qual":"SecureSession.encrypt","sig":"def encrypt(self, plaintext)","doc":"Encrypt plaintext -\u003e nonce (12) + ciphertext + tag (16)."},"x":1212.8,"y":779.5,"w":241.8,"h":81.0},{"id":"client.py::decrypt","t":"client.SecureSession.decrypt","l":["Decrypt nonce + ciphertext -\u003e","plaintext.","client.py:87"],"s":"box","o":"default","d":{"kind":"method","file":"client.py","line":87,"qual":"SecureSession.decrypt","sig":"def decrypt(self, data)","doc":"Decrypt nonce + ciphertext -\u003e plaintext."},"x":1212.8,"y":894.5,"w":236.8,"h":81.0},{"id":"client.py::display_content","t":"client.display_content","l":["Display content.","client.py:503"],"s":"box","o":"default","d":{"kind":"function","file":"client.py","line":503,"qual":"display_content","sig":"def display_content(content)","doc":"Display content."},"x":853.6,"y":372.0,"w":191.2,"h":66.0},{"id":"client.py::extract_links","t":"client.extract_links","l":["Split machine block LINKS:a|b -\u003e","(clean text, [urls]).","client.py:467"],"s":"box","o":"default","d":{"kind":"function","file":"client.py","line":467,"qual":"extract_links","sig":"def extract_links(content)","doc":"Split machine block LINKS:a|b -\u003e (clean text, [urls])."},"x":1212.8,"y":1009.5,"w":235.2,"h":81.0},{"id":"client.py::extract_forms","t":"client.extract_forms","l":["Separa bloques FORM:{json} -\u003e (texto","limpio, [forms]).","client.py:477"],"s":"box","o":"default","d":{"kind":"function","file":"client.py","line":477,"qual":"extract_forms","sig":"def extract_forms(content)","doc":"Separa bloques FORM:{json} -\u003e (texto limpio, [forms])."},"x":1565.4,"y":372.0,"w":261.6,"h":81.0},{"id":"client.py::_navigate","t":"client._navigate","l":["Resolve link (internal or gopher://)","-\u003e (history, idx, host, port).","client.py:543"],"s":"box","o":"default","d":{"kind":"function","file":"client.py","line":543,"qual":"_navigate","sig":"def _navigate(dest, host0, port0, history, idx)","doc":"Resolve link (internal or gopher://) -\u003e (history, idx, host, port)."},"x":853.6,"y":479.5,"w":261.6,"h":81.0},{"id":"client.py::_submit_form","t":"client._submit_form","l":["Ask field by field in the terminal.","client.py:553"],"s":"box","o":"default","d":{"kind":"function","file":"client.py","line":553,"qual":"_submit_form","sig":"def _submit_form(form)","doc":"Ask field by field in the terminal."},"x":853.6,"y":587.0,"w":255.0,"h":66.0},{"id":"client.py::build_query","t":"client.build_query","l":["action + dict -\u003e '/base?k=v\u0026...' con","quote.","client.py:494"],"s":"box","o":"default","d":{"kind":"function","file":"client.py","line":494,"qual":"build_query","sig":"def build_query(action, answers)","doc":"action + dict -\u003e '/base?k=v\u0026...' con quote."},"x":853.6,"y":694.5,"w":261.6,"h":81.0}],"edges":[{"s":"client.py::\u003cmain\u003e","t":"client.py::main","l":"1","y":"solid","p":[[177.2,49.5],[204.2,49.5],[204.2,49.5],[231.2,49.5]]},{"s":"client.py::main","t":"client.py::forget_server_fingerprint","l":"1","y":"solid","p":[[341.0,49.5],[368.0,49.5],[368.0,49.5],[395.0,49.5]]},{"s":"client.py::forget_server_fingerprint","t":"client.py::get_known_hosts_path","l":"1","y":"solid","p":[[662.2,49.5],[700.6,49.5],[700.6,49.5],[739.0,49.5]]},{"s":"client.py::get_known_hosts_path","t":"identity.py::gopher2_home","l":"1","y":"solid","p":[[968.2,49.5],[1044.6,49.5],[1044.6,49.5],[1121.0,49.5]]},{"s":"client.py::main","t":"client.py::browse","l":"2","y":"solid","p":[[341.0,49.5],[371.0,49.5],[371.0,149.5],[401.1,149.5]]},{"s":"client.py::browse","t":"client.py::fetch_gopher2","l":"1","y":"solid","p":[[656.1,149.5],[689.5,149.5],[689.5,149.5],[722.8,149.5]]},{"s":"client.py::fetch_gopher2","t":"client.py::Gopher2Connection","l":"1","y":"solid","p":[[984.4,149.5],[1041.5,149.5],[1041.5,149.5],[1098.5,149.5]]},{"s":"client.py::fetch_gopher2","t":"client.py::_term_width","l":"2","y":"solid","p":[[984.4,149.5],[1058.4,149.5],[1058.4,249.5],[1132.4,249.5]]},{"s":"client.py::browse","t":"client.py::play_animation_if_needed","l":"2","y":"solid","p":[[656.1,149.5],[686.2,149.5],[686.2,264.5],[716.2,264.5]]},{"s":"client.py::play_animation_if_needed","t":"client.py::SecureSession","l":"1","y":"solid","p":[[991.0,264.5],[1038.2,264.5],[1038.2,349.5],[1085.3,349.5]]},{"s":"client.py::play_animation_if_needed","t":"client.py::get_public_key_bytes","l":"2","y":"solid","p":[[991.0,264.5],[1018.0,264.5],[1018.0,464.5],[1045.0,464.5]]},{"s":"client.py::play_animation_if_needed","t":"client.py::get_saved_fingerprint","l":"3","y":"solid","p":[[991.0,264.5],[1042.7,264.5],[1042.7,564.5],[1094.4,564.5]]},{"s":"client.py::play_animation_if_needed","t":"client.py::derive_shared_key","l":"4","y":"solid","p":[[991.0,264.5],[1023.7,264.5],[1023.7,664.5],[1056.4,664.5]]},{"s":"client.py::play_animation_if_needed","t":"client.py::encrypt","l":"5","y":"solid","p":[[991.0,264.5],[1041.4,264.5],[1041.4,779.5],[1091.9,779.5]]},{"s":"client.py::play_animation_if_needed","t":"client.py::decrypt","l":"6","y":"solid","p":[[991.0,264.5],[1042.7,264.5],[1042.7,894.5],[1094.4,894.5]]},{"s":"client.py::browse","t":"client.py::display_content","l":"3","y":"solid","p":[[656.1,149.5],[707.0,149.5],[707.0,372.0],[758.0,372.0]]},{"s":"client.py::display_content","t":"client.py::extract_links","l":"1","y":"solid","p":[[949.2,372.0],[1022.2,372.0],[1022.2,1009.5],[1095.2,1009.5]]},{"s":"client.py::display_content","t":"client.py::extract_forms","l":"2","y":"solid","p":[[949.2,372.0],[1191.9,372.0],[1191.9,372.0],[1434.6,372.0]]},{"s":"client.py::browse","t":"client.py::_navigate","l":"4","y":"solid","p":[[656.1,149.5],[689.5,149.5],[689.5,479.5],[722.8,479.5]]},{"s":"client.py::browse","t":"client.py::_submit_form","l":"5","y":"solid","p":[[656.1,149.5],[691.1,149.5],[691.1,587.0],[726.1,587.0]]},{"s":"client.py::browse","t":"client.py::build_query","l":"6","y":"solid","p":[[656.1,149.5],[689.5,149.5],[689.5,694.5],[722.8,694.5]]},{"s":"client.py::main","t":"client.py::fetch_gopher2","l":"","y":"dashed","p":[[341.0,49.5],[531.9,49.5],[531.9,149.5],[722.8,149.5]]},{"s":"client.py::main","t":"client.py::play_animation_if_needed","l":"","y":"dashed","p":[[341.0,49.5],[528.6,49.5],[528.6,264.5],[716.2,264.5]]},{"s":"client.py::main","t":"client.py::display_content","l":"","y":"dashed","p":[[341.0,49.5],[549.5,49.5],[549.5,372.0],[758.0,372.0]]}],"participants":[],"messages":[]},{"id":"sequence:client.py::\u003cmain\u003e","title":"Cross-file sequence of client (__main__)","kind":"sequence","caption":"Columns are files, arrows are calls that cross a file boundary, numbered in execution order.","w":348.0,"h":136.0,"meta":{"entry":"client (__main__)","file":"client.py","line":719,"score":8,"reasons":["`if __name__ == \"__main__\"` guard"]},"lanes":[],"nodes":[],"edges":[],"participants":[{"id":"client.py","t":"client.py","f":"client.py","w":116.0,"x":82.0},{"id":"identity.py","t":"identity.py","f":"identity.py","w":116.0,"x":266.0}],"messages":[{"s":"client.py","t":"identity.py","l":"gopher2_home()","d":{"kind":"function","file":"identity.py","line":13,"qual":"gopher2_home","sig":"def gopher2_home()","doc":""},"n":1,"y":76.0,"x1":82.0,"x2":266.0}]},{"id":"calltree:identity.py::\u003cmain\u003e","title":"Call tree of identity (__main__)","kind":"calltree","caption":"Read left to right: every arrow is a call, numbered in the order it happens inside the caller. Dashed arrows reach a function already expanded elsewhere; red arrows are recursion. Same-file functions are blue, other files purple. Click a box for its signature and docs.","w":1341.8,"h":524.0,"meta":{"entry":"identity (__main__)","file":"identity.py","line":186,"score":8,"reasons":["`if __name__ == \"__main__\"` guard"]},"lanes":[],"nodes":[{"id":"identity.py::\u003cmain\u003e","t":"identity (__main__)","l":["identity.py"],"s":"box","o":"entry","d":{"kind":"entry","file":"identity.py","qual":"\u003cmain\u003e"},"x":108.2,"y":49.5,"w":168.4,"h":51.0},{"id":"identity.py::main","t":"identity.main","l":["identity.py:150"],"s":"box","o":"default","d":{"kind":"function","file":"identity.py","line":150,"qual":"main","sig":"def main(argv)","doc":""},"x":307.9,"y":49.5,"w":123.0,"h":51.0},{"id":"identity.py::load_or_create","t":"identity.Identity.load_or_create","l":["identity.py:37"],"s":"box","o":"default","d":{"kind":"method","file":"identity.py","line":37,"qual":"Identity.load_or_create","sig":"def load_or_create(cls, path)","doc":""},"x":557.0,"y":49.5,"w":267.2,"h":51.0},{"id":"identity.py::identity_path","t":"identity.identity_path","l":["identity.py:17"],"s":"box","o":"default","d":{"kind":"function","file":"identity.py","line":17,"qual":"identity_path","sig":"def identity_path()","doc":""},"x":901.0,"y":49.5,"w":191.2,"h":51.0},{"id":"identity.py::gopher2_home","t":"identity.gopher2_home","l":["identity.py:13"],"s":"box","o":"default","d":{"kind":"function","file":"identity.py","line":13,"qual":"gopher2_home","sig":"def gopher2_home()","doc":""},"x":1214.6,"y":49.5,"w":183.6,"h":51.0},{"id":"identity.py::TrustStore","t":"identity.TrustStore","l":["identity.py:78"],"s":"box","o":"default","d":{"kind":"class","file":"identity.py","line":78,"qual":"TrustStore","sig":"class TrustStore","doc":""},"x":557.0,"y":134.5,"w":168.4,"h":51.0},{"id":"identity.py::attest","t":"identity.TrustStore.attest","l":["identity.py:114"],"s":"box","o":"default","d":{"kind":"method","file":"identity.py","line":114,"qual":"TrustStore.attest","sig":"def attest(self, peer, identity)","doc":""},"x":557.0,"y":304.5,"w":221.6,"h":51.0},{"id":"identity.py::sign","t":"identity.Identity.sign","l":["identity.py:65"],"s":"box","o":"default","d":{"kind":"method","file":"identity.py","line":65,"qual":"Identity.sign","sig":"def sign(self, data)","doc":""},"x":901.0,"y":389.5,"w":191.2,"h":51.0},{"id":"identity.py::get","t":"identity.TrustStore.get","l":["identity.py:98"],"s":"box","o":"default","d":{"kind":"method","file":"identity.py","line":98,"qual":"TrustStore.get","sig":"def get(self, peer)","doc":""},"x":901.0,"y":304.5,"w":198.8,"h":51.0},{"id":"identity.py::_save","t":"identity.TrustStore._save","l":["identity.py:91"],"s":"box","o":"default","d":{"kind":"method","file":"identity.py","line":91,"qual":"TrustStore._save","sig":"def _save(self)","doc":""},"x":901.0,"y":474.5,"w":214.0,"h":51.0},{"id":"identity.py::set_level","t":"identity.TrustStore.set_level","l":["identity.py:106"],"s":"box","o":"default","d":{"kind":"method","file":"identity.py","line":106,"qual":"TrustStore.set_level","sig":"def set_level(self, peer, level, notes)","doc":""},"x":557.0,"y":389.5,"w":244.4,"h":51.0},{"id":"identity.py::score","t":"identity.TrustStore.score","l":["identity.py:137"],"s":"box","o":"default","d":{"kind":"method","file":"identity.py","line":137,"qual":"TrustStore.score","sig":"def score(self, peer)","doc":""},"x":557.0,"y":219.5,"w":214.0,"h":51.0},{"id":"identity.py::verify_attestation","t":"identity.TrustStore.verify_attestation","l":["identity.py:130"],"s":"box","o":"default","d":{"kind":"method","file":"identity.py","line":130,"qual":"TrustStore.verify_attestation","sig":"def verify_attestation(att)","doc":""},"x":901.0,"y":219.5,"w":312.8,"h":51.0},{"id":"identity.py::verify","t":"identity.Identity.verify","l":["identity.py:69"],"s":"box","o":"default","d":{"kind":"method","file":"identity.py","line":69,"qual":"Identity.verify","sig":"def verify(pub_hex, data, sig_hex)","doc":""},"x":1214.6,"y":219.5,"w":206.4,"h":51.0}],"edges":[{"s":"identity.py::\u003cmain\u003e","t":"identity.py::main","l":"1","y":"solid","p":[[192.4,49.5],[219.4,49.5],[219.4,49.5],[246.4,49.5]]},{"s":"identity.py::main","t":"identity.py::load_or_create","l":"1","y":"solid","p":[[369.4,49.5],[396.4,49.5],[396.4,49.5],[423.4,49.5]]},{"s":"identity.py::load_or_create","t":"identity.py::identity_path","l":"1","y":"solid","p":[[690.6,49.5],[748.0,49.5],[748.0,49.5],[805.4,49.5]]},{"s":"identity.py::identity_path","t":"identity.py::gopher2_home","l":"1","y":"solid","p":[[996.6,49.5],[1059.7,49.5],[1059.7,49.5],[1122.8,49.5]]},{"s":"identity.py::main","t":"identity.py::gopher2_home","l":"2","y":"solid","p":[[369.4,49.5],[746.1,49.5],[746.1,49.5],[1122.8,49.5]]},{"s":"identity.py::main","t":"identity.py::TrustStore","l":"3","y":"solid","p":[[369.4,49.5],[421.1,49.5],[421.1,134.5],[472.8,134.5]]},{"s":"identity.py::main","t":"identity.py::attest","l":"4","y":"solid","p":[[369.4,49.5],[407.8,49.5],[407.8,304.5],[446.2,304.5]]},{"s":"identity.py::attest","t":"identity.py::sign","l":"1","y":"solid","p":[[667.8,304.5],[736.6,304.5],[736.6,389.5],[805.4,389.5]]},{"s":"identity.py::attest","t":"identity.py::get","l":"2","y":"solid","p":[[667.8,304.5],[734.7,304.5],[734.7,304.5],[801.6,304.5]]},{"s":"identity.py::attest","t":"identity.py::_save","l":"3","y":"solid","p":[[667.8,304.5],[730.9,304.5],[730.9,474.5],[794.0,474.5]]},{"s":"identity.py::main","t":"identity.py::set_level","l":"5","y":"solid","p":[[369.4,49.5],[402.1,49.5],[402.1,389.5],[434.8,389.5]]},{"s":"identity.py::set_level","t":"identity.py::get","l":"","y":"dashed","p":[[679.2,389.5],[740.4,389.5],[740.4,304.5],[801.6,304.5]]},{"s":"identity.py::set_level","t":"identity.py::_save","l":"","y":"dashed","p":[[679.2,389.5],[736.6,389.5],[736.6,474.5],[794.0,474.5]]},{"s":"identity.py::main","t":"identity.py::get","l":"","y":"dashed","p":[[369.4,49.5],[585.5,49.5],[585.5,304.5],[801.6,304.5]]},{"s":"identity.py::main","t":"identity.py::score","l":"6","y":"solid","p":[[369.4,49.5],[409.7,49.5],[409.7,219.5],[450.0,219.5]]},{"s":"identity.py::score","t":"identity.py::get","l":"","y":"dashed","p":[[664.0,219.5],[732.8,219.5],[732.8,304.5],[801.6,304.5]]},{"s":"identity.py::score","t":"identity.py::verify_attestation","l":"1","y":"solid","p":[[664.0,219.5],[704.3,219.5],[704.3,219.5],[744.6,219.5]]},{"s":"identity.py::verify_attestation","t":"identity.py::verify","l":"1","y":"solid","p":[[1057.4,219.5],[1084.4,219.5],[1084.4,219.5],[1111.4,219.5]]}],"participants":[],"messages":[]}],"api":"index.html"}</script>
+<div id="rm-cfg-scrim"></div><div id="rm-cfg-modal" role="dialog" aria-modal="true" aria-labelledby="rm-cfg-title" aria-hidden="true"><h2 id="rm-cfg-title">Viewer config</h2><p class="rm-cfg-sub">Project view options from readmenator.toml ([viewer], [branding], [maps], [messages]). Apply re-renders only the affected segment, no full reload. Copy TOML persists the choice for the next rebuild.</p><div id="rm-cfg-form"></div><div class="rm-cfg-actions"><button type="button" id="rm-cfg-apply" title="Apply without reloading">Apply</button><button type="button" id="rm-cfg-copy" title="Copy TOML sections to clipboard">Copy TOML</button><button type="button" id="rm-cfg-reset" title="Clear local overrides">Reset</button><button type="button" id="rm-cfg-close" title="Close ( Esc )">Close</button></div><div id="rm-cfg-status" role="status" aria-live="polite"></div></div>
+<script>
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg";
+var TONE={default:["--fv-box","--accent2"],entry:["--fv-entry","--accent"],external:["--fv-ext","--fv-purple"],cycle:["--fv-cycle","--fv-pink"],decision:["--fv-dec","--fv-purple"],stop:["--fv-stop","--bad"],muted:["--panel2","--line"],hub:["--fv-hub","--good"]};
+function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function cssv(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim()||"#888";}
+function shapePath(n){var x=n.x-n.w/2,y=n.y-n.h/2,w=n.w,hh=n.h,r;
+  if(n.s==="decision")return "M"+n.x+" "+y+" L"+(x+w)+" "+n.y+" L"+n.x+" "+(y+hh)+" L"+x+" "+n.y+" Z";
+  if(n.s==="loop"){var c=16;return "M"+(x+c)+" "+y+" L"+(x+w-c)+" "+y+" L"+(x+w)+" "+n.y+" L"+(x+w-c)+" "+(y+hh)+" L"+(x+c)+" "+(y+hh)+" L"+x+" "+n.y+" Z";}
+  if(n.s==="io"){var k=12;return "M"+(x+k)+" "+y+" L"+(x+w)+" "+y+" L"+(x+w-k)+" "+(y+hh)+" L"+x+" "+(y+hh)+" Z";}
+  r=(n.s==="terminal"||n.s==="stop")?hh/2:(n.s==="component"?10:7);
+  return "M"+(x+r)+" "+y+" H"+(x+w-r)+" A"+r+" "+r+" 0 0 1 "+(x+w)+" "+(y+r)+" V"+(y+hh-r)+" A"+r+" "+r+" 0 0 1 "+(x+w-r)+" "+(y+hh)+" H"+(x+r)+" A"+r+" "+r+" 0 0 1 "+x+" "+(y+hh-r)+" V"+(y+r)+" A"+r+" "+r+" 0 0 1 "+(x+r)+" "+y+" Z";}
+function bez(p,t){var u=1-t;return [u*u*u*p[0][0]+3*u*u*t*p[1][0]+3*u*t*t*p[2][0]+t*t*t*p[3][0],u*u*u*p[0][1]+3*u*u*t*p[1][1]+3*u*t*t*p[2][1]+t*t*t*p[3][1]];}
+var MOTION=!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+function drawGraph(G,svg,onPick){
+  var defs=el("defs",{},svg);
+  ["n","r","m"].forEach(function(k){var mk=el("marker",{id:"fv-arrow-"+k+"-"+G.uid,viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto-start-reverse"},defs);
+    el("path",{d:"M0 0 L10 5 L0 10 z",fill:k==="r"?cssv("--bad"):(k==="m"?cssv("--muted"):cssv("--accent2"))},mk);});
+  el("rect",{x:0,y:0,width:G.w,height:G.h,fill:cssv("--bg")},svg);
+  (G.lanes||[]).forEach(function(l,i){el("rect",{x:6,y:l.y,width:G.w-12,height:l.h,rx:12,fill:cssv(i%2?"--panel2":"--panel"),stroke:cssv("--line")},svg);
+    var t=el("text",{x:18,y:l.y+18,"class":"fv-svg-text","font-size":"12","font-weight":"700",fill:cssv("--muted")},svg);t.textContent=l.t.toUpperCase();});
+  var byId={},edgesOf={},gEdges=el("g",{},svg),gNodes=el("g",{},svg);
+  G.nodes.forEach(function(n){byId[n.id]=n;edgesOf[n.id]=[];});
+  G.edges.forEach(function(e,i){if(!e.p||e.p.length<4)return;var p=e.p;
+    var red=e.y==="back"||e.y==="upward",kind=red?"r":(e.y==="dashed"?"m":"n");
+    var g=el("g",{"class":"fv-edge"},gEdges);
+    if(MOTION)g.style.animationDelay=((i%20)*22)+"ms";
+    var d="M"+p[0][0]+" "+p[0][1]+" C"+p[1][0]+" "+p[1][1]+" "+p[2][0]+" "+p[2][1]+" "+p[3][0]+" "+p[3][1];
+    var path=el("path",{d:d,fill:"none",stroke:red?cssv("--bad"):(e.y==="dashed"?cssv("--muted"):cssv("--accent2")),"stroke-width":e.y==="heavy"?3.4:1.6,"stroke-opacity":e.y==="dashed"?0.7:0.9},g);
+    if(e.y==="dashed"||red)path.setAttribute("stroke-dasharray","6 5");
+    if(e.y==="upward")path.setAttribute("marker-start","url(#fv-arrow-"+kind+"-"+G.uid+")");else path.setAttribute("marker-end","url(#fv-arrow-"+kind+"-"+G.uid+")");
+    if(e.l){var m=bez(p,0.5),tw=e.l.length*6.6+10;el("rect",{x:m[0]-tw/2,y:m[1]-9,width:tw,height:18,rx:5,fill:cssv("--panel"),stroke:red?cssv("--bad"):cssv("--line")},g);
+      var tx=el("text",{x:m[0],y:m[1]+4,"text-anchor":"middle","class":"fv-svg-text","font-size":"11",fill:red?cssv("--bad"):cssv("--text")},g);tx.textContent=e.l;}
+    edgesOf[e.s]&&edgesOf[e.s].push(g);edgesOf[e.t]&&edgesOf[e.t].push(g);g.__ends=[e.s,e.t];});
+  G.nodes.forEach(function(n){var tone=TONE[n.o]||TONE.default;
+    var g=el("g",{"class":"fv-node",tabindex:"0"},gNodes);
+    el("path",{d:shapePath(n),fill:cssv(tone[0]),stroke:cssv(tone[1]),"stroke-width":n.s==="component"?2:1.5,"class":"fv-shape"},g);
+    if(n.s==="note")g.lastChild.setAttribute("stroke-dasharray","5 4");
+    if(n.s==="component")el("rect",{x:n.x-n.w/2+1,y:n.y-n.h/2+1,width:n.w-2,height:5,rx:3,fill:cssv(tone[1])},g);
+    var lines=[n.t].concat(n.l||[]),total=18+(lines.length-1)*15,y0=n.y-total/2+13;
+    lines.forEach(function(line,i){var t=el("text",{x:n.x,y:y0+(i===0?0:3+i*15),"text-anchor":"middle","class":"fv-svg-text","font-size":i===0?"13":"11.5","font-weight":i===0?"700":"400",fill:i===0?cssv("--text"):cssv("--muted")},g);t.textContent=line;});
+    var tip=el("title",{},g);tip.textContent=n.t+(n.d&&n.d.doc?"\n"+n.d.doc:"");
+    g.addEventListener("mouseenter",function(){svg.classList.add("fv-dim");g.classList.add("fv-on");(edgesOf[n.id]||[]).forEach(function(x){x.classList.add("fv-on");});});
+    g.addEventListener("mouseleave",function(){svg.classList.remove("fv-dim");g.classList.remove("fv-on");(edgesOf[n.id]||[]).forEach(function(x){x.classList.remove("fv-on");});});
+    g.addEventListener("click",function(ev){ev.stopPropagation();onPick(n);});
+    g.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();onPick(n);}});});
+}
+function drawSequence(G,svg,onPick){
+  var defs=el("defs",{},svg),mk=el("marker",{id:"fv-arrow-s-"+G.uid,viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto"},defs);
+  el("path",{d:"M0 0 L10 5 L0 10 z",fill:cssv("--accent2")},mk);
+  el("rect",{x:0,y:0,width:G.w,height:G.h,fill:cssv("--bg")},svg);
+  (G.participants||[]).forEach(function(p,i){el("line",{x1:p.x,y1:58,x2:p.x,y2:G.h-12,stroke:cssv("--line"),"stroke-dasharray":"4 5"},svg);
+    el("rect",{x:p.x-p.w/2,y:14,width:p.w,height:40,rx:9,fill:cssv(i?"--fv-ext":"--fv-entry"),stroke:cssv(i?"--fv-purple":"--accent")},svg);
+    var t=el("text",{x:p.x,y:39,"text-anchor":"middle","class":"fv-svg-text","font-size":"13","font-weight":"700",fill:cssv("--text")},svg);t.textContent=p.t;});
+  (G.messages||[]).forEach(function(m,mi){var g=el("g",{"class":"fv-node"},svg),dir=m.x2>m.x1?1:-1;
+    el("line",{x1:m.x1,y1:m.y,x2:m.x2-dir*4,y2:m.y,stroke:cssv("--accent2"),"stroke-width":1.6,"marker-end":"url(#fv-arrow-s-"+G.uid+")"},g);
+    if(MOTION&&mi<60){var dot=el("circle",{r:"2.6",fill:cssv("--accent")},g);
+      el("animateMotion",{dur:Math.min(3.2,Math.max(1.1,Math.abs(m.x2-m.x1)/140))+"s",repeatCount:"indefinite",path:"M"+m.x1+" "+m.y+" L"+m.x2+" "+m.y},dot);}
+    var t=el("text",{x:(m.x1+m.x2)/2,y:m.y-6,"text-anchor":"middle","class":"fv-svg-text","font-size":"11.5",fill:cssv("--text")},g);t.textContent=m.n+". "+m.l;
+    var tip=el("title",{},g);tip.textContent=m.l+(m.d&&m.d.doc?"\n"+m.d.doc:"");
+    g.addEventListener("click",function(ev){ev.stopPropagation();onPick({t:m.l,d:m.d||{}});});});
+}
+function panelHtml(n,apiHref){var d=n.d||{},out=[];
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  out.push("<button class='x' title='Close'>&times;</button><h4>"+esc(n.t)+"</h4>");
+  if(d.kind)out.push("<div class='fv-meta'>"+esc(d.kind)+(d.file?" &middot; <code>"+esc(d.file)+(d.line?":"+esc(d.line):"")+"</code>":"")+"</div>");
+  if(d.summary)out.push("<p>"+esc(d.summary)+"</p>");
+  if(d.sig)out.push("<pre><code>"+esc(d.sig)+"</code></pre>");
+  if(d.doc)out.push("<p>"+esc(d.doc)+"</p>");
+  if(d.stmt&&d.stmt!==n.t)out.push("<pre><code>"+esc(d.stmt)+"</code></pre>");
+  if(d.calls&&d.calls.length)out.push("<p><b>Calls</b></p><table>"+d.calls.map(function(c){return "<tr><td><code>"+esc(c.n)+"()</code></td><td>"+esc(c.d||"")+"</td></tr>";}).join("")+"</table>");
+  if(d.layers&&d.layers.length)out.push("<p class='fv-meta'>Layers: "+d.layers.map(function(l){return esc(l[0])+" "+l[1];}).join(", ")+"</p>");
+  if(d.files&&d.files.length)out.push("<p><b>Files</b> (most imported first)</p><table>"+d.files.map(function(f){return "<tr><td><code>"+esc(f.f)+"</code><br><span class='fv-meta'>"+f.i+" importers, "+f.n+" symbols</span></td><td>"+esc(f.p||"")+"</td></tr>";}).join("")+"</table>");
+  if(apiHref&&d.file&&d.qual)out.push("<p><a href='"+esc(apiHref+"#/m/"+encodeURIComponent(d.file)+"/"+encodeURIComponent(d.qual))+"'>Open in the API reference</a></p>");
+  else if(apiHref&&d.file)out.push("<p><a href='"+esc(apiHref+"#/m/"+encodeURIComponent(d.file))+"'>Open the module in the API reference</a></p>");
+  return out.join("");}
+function mount(host,graphs,opts){
+  opts=opts||{};host.innerHTML="";
+  if(!graphs||!graphs.length){host.appendChild(h("p","fv-meta","No architecture or execution-flow diagrams for this project."));return;}
+  var toc=h("div","fv-toc");host.appendChild(toc);
+  graphs.forEach(function(G,gi){G.uid="g"+gi;
+    var card=h("section","fv-card");card.id="fv-"+gi;host.appendChild(card);
+    var a=h("a",null,G.title);a.href="javascript:void(0)";a.addEventListener("click",function(){card.scrollIntoView({behavior:"smooth"});});toc.appendChild(a);
+    var head=h("div","fv-head");card.appendChild(head);head.appendChild(h("h3",null,G.title));
+    var m=G.meta||{};
+    if(m.entry)head.appendChild(h("div","fv-meta","Entry point "+m.entry+" at "+m.file+":"+m.line+" (score "+m.score+": "+(m.reasons||[]).join("; ")+")"));
+    if(m.stats)head.appendChild(h("div","fv-meta",m.stats.components+" components, "+m.stats.tiers+" tiers, "+m.stats.edges+" dependencies shown, "+m.stats.reduced+" implied edges removed"));
+    if(m.upward&&m.upward.length)head.appendChild(h("div","fv-meta","Fix first (upward): "+m.upward.map(function(u){return u[0]+" -> "+u[1]+" ("+u[2]+")";}).join("; ")));
+    head.appendChild(h("p","fv-cap",G.caption||""));
+    var bar=h("div","fv-bar");card.appendChild(bar);
+    var stage=h("div","fv-stage");card.appendChild(stage);
+    var panel=h("div","fv-panel");stage.appendChild(panel);
+    var svg=el("svg",{width:G.w,height:G.h,viewBox:"0 0 "+G.w+" "+G.h,role:"img","aria-label":G.title});stage.insertBefore(svg,panel);
+    function pick(n){panel.innerHTML=panelHtml(n,opts.apiHref||"");panel.classList.add("open");var x=panel.querySelector(".x");if(x)x.addEventListener("click",function(){panel.classList.remove("open");});}
+    if(G.kind==="sequence")drawSequence(G,svg,pick);else drawGraph(G,svg,pick);
+    var S={k:1,x:0,y:0};
+    function apply(smooth){svg.style.transition=smooth?"transform .16s ease-out":"none";svg.style.transform="translate("+S.x+"px,"+S.y+"px) scale("+S.k+")";}
+    function clampPan(){var W=stage.clientWidth,H=stage.clientHeight,cw=G.w*S.k,ch=G.h*S.k;
+      S.x=cw<=W?(W-cw)/2:Math.min(0,Math.max(W-cw,S.x));S.y=ch<=H?Math.max(0,Math.min((H-ch)/2,12)):Math.min(0,Math.max(H-ch,S.y));}
+    function fit(){var W=Math.max(320,stage.clientWidth||host.clientWidth||900);S.k=Math.max(opts.minScale||0.8,Math.min(1.15,(W-16)/G.w));
+      var want=G.h*S.k+24,max=card.classList.contains("full")?99999:Math.round(window.innerHeight*0.8);
+      if(!card.classList.contains("full"))stage.style.height=Math.max(260,Math.min(want,max))+"px";S.x=0;S.y=0;clampPan();apply();}
+    function zoom(f,cx,cy){var nk=Math.max(0.25,Math.min(3,S.k*f));cx=cx==null?stage.clientWidth/2:cx;cy=cy==null?stage.clientHeight/2:cy;
+      S.x=cx-(cx-S.x)*nk/S.k;S.y=cy-(cy-S.y)*nk/S.k;S.k=nk;clampPan();apply(true);}
+    function btn(label,title,fn){var b=h("button",null,label);b.title=title;b.addEventListener("click",fn);bar.appendChild(b);}
+    btn("Fit width","Scale the diagram to the card width",fit);
+    btn("100%","Actual size",function(){S.k=1;clampPan();apply();});
+    btn("+","Zoom in",function(){zoom(1.25);});btn("-","Zoom out",function(){zoom(0.8);});
+    btn("Fullscreen","Toggle fullscreen (Esc leaves)",function(){card.classList.toggle("full");setTimeout(fit,30);});
+    btn("SVG","Download this diagram as SVG",function(){var c=svg.cloneNode(true);c.removeAttribute("style");c.setAttribute("xmlns",NS);
+      var blob=new Blob([new XMLSerializer().serializeToString(c)],{type:"image/svg+xml"}),u=URL.createObjectURL(blob),a2=document.createElement("a");a2.href=u;a2.download=(G.id||"diagram").replace(/[^a-z0-9]+/gi,"_")+".svg";a2.click();setTimeout(function(){URL.revokeObjectURL(u);},500);});
+    bar.appendChild(h("span","fv-hint",G.nodes.length?G.nodes.length+" nodes, "+G.edges.length+" arrows | drag to pan, Ctrl+wheel to zoom, click a node":((G.messages||[]).length+" calls | drag to pan, click a call")));
+    var drag=null;
+    stage.addEventListener("pointerdown",function(ev){if(ev.target.closest&&ev.target.closest(".fv-panel"))return;drag={x:ev.clientX,y:ev.clientY,sx:S.x,sy:S.y,moved:false};stage.classList.add("drag");});
+    window.addEventListener("pointermove",function(ev){if(!drag)return;var dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3)drag.moved=true;S.x=drag.sx+dx;S.y=drag.sy+dy;clampPan();apply();});
+    window.addEventListener("pointerup",function(){drag=null;stage.classList.remove("drag");});
+    stage.addEventListener("click",function(ev){if(!ev.target.closest(".fv-panel")&&!ev.target.closest(".fv-node"))panel.classList.remove("open");});
+    stage.addEventListener("wheel",function(ev){var r=stage.getBoundingClientRect();
+      if(ev.ctrlKey||ev.metaKey){ev.preventDefault();zoom(ev.deltaY<0?1.12:0.89,ev.clientX-r.left,ev.clientY-r.top);return;}
+      var ch=G.h*S.k,H=stage.clientHeight;if(ch<=H)return;var before=S.y;S.y-=ev.deltaY;clampPan();if(S.y!==before){ev.preventDefault();apply();}},{passive:false});
+    document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&card.classList.contains("full")){card.classList.remove("full");setTimeout(fit,30);}});
+    window.addEventListener("resize",fit);
+    requestAnimationFrame(fit);
+  });
+}
+window.ReadmenatorFlows={mount:mount};
+})();
+</script>
+<script>function readmenatorPayload(id,fallback){
+  var el=document.getElementById(id),text=el?el.textContent:"";
+  if(!text||!text.trim())return Promise.resolve(fallback===undefined?null:fallback);
+  if(el.getAttribute("data-encoding")!=="gzip+base64")return Promise.resolve(JSON.parse(text));
+  if(typeof DecompressionStream==="undefined")return Promise.reject(new Error("This browser cannot decompress the embedded data (DecompressionStream missing). Open the page in a current Chrome, Edge, Firefox or Safari."));
+  var bin=atob(text.replace(/\s+/g,"")),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text().then(JSON.parse);
+}
+function readmenatorPayloads(specs){
+  return Promise.all(specs.map(function(spec){return readmenatorPayload(spec[0],spec[1]);}));
+}
+function readmenatorPayloadError(err){
+  var box=document.createElement("pre");box.setAttribute("role","alert");
+  box.style.cssText="position:relative;z-index:9999;margin:24px;padding:16px;border:1px solid #f87171;border-radius:8px;background:#1f1115;color:#fecaca;white-space:pre-wrap";
+  box.textContent="Could not load the embedded data: "+(err&&err.message?err.message:String(err));
+  document.body.insertBefore(box,document.body.firstChild);
+}</script>
+<script>
+(function(){var root=document.documentElement;try{var t=localStorage.getItem("readmenator-theme");if(t)root.setAttribute("data-theme",t);}catch(e){}
+window.ReadmenatorViewerApply=function(patch){patch=patch||{};var handled=[];["theme","html_style","accent","accent2"].forEach(function(k){if(k in patch&&handled.indexOf(k)<0)handled.push(k);});if(!handled.length)return handled;try{if(typeof window.__rmFlowsDraw__==="function")window.__rmFlowsDraw__();}catch(e){}return handled;};
+readmenatorPayload("fv-data",{graphs:[],api:""}).then(function(data){
+function draw(){window.ReadmenatorFlows.mount(document.getElementById("fv-host"),data.graphs,{apiHref:data.api});}
+window.__rmFlowsDraw__=draw;
+document.getElementById("fv-theme").addEventListener("click",function(){var cur=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");var n=cur==="light"?"dark":"light";root.setAttribute("data-theme",n);try{localStorage.setItem("readmenator-theme",n);}catch(e){}draw();});
+draw();},readmenatorPayloadError);})();
+</script>
+<script>window.__RM_VIEWER__={"accent": "#22d3ee", "accent2": "#f472b6", "agent_extra": "", "agent_heading": "", "agent_intro": "", "author": "", "bundle_beta": 0.85, "charge": -300, "description": "", "folder_notice": "", "github_url": "", "home_url": "", "html_style": "dark", "hulls_enabled": true, "label_top_n": 30, "label_zoom": 1.6, "link_distance": 120, "link_strength": 0.3, "logo_url": "", "mode": "2d", "motion_enabled": true, "name": "", "pages_url": "", "particles": 4, "preset": "classic", "readme_agents_line": "", "readme_developers_line": "", "readme_heading": "", "readme_intro": "", "readme_regen_command": "", "sourceview_max_files": 2500, "sourceview_max_total_chars": 20000000, "theme": "dark"};
+
+(function(){
+"use strict";
+var LS_KEY="readmenator.viewer.v1";
+var SCHEMA=[{"key": "theme", "label": "Theme", "type": "select", "section": "viewer", "options": ["dark", "light"], "help": "Page color scheme. Applies instantly."}, {"key": "preset", "label": "Map preset", "type": "select", "section": "viewer", "options": ["classic", "flow", "blueprint", "editorial"], "help": "Gallery map style. Needs rebuild for system maps."}, {"key": "motion_enabled", "label": "Motion", "type": "bool", "section": "viewer", "help": "Finite animations. Honors prefers-reduced-motion."}, {"key": "mode", "label": "Default view", "type": "select", "section": "viewer", "options": ["2d", "3d"], "help": "Explorer view used on first load."}, {"key": "label_top_n", "label": "Labels (top N)", "type": "int", "section": "viewer", "min": 0, "max": 200, "help": "How many top-ranked files always show names."}, {"key": "label_zoom", "label": "Label zoom", "type": "number", "section": "viewer", "min": 0.5, "max": 4.0, "step": 0.1, "help": "Zoom level from which all labels appear."}, {"key": "charge", "label": "Repulsion", "type": "int", "section": "viewer", "min": -1000, "max": 0, "help": "Force-graph node repulsion. Reheats physics live."}, {"key": "link_distance", "label": "Link distance", "type": "int", "section": "viewer", "min": 20, "max": 400, "help": "Target edge length. Reheats physics live."}, {"key": "link_strength", "label": "Link strength", "type": "number", "section": "viewer", "min": 0.0, "max": 1.0, "step": 0.05, "help": "Edge stiffness. Reheats physics live."}, {"key": "hulls_enabled", "label": "Group halos", "type": "bool", "section": "viewer", "help": "Community halo overlays around file groups."}, {"key": "particles", "label": "Flow particles", "type": "int", "section": "viewer", "min": 0, "max": 12, "help": "Particles on highlighted edges."}, {"key": "bundle_beta", "label": "Bundle strength", "type": "number", "section": "viewer", "min": 0.0, "max": 1.0, "step": 0.05, "help": "Edge bundling pull toward the hierarchy (bundles page)."}, {"key": "html_style", "label": "HTML style", "type": "select", "section": "viewer", "options": ["dark", "light"], "help": "Default style for freshly generated pages."}, {"key": "name", "label": "Project name", "type": "text", "section": "branding", "help": "Page titles and hero. Needs rebuild."}, {"key": "author", "label": "Author", "type": "text", "section": "branding", "help": "Credited in the hero and footer. Needs rebuild."}, {"key": "description", "label": "Description", "type": "text", "section": "branding", "help": "One-line project summary in the hero. Needs rebuild."}, {"key": "github_url", "label": "GitHub URL", "type": "text", "section": "branding", "help": "Absolute http(s) link. Footer icon. Needs rebuild."}, {"key": "pages_url", "label": "Pages URL", "type": "text", "section": "branding", "help": "Absolute http(s) link to the published site. Footer icon. Needs rebuild."}, {"key": "home_url", "label": "Home URL", "type": "text", "section": "branding", "help": "Where the maps home icon points. Footer icon. Needs rebuild."}, {"key": "logo_url", "label": "Logo URL", "type": "text", "section": "branding", "help": "Absolute http(s) brand image shown in the hero. Needs rebuild."}, {"key": "accent", "label": "Accent color", "type": "color", "section": "branding", "help": "Primary highlight color (#rrggbb). Applies instantly."}, {"key": "accent2", "label": "Accent 2", "type": "color", "section": "branding", "help": "Secondary highlight color (#rrggbb). Applies instantly."}, {"key": "sourceview_max_files", "label": "View sources (files)", "type": "int", "section": "maps", "min": 0, "max": 100000, "help": "Files embedding source for the View button. Needs rebuild."}, {"key": "sourceview_max_total_chars", "label": "View sources (chars)", "type": "int", "section": "maps", "min": 0, "max": 1000000000, "help": "Total char budget across embedded sources. Needs rebuild."}, {"key": "readme_heading", "label": "README heading", "type": "text", "section": "messages", "help": "README injection heading. Empty = built-in. Needs rebuild."}, {"key": "readme_intro", "label": "README intro", "type": "textarea", "section": "messages", "help": "Opening paragraph of the README section. Needs rebuild."}, {"key": "readme_agents_line", "label": "README agents line", "type": "text", "section": "messages", "help": "Closing 'AI agents' guidance line. Needs rebuild."}, {"key": "readme_developers_line", "label": "README developers line", "type": "text", "section": "messages", "help": "Closing 'Developers' guidance line. Needs rebuild."}, {"key": "readme_regen_command", "label": "Regen command", "type": "text", "section": "messages", "help": "Rebuild command shown in injections. Needs rebuild."}, {"key": "agent_heading", "label": "Agent heading", "type": "text", "section": "messages", "help": "Agent files injection heading. Needs rebuild."}, {"key": "agent_intro", "label": "Agent intro", "type": "textarea", "section": "messages", "help": "Opening paragraph of agent injections. Needs rebuild."}, {"key": "agent_extra", "label": "Agent extra", "type": "textarea", "section": "messages", "help": "Extra project instructions appended to agent files. Needs rebuild."}, {"key": "folder_notice", "label": "Folder notice", "type": "textarea", "section": "messages", "help": "Notice paragraph in generated folder READMEs. Needs rebuild."}];
+function defaults(){var d={};try{d=window.__RM_VIEWER__||{};}catch(e){}return d;}
+function stored(){try{var raw=localStorage.getItem(LS_KEY);if(raw)return JSON.parse(raw);}catch(e){}return {};}
+function save(patch){try{var cur=stored();for(var k in patch)cur[k]=patch[k];localStorage.setItem(LS_KEY,JSON.stringify(cur));}catch(e){}}
+function clear(){try{localStorage.removeItem(LS_KEY);}catch(e){}}
+function current(){var d=defaults(),s=stored(),out={};for(var i=0;i<SCHEMA.length;i++){var k=SCHEMA[i].key;out[k]=(k in s)?s[k]:d[k];}return out;}
+function setTheme(t){try{document.documentElement.setAttribute("data-theme",t);localStorage.setItem("readmenator-theme",t);}catch(e){try{document.documentElement.setAttribute("data-theme",t);}catch(_){}}}
+function setAccent(which,val){
+  if(!/^#[0-9a-fA-F]{3}([0-9a-fA-F]{3}([0-9a-fA-F]{2})?)?$/.test(String(val||"")))return false;
+  try{document.documentElement.style.setProperty(which,val);}catch(e){return false;}
+  return true;
+}
+function num(v,f){var n=parseFloat(v);return isFinite(n)?n:f;}
+function applyLive(patch){
+  patch=patch||{};var live=[];
+  if("theme" in patch||"html_style" in patch){setTheme(patch.theme||patch.html_style||"dark");live.push("theme");}
+  if("accent" in patch&&setAccent("--accent",patch.accent))live.push("accent");
+  if("accent2" in patch&&setAccent("--accent2",patch.accent2))live.push("accent2");
+  try{
+    if(typeof window.ReadmenatorViewerApply==="function"){
+      var r=window.ReadmenatorViewerApply(patch);
+      if(r===true){if(live.indexOf("view")<0)live.push("view");}
+      else if(r&&r.length)for(var i=0;i<r.length;i++)if(live.indexOf(r[i])<0)live.push(r[i]);
+    }
+  }catch(e){if(window.console)console.warn("viewer apply failed",e);}
+  return live;
+}
+function fieldRow(spec,val){
+  var row=document.createElement("div");row.className="rm-cfg-row";
+  var lab=document.createElement("label");lab.textContent=spec.label;lab.setAttribute("for","rm-cfg-"+spec.key);row.appendChild(lab);
+  var input;
+  if(spec.type==="bool"){input=document.createElement("input");input.type="checkbox";input.checked=!!val;}
+  else if(spec.type==="select"){input=document.createElement("select");(spec.options||[]).forEach(function(o){var op=document.createElement("option");op.value=o;op.textContent=o;if(String(o)===String(val))op.selected=true;input.appendChild(op);});}
+  else if(spec.type==="color"){input=document.createElement("input");input.type="color";try{input.value=/^#[0-9a-fA-F]{6}$/.test(String(val||""))?val:"#22d3ee";}catch(e){input.value="#22d3ee";}}
+  else if(spec.type==="text"){input=document.createElement("input");input.type="text";input.value=(val==null?"":String(val));if(spec.key.indexOf("_url")>=0)input.placeholder="https:"+"//your-site.example/…";}
+  else if(spec.type==="textarea"){input=document.createElement("textarea");input.rows=3;input.value=(val==null?"":String(val));}
+  else{input=document.createElement("input");input.type="number";input.value=val;if(spec.min!=null)input.min=spec.min;if(spec.max!=null)input.max=spec.max;if(spec.step)input.step=spec.step;}
+  input.id="rm-cfg-"+spec.key;input.dataset.key=spec.key;row.appendChild(input);
+  if(spec.help){var h=document.createElement("p");h.className="rm-cfg-help";h.textContent=spec.help;row.appendChild(h);}
+  return row;
+}
+function renderForm(){
+  var form=document.getElementById("rm-cfg-form");
+  if(!form)return {};
+  while(form.firstChild)form.removeChild(form.firstChild);
+  var cur=current(),lastSec="";
+  SCHEMA.forEach(function(spec){
+    var sec=spec.section||"viewer";
+    if(sec!==lastSec){lastSec=sec;var hd=document.createElement("h3");hd.className="rm-cfg-sec";hd.textContent=sec.charAt(0).toUpperCase()+sec.slice(1);form.appendChild(hd);}
+    form.appendChild(fieldRow(spec,cur[spec.key]));
+  });
+  window.__rmCfgBase__=cur;
+  return cur;
+}
+function openModal(){
+  var scrim=document.getElementById("rm-cfg-scrim"),modal=document.getElementById("rm-cfg-modal");
+  if(!scrim||!modal)return;
+  renderForm();
+  scrim.classList.add("open");modal.classList.add("open");modal.setAttribute("aria-hidden","false");
+  var first=document.getElementById("rm-cfg-form").querySelector("select,input,textarea");if(first)first.focus();
+}
+function closeModal(){var scrim=document.getElementById("rm-cfg-scrim"),modal=document.getElementById("rm-cfg-modal");if(scrim)scrim.classList.remove("open");if(modal){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");}}
+function readForm(){
+  var patch={},form=document.getElementById("rm-cfg-form");
+  var els=form.querySelectorAll("[data-key]");
+  for(var i=0;i<els.length;i++){var el=els[i],k=el.dataset.key,spec=null;
+    for(var j=0;j<SCHEMA.length;j++)if(SCHEMA[j].key===k)spec=SCHEMA[j];
+    if(!spec)continue;
+    if(spec.type==="bool")patch[k]=!!el.checked;
+    else if(spec.type==="int")patch[k]=Math.round(num(el.value,0));
+    else if(spec.type==="number")patch[k]=num(el.value,0);
+    else patch[k]=el.value;
+  }
+  return patch;
+}
+function toToml(patch){
+  var sections={},order=[];
+  SCHEMA.forEach(function(spec){
+    if(!(spec.key in patch))return;
+    var sec=spec.section||"viewer";
+    if(!(sec in sections)){sections[sec]=[];order.push(sec);}
+    var v=patch[spec.key],lit;
+    if(typeof v==="boolean")lit=v?"true":"false";
+    else if(typeof v==="number")lit=String(v);
+    else lit='"'+String(v).replace(/\\/g,"\\\\").replace(/"/g,'\\"').replace(/\n/g,"\\n").replace(/\r/g,"\\r").replace(/\t/g,"\\t")+'"';
+    sections[sec].push(spec.key+" = "+lit);
+  });
+  var lines=[];
+  order.forEach(function(sec){lines.push("["+sec+"]");lines.push(sections[sec].join("\n"));lines.push("");});
+  return lines.join("\n").replace(/\n$/,"");
+}
+function status(msg){var s=document.getElementById("rm-cfg-status");if(s)s.textContent=msg;}
+function boot(){
+  document.querySelectorAll("[data-rm-config]").forEach(function(btn){
+    if(btn.__rmBound)return;btn.__rmBound=true;
+    btn.addEventListener("click",openModal);
+  });
+  var scrim=document.getElementById("rm-cfg-scrim");
+  if(scrim)scrim.addEventListener("click",closeModal);
+  var close=document.getElementById("rm-cfg-close");
+  if(close)close.addEventListener("click",closeModal);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal();});
+  var apply=document.getElementById("rm-cfg-apply");
+  if(apply)apply.addEventListener("click",function(){
+    var patch=readForm(),base=window.__rmCfgBase__||{},dirty={};
+    for(var k in patch)if(patch[k]!==base[k])dirty[k]=patch[k];
+    save(patch);
+    var live=applyLive(dirty);
+    var pending=Object.keys(dirty).filter(function(k){return live.indexOf(k)<0;});
+    var msg="";
+    if(live.length)msg+="Live: "+live.join(", ")+". ";
+    if(pending.length)msg+="Needs rebuild: "+pending.join(", ")+".";
+    status(msg||"No changes.");
+    window.__rmCfgBase__=patch;
+  });
+  var reset=document.getElementById("rm-cfg-reset");
+  if(reset)reset.addEventListener("click",function(){
+    if(!window.confirm("Clear local Config overrides and restore last-rebuild defaults?"))return;
+    clear();
+    renderForm();
+    applyLive(current());
+    status("Local overrides cleared. Last-rebuild defaults restored.");
+  });
+  var copy=document.getElementById("rm-cfg-copy");
+  if(copy)copy.addEventListener("click",function(){
+    var toml=toToml(readForm());
+    function done(){status("Copied TOML sections. Paste them into readmenator.toml and rebuild to persist.");}
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(toml).then(done,function(){status(toml);});
+      else status(toml);
+    }catch(e){status(toml);}
+  });
+  var init=stored();
+  if(init&&Object.keys(init).length)applyLive(init);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+})();
+</script>
+</body>
+</html>

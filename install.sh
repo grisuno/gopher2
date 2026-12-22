@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# install.sh - Instalador para Gopher 2.0 (servidor y cliente)
+# install.sh - Installer for Gopher 2.0 (server and client)
 
 set -euo pipefail
 
@@ -15,62 +15,63 @@ error() {
     exit 1
 }
 
-# === Validación de requisitos ===
-log "Verificando requisitos..."
+# === Requirements check ===
+log "Checking requirements..."
 
 if ! command -v python3 &>/dev/null; then
-    error "python3 no encontrado. Instala Python 3.8+"
+    error "python3 not found. Install Python 3.8+"
 fi
 
 if ! python3 -c "import sys; sys.exit(0 if sys.version_info >= (3,8) else 1)" 2>/dev/null; then
-    error "Se requiere Python 3.8 o superior"
+    error "Python 3.8 or higher is required"
 fi
 
 if ! command -v pip3 &>/dev/null; then
-    error "pip3 no encontrado. Instala python3-pip"
+    error "pip3 not found. Install python3-pip"
 fi
 
-# === Crear entorno virtual ===
+# === Create virtual environment ===
 if [ ! -d "${VENV_DIR}" ]; then
-    log "Creando entorno virtual en ${VENV_DIR}..."
+    log "Creating virtual environment in ${VENV_DIR}..."
     python3 -m venv "${VENV_DIR}"
 fi
 
-# === Activar y actualizar pip ===
-log "Activando entorno virtual..."
+# === Activate and upgrade pip ===
+log "Activating virtual environment..."
 # shellcheck source=/dev/null
 source "${VENV_DIR}/bin/activate"
 
-log "Actualizando pip..."
+log "Upgrading pip..."
 python3 -m pip install --upgrade pip
 
-# === Instalar dependencias ===
-log "Instalando dependencias desde requirements.txt..."
+# === Install dependencies ===
+log "Installing dependencies from requirements.txt..."
 if [ ! -f "${SCRIPT_DIR}/requirements.txt" ]; then
-    error "requirements.txt no encontrado"
+    error "requirements.txt not found"
 fi
 python3 -m pip install -r "${SCRIPT_DIR}/requirements.txt"
 
-# === Crear archivos por defecto ===
+# === Create default files ===
 if [ ! -f "${SCRIPT_DIR}/selectors.json" ]; then
-    log "Creando selectors.json de ejemplo..."
+    log "Creating example selectors.json..."
     cat > "${SCRIPT_DIR}/selectors.json" <<EOF
 {
   "/": {
-    "content": "Gopher 2.0\\n<python>print(f'\\\\nHora del servidor: {time.strftime(\\\"%Y-%m-%d %H:%M:%S\\\")}')</python>",
+    "content": "Gopher 2.0\\n<python>print(f'\\\\nServer time: {time.strftime(\\\"%Y-%m-%d %H:%M:%S\\\")}')</python>",
     "vars": {}
   },
   "/test": {
-    "content": "Selector de prueba\\n<python>for i in range(3): print(f'Item {i}')</python>",
+    "content": "Test selector\\n<python>for i in range(3): print(f'Item {i}')</python>",
     "vars": {}
   }
 }
 EOF
 fi
 
-# === Permisos ===
-chmod +x "${SCRIPT_DIR}/gopher2_server.py" "${SCRIPT_DIR}/gopher2_client.py" 2>/dev/null || true
+# === Permissions ===
+chmod +x "${SCRIPT_DIR}/server.py" "${SCRIPT_DIR}/client.py" "${SCRIPT_DIR}/tui.py" "${SCRIPT_DIR}/identity.py" 2>/dev/null || true
 
-log "✅ Instalación completada."
-log "Ejecuta el servidor con: ./.venv/bin/python gopher2_server.py"
-log "Ejecuta el cliente con:  ./.venv/bin/python gopher2_client.py gopher://127.0.0.1:7070/"
+log "Installation complete."
+log "Run the server with: ./.venv/bin/python server.py"
+log "Run the TUI with:    ./.venv/bin/python tui.py gopher://127.0.0.1:7070/"
+log "Run the client with: ./.venv/bin/python client.py gopher://127.0.0.1:7070/"

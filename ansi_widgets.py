@@ -35,7 +35,7 @@ def bar_chart(
         max_bar_width = 80
 
     if not data:
-        return "[Gráfico vacío]"
+        return "[Empty chart]"
 
     sanitized_data = {}
     total_len = 0
@@ -44,11 +44,11 @@ def bar_chart(
         sv = _sanitize_value(v)
         sanitized_data[sk] = sv
         total_len += len(sk) + 20
-        if total_len > 10000:  # Límite anti-DoS
+        if total_len > 10000:  # anti-DoS limit
             break
 
     if not sanitized_data:
-        return "[Datos inválidos]"
+        return "[Invalid data]"
 
     max_val = max(sanitized_data.values())
     if max_val <= 0:
@@ -63,11 +63,11 @@ def bar_chart(
         if color_map and label in color_map:
             color = color_map[label]
         elif value > max_val * 0.8:
-            color = "\033[91m"  # rojo
+            color = "\033[91m"  # red
         elif value > max_val * 0.5:
-            color = "\033[93m"  # amarillo
+            color = "\033[93m"  # yellow
         else:
-            color = "\033[92m"  # verde
+            color = "\033[92m"  # green
         lines.append(f"{label:<15} {color}{bar}{reset} ({value:.1f})")
 
     return "\n".join(lines)
@@ -78,7 +78,7 @@ def bordered_panel(title: str, content: str, style: str = "single") -> str:
     if not isinstance(title, str):
         title = str(title)
 
-    # Caracteres de caja
+    # Box characters
     chars = {
         "single": {"tl": "┌", "tr": "┐", "bl": "└", "br": "┘", "h": "─", "v": "│"},
         "double": {"tl": "╔", "tr": "╗", "bl": "╚", "br": "╝", "h": "═", "v": "║"},
@@ -88,7 +88,7 @@ def bordered_panel(title: str, content: str, style: str = "single") -> str:
     max_line_len = max(len(line) for line in lines) if lines else 0
     title_len = len(title)
     width = max(max_line_len, title_len, 20)
-    width = min(width, 100)  # Límite anti-DoS
+    width = min(width, 100)  # anti-DoS limit
 
     top_border = f"{chars['tl']}{chars['h'] * (width + 2)}{chars['tr']}"
     title_line = f"{chars['v']} {title.center(width)} {chars['v']}"
@@ -111,10 +111,10 @@ def progress_bar(value: float, max_val: float = 100.0, width: int = 30) -> str:
 def ansi_time_theme() -> str:
     hour = time.localtime().tm_hour
     if 6 <= hour < 12:
-        return "\033[96m"  # cian - mañana
+        return "\033[96m"  # cyan - morning
     elif 12 <= hour < 18:
-        return "\033[93m"  # amarillo - tarde
+        return "\033[93m"  # yellow - afternoon
     elif 18 <= hour < 22:
-        return "\033[95m"  # magenta - noche
+        return "\033[95m"  # magenta - evening
     else:
-        return "\033[90m"  # gris oscuro - madrugada
+        return "\033[90m"  # dark gray - late night

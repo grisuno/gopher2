@@ -4,23 +4,23 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 ## Suggested
 
-### Q: What does server.py depend on, and what depends on it? (2 connections)
+### Q: What does tui.py depend on, and what depends on it? (4 connections)
 
 - Status: unanswered
 
-### Q: What does image_renderer.py depend on, and what depends on it? (2 connections)
+### Q: What does client.py depend on, and what depends on it? (4 connections)
 
 - Status: unanswered
 
-### Q: What does client.py depend on, and what depends on it? (1 connections)
+### Q: What does identity.py depend on, and what depends on it? (4 connections)
 
 - Status: unanswered
 
-### Q: How are the 4 files in 'root' related to each other?
+### Q: How are the 5 files in 'root: tui' related to each other?
 
 - Status: unanswered
 
-### Q: What is SecureSession in client.py and how is it used?
+### Q: Why are ansi_widgets.py and app.py connected through 4 hops across 2 communities?
 
 - Status: unanswered
 

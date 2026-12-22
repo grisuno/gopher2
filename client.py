@@ -16,27 +16,29 @@ from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives import hashes
 import os, sys
+import identity as _identity
 
-# === CONFIGURACIÓN ===
+# === CONFIGURATION ===
 MAX_RESPONSE_SIZE = 10 * 1024 * 1024  # 10 MB
 MAX_SELECTOR_LEN = 512  # igual que servidor: formularios con ?query
+MAX_ENCRYPTED_LEN = 64 * 1024
 
 class SecureSession:
     """
-    Negocia una clave AES efímera mediante ECDH (X25519) y HKDF.
-    Proporciona métodos para cifrar/descifrar.
+    Negotiates an ephemeral AES key via ECDH (X25519) and HKDF.
+    Provides encrypt/decrypt methods.
     """
     INFO = b"gopher2_key_derivation"
     AES_KEY_LEN = 32  # 256 bits
 
     def __init__(self):
-        # Generar par de claves efímero
+        # Generate ephemeral key pair
         self._private_key = x25519.X25519PrivateKey.generate()
         self._shared_key = None
         self._aesgcm = None
 
     def get_public_key_fingerprint(self) -> str:
-        """Devuelve la huella SHA256 de la clave pública en formato legible."""
+        """Return the SHA256 fingerprint of the public key."""
         pub_bytes = self.get_public_key_bytes()
         digest = hashes.Hash(hashes.SHA256())
         digest.update(pub_bytes)
@@ -45,7 +47,7 @@ class SecureSession:
         return ":".join(f"{b:02x}" for b in fingerprint)
 
     def get_public_key_bytes(self) -> bytes:
-        """Devuelve la clave pública serializada (32 bytes)."""
+        """Return the serialized public key (32 bytes)."""
         return self._private_key.public_key().public_bytes(
             encoding=serialization.Encoding.Raw,
             format=serialization.PublicFormat.Raw
@@ -54,13 +56,13 @@ class SecureSession:
     def derive_shared_key(self, peer_public_key_bytes: bytes):
         """Deriva la clave compartida usando ECDH + HKDF."""
         if len(peer_public_key_bytes) != 32:
-            raise ValueError("Clave pública debe ser 32 bytes (X25519)")
+            raise ValueError("Public key must be 32 bytes (X25519)")
 
         try:
             peer_public = x25519.X25519PublicKey.from_public_bytes(peer_public_key_bytes)
             shared_secret = self._private_key.exchange(peer_public)
         except Exception as e:
-            raise ValueError(f"Fallo en ECDH: {e}")
+            raise ValueError(f"ECDH failed: {e}")
 
         # Derivar clave AES con HKDF
         hkdf = HKDF(
@@ -73,9 +75,9 @@ class SecureSession:
         self._aesgcm = AESGCM(aes_key)
 
     def encrypt(self, plaintext: str) -> bytes:
-        """Cifra texto plano → nonce (12) + ciphertext + tag (16)."""
+        """Encrypt plaintext -> nonce (12) + ciphertext + tag (16)."""
         if self._aesgcm is None:
-            raise RuntimeError("Clave compartida no derivada")
+            raise RuntimeError("Shared key not derived")
         if isinstance(plaintext, str):
             plaintext = plaintext.encode("utf-8")
         nonce = os.urandom(12)
@@ -83,40 +85,39 @@ class SecureSession:
         return nonce + ciphertext
 
     def decrypt(self, data: bytes) -> str:
-        """Descifra nonce + ciphertext → texto plano."""
+        """Decrypt nonce + ciphertext -> plaintext."""
         if self._aesgcm is None:
-            raise RuntimeError("Clave compartida no derivada")
-        if len(data) < 28:  # 12 (nonce) + 16 (tag) mínimo
-            raise ValueError("Datos cifrados demasiado cortos")
+            raise RuntimeError("Shared key not derived")
+        if len(data) < 28:  # 12 (nonce) + 16 (tag) minimum
+            raise ValueError("Encrypted data too short")
         nonce = data[:12]
         ciphertext = data[12:]
         try:
             plaintext = self._aesgcm.decrypt(nonce, ciphertext, None)
             return plaintext.decode("utf-8", errors="replace")
         except Exception as e:
-            raise ValueError(f"Fallo de autenticación o descifrado: {e}")
+            raise ValueError(f"Authentication or decryption failed: {e}")
 
 
 
 def decrypt_response(b64_data: str) -> str:
     try:
         data = base64.b64decode(b64_data)
-        if len(data) < 12 + 16:  # nonce (12) + tag (16) mínimo
-            raise ValueError("Datos cifrados demasiado cortos")
+        if len(data) < 12 + 16:  # nonce (12) + tag (16) minimum
+            raise ValueError("Encrypted data too short")
         nonce = data[:12]
         ciphertext = data[12:]
         aesgcm = AESGCM(AES_KEY)
         plaintext = aesgcm.decrypt(nonce, ciphertext, None)
         return plaintext.decode("utf-8", errors="replace")
     except InvalidTag:
-        raise ValueError("Fallo de autenticación: clave incorrecta o datos corruptos")
+        raise ValueError("Authentication failed: wrong key or corrupt data")
     except Exception as e:
-        raise ValueError(f"Error al descifrar: {e}")
+        raise ValueError(f"Decryption error: {e}")
 
 
 def get_known_hosts_path() -> str:
-    home = os.path.expanduser("~")
-    return os.path.join(home, ".gopher2", "known_hosts")
+    return os.path.join(_identity.gopher2_home(), "known_hosts")
 
 def save_server_fingerprint(host: str, port: int, fingerprint: str):
     os.makedirs(os.path.dirname(get_known_hosts_path()), exist_ok=True)
@@ -135,6 +136,21 @@ def get_saved_fingerprint(host: str, port: int) -> str | None:
     except FileNotFoundError:
         return None
     return None
+
+
+def forget_server_fingerprint(host: str, port: int) -> bool:
+    path = get_known_hosts_path()
+    try:
+        with open(path) as f:
+            lines = f.readlines()
+    except FileNotFoundError:
+        return False
+    kept = [ln for ln in lines if not ln.startswith(f"{host}:{port} ")]
+    if len(kept) == len(lines):
+        return False
+    with open(path, "w") as f:
+        f.writelines(kept)
+    return True
     
 def _term_width(default: int = 80) -> int:
     try:
@@ -144,15 +160,194 @@ def _term_width(default: int = 80) -> int:
         return default
 
 
-def fetch_gopher2(url: str) -> tuple[str, str, int, SecureSession]:
+def recv_exact(sock: socket.socket, n: int) -> bytes:
+    data = b""
+    while len(data) < n:
+        chunk = sock.recv(n - len(data))
+        if not chunk:
+            break
+        data += chunk
+    return data
+
+
+def socks5_connect(proxy: tuple[str, int], host: str, port: int,
+                   timeout: float = 10.0) -> socket.socket:
+    """Open a SOCKS5 tunnel (Tor: 127.0.0.1:9050) to host:port.
+    Enables .onion without local DNS resolution."""
+    sock = socket.create_connection(proxy, timeout=timeout)
+    try:
+        sock.sendall(b"\x05\x01\x00")
+        if recv_exact(sock, 2) != b"\x05\x00":
+            raise ValueError("SOCKS5: method not accepted")
+        host_b = host.encode("idna")
+        if len(host_b) > 255:
+            raise ValueError("SOCKS5: host too long")
+        sock.sendall(b"\x05\x01\x00\x03" + bytes([len(host_b)]) + host_b
+                     + port.to_bytes(2, "big"))
+        resp = recv_exact(sock, 4)
+        if len(resp) != 4 or resp[1] != 0:
+            raise ValueError(f"SOCKS5: connection rejected ({resp[1] if len(resp) > 1 else '?'})")
+        atyp = resp[3]
+        if atyp == 1:
+            recv_exact(sock, 6)
+        elif atyp == 3:
+            n = recv_exact(sock, 1)
+            recv_exact(sock, (n[0] if n else 0) + 2)
+        elif atyp == 4:
+            recv_exact(sock, 18)
+        return sock
+    except Exception:
+        sock.close()
+        raise
+
+
+_IDENTITY = None
+_IDENTITY_LOCK = __import__("threading").Lock()
+
+
+def get_identity() -> "_identity.Identity":
+    global _IDENTITY
+    with _IDENTITY_LOCK:
+        if _IDENTITY is None:
+            _IDENTITY = _identity.Identity.load_or_create()
+        return _IDENTITY
+
+
+class Gopher2Connection:
+    """Persistent encrypted connection (X25519 + HKDF + AES-256-GCM).
+    Reuses the socket across selectors and frames. SSH-style TOFU."""
+
+    def __init__(self, host: str, port: int, socks: tuple[str, int] | None = None,
+                 trust_prompt=None, timeout: float = 10.0):
+        self.host = host
+        self.port = port
+        self.socks = socks
+        self.trust_prompt = trust_prompt
+        self.timeout = timeout
+        self._sock: socket.socket | None = None
+        self._session: SecureSession | None = None
+        self.server_fingerprint: str | None = None
+
+    def _open_socket(self) -> socket.socket:
+        if self.socks:
+            return socks5_connect(self.socks, self.host, self.port, self.timeout)
+        return socket.create_connection((self.host, self.port), timeout=self.timeout)
+
+    def connect(self) -> None:
+        if self._sock is not None:
+            return
+        sock = self._open_socket()
+        try:
+            session = SecureSession()
+            sock.sendall(session.get_public_key_bytes())
+            server_pubkey = recv_exact(sock, 32)
+            if len(server_pubkey) != 32:
+                raise ValueError("Invalid server public key")
+            session.derive_shared_key(server_pubkey)
+
+            digest = hashes.Hash(hashes.SHA256())
+            digest.update(server_pubkey)
+            current_fingerprint = ":".join(f"{b:02x}" for b in digest.finalize())
+            saved_fingerprint = get_saved_fingerprint(self.host, self.port)
+
+            if saved_fingerprint is None:
+                if self.trust_prompt is not None:
+                    ok = self.trust_prompt(self.host, self.port, current_fingerprint)
+                else:
+                    print("Warning: unknown server key.", file=sys.stderr)
+                    print(f"Fingerprint: {current_fingerprint}", file=sys.stderr)
+                    print("Trust this server? (y/N): ", end="", file=sys.stderr)
+                    ok = input().lower() == "y"
+                if not ok:
+                    raise RuntimeError("Connection aborted by user")
+                save_server_fingerprint(self.host, self.port, current_fingerprint)
+            elif saved_fingerprint != current_fingerprint:
+                raise RuntimeError(
+                    "SECURITY ALERT!\n"
+                    "The server fingerprint has changed.\n"
+                    f"Saved:   {saved_fingerprint}\n"
+                    f"Current: {current_fingerprint}\n"
+                    "Possible MITM attack."
+                )
+            self._sock, self._session = sock, session
+            self.server_fingerprint = current_fingerprint
+        except Exception:
+            sock.close()
+            raise
+
+    def _fetch_once(self, selector: str, width: int | None, sign: bool) -> str:
+        payload = selector
+        if width:
+            payload += f"\x1fW={int(width)}"
+        if sign:
+            ident = get_identity()
+            ts = str(int(time.time()))
+            nonce = os.urandom(8).hex()
+            sig = ident.sign(f"{selector}|{ts}|{nonce}".encode())
+            payload += (f"\x1fPK={ident.public_hex}\x1fTS={ts}"
+                        f"\x1fN={nonce}\x1fSIG={sig}")
+        encrypted = self._session.encrypt(payload)
+        if len(encrypted) > MAX_ENCRYPTED_LEN:
+            raise ValueError("Request too large")
+        self._sock.sendall(len(encrypted).to_bytes(4, "big") + encrypted)
+        len_bytes = recv_exact(self._sock, 4)
+        if len(len_bytes) != 4:
+            raise ValueError("No response length received")
+        response_len = int.from_bytes(len_bytes, "big")
+        if response_len > MAX_RESPONSE_SIZE:
+            raise ValueError("Response too large")
+        response_data = recv_exact(self._sock, response_len)
+        if len(response_data) != response_len:
+            raise ValueError("Incomplete response")
+        return self._session.decrypt(response_data)
+
+    def fetch(self, selector: str, width: int | None = None, sign: bool = True) -> str:
+        last_error = None
+        for attempt in range(2):
+            try:
+                self.connect()
+                return self._fetch_once(selector, width, sign)
+            except (ValueError, RuntimeError):
+                raise
+            except (OSError, InvalidTag) as e:
+                last_error = e
+                self.close()
+                if attempt:
+                    raise
+        raise last_error  # pragma: no cover
+
+    def close(self) -> None:
+        if self._sock is not None:
+            try:
+                self._sock.close()
+            except OSError:
+                pass
+        self._sock = None
+        self._session = None
+
+
+def fetch_frames(conn: Gopher2Connection, base_selector: str,
+                 max_frames: int = 100) -> list[str]:
+    frames: list[str] = []
+    base = base_selector.split("?", 1)[0].rstrip("/")
+    for i in range(max_frames):
+        content = conn.fetch(f"{base}/frame{i:02d}")
+        if "ERROR 404" in content or "Selector no encontrado" in content:
+            break
+        frames.append(content)
+    return frames
+
+
+def fetch_gopher2(url: str, socks: tuple[str, int] | None = None,
+                  trust_prompt=None) -> tuple[str, str, int, Gopher2Connection]:
     """
-    Devuelve (contenido, host, puerto, sesión) para permitir animación posterior.
-    Envía ancho del terminal (\\x1fW=NN) para render responsive en servidor.
+    Return (content, host, port, connection) so animation can follow.
+    Sends terminal width (\\x1fW=NN) for server-side responsive rendering.
     """
     parsed = urlparse(url)
     if parsed.scheme != "gopher":
         raise ValueError("Solo se admite gopher://")
-    
+
     host = parsed.hostname or "127.0.0.1"
     port = parsed.port or 7070
     selector = parsed.path or "/"
@@ -162,92 +357,41 @@ def fetch_gopher2(url: str) -> tuple[str, str, int, SecureSession]:
     if len(selector) > MAX_SELECTOR_LEN:
         raise ValueError(f"Selector demasiado largo (> {MAX_SELECTOR_LEN} bytes)")
 
-    with socket.create_connection((host, port), timeout=10) as sock:
-        client_session = SecureSession()
-        sock.sendall(client_session.get_public_key_bytes())
-
-        server_pubkey = sock.recv(32)
-        if len(server_pubkey) != 32:
-            raise ValueError("Clave pública del servidor inválida")
-
-        client_session.derive_shared_key(server_pubkey)
-
-        # TOFU: verificar huella
-        digest = hashes.Hash(hashes.SHA256())
-        digest.update(server_pubkey)
-        current_fingerprint = ":".join(f"{b:02x}" for b in digest.finalize())
-        saved_fingerprint = get_saved_fingerprint(host, port)
-
-        if saved_fingerprint is None:
-            print(f"Advertencia: clave del servidor no conocida.", file=sys.stderr)
-            print(f"Huella: {current_fingerprint}", file=sys.stderr)
-            print("¿Confiar en este servidor? (s/N): ", end="", file=sys.stderr)
-            if input().lower() != 's':
-                raise RuntimeError("Conexión abortada por el usuario")
-            save_server_fingerprint(host, port, current_fingerprint)
-        elif saved_fingerprint != current_fingerprint:
-            raise RuntimeError(
-                f"¡ALERTA DE SEGURIDAD!\n"
-                f"La huella del servidor ha cambiado.\n"
-                f"Guardada: {saved_fingerprint}\n"
-                f"Actual:  {current_fingerprint}\n"
-                f"Posible ataque MITM."
-            )
-
-        encrypted_selector = client_session.encrypt(f"{selector}\x1fW={_term_width()}")
-        sock.sendall(encrypted_selector)
-
-        len_bytes = sock.recv(4)
-        if len(len_bytes) != 4:
-            raise ValueError("No se recibió longitud de respuesta")
-        response_len = int.from_bytes(len_bytes, 'big')
-        if response_len > MAX_RESPONSE_SIZE:
-            raise ValueError("Respuesta demasiado grande")
-
-        response_data = b""
-        while len(response_data) < response_len:
-            chunk = sock.recv(min(4096, response_len - len(response_data)))
-            if not chunk:
-                break
-            response_data += chunk
-
-        if len(response_data) != response_len:
-            raise ValueError("Respuesta incompleta")
-
-        content = client_session.decrypt(response_data)
-        return content, host, port, client_session
+    conn = Gopher2Connection(host, port, socks=socks, trust_prompt=trust_prompt)
+    content = conn.fetch(selector, width=_term_width())
+    return content, host, port, conn
 
 def play_animation_if_needed(base_selector: str, host: str, port: int, session: SecureSession):
     """
-    Reproduce animación si base_selector == '/anim'.
+    Play the animation if base_selector == '/anim'.
     Se detiene al primer frame inexistente (detectado por contenido de error 404).
     Redibujado robusto: home-cursor + clear-down (sin `clear` ni trucos de
-    borrado de 1 línea que se desalinean si un frame trae \\n de más/menos).
+    single-line erase tricks that drift if a frame has extra/missing \\n).
     """
     base_selector = base_selector.split("?", 1)[0]
     if base_selector.rstrip('/') != '/anim':
         return False
 
-    print("\033[90mIniciando animación...\033[0m", file=sys.stderr)
+    print("\033[90mStarting animation...\033[0m", file=sys.stderr)
     frame_count = 0
     delay = 0.15
-    print("\033[?25l", end="", flush=True)  # ocultar cursor durante la animación
+    print("\033[?25l", end="", flush=True)
 
     try:
-        for i in range(100):  # límite de seguridad
+        for i in range(100):
             frame_selector = f"/anim/frame{i:02d}"
-            print(f"\r\033[90mCargando {frame_selector}...\033[0m",
+            print(f"\r\033[90mLoading {frame_selector}...\033[0m",
                   end="", file=sys.stderr, flush=True)
 
             try:
-                # Nueva conexión segura para este frame
+                # New secure connection for this frame
                 with socket.create_connection((host, port), timeout=5) as sock2:
                     new_session = SecureSession()
                     sock2.sendall(new_session.get_public_key_bytes())
 
                     server_pubkey = sock2.recv(32)
                     if len(server_pubkey) != 32:
-                        raise ValueError("Clave pública del servidor inválida")
+                        raise ValueError("Invalid server public key")
 
                     # Verificar huella (TOFU)
                     digest = hashes.Hash(hashes.SHA256())
@@ -255,7 +399,7 @@ def play_animation_if_needed(base_selector: str, host: str, port: int, session: 
                     current_fingerprint = ":".join(f"{b:02x}" for b in digest.finalize())
                     saved_fingerprint = get_saved_fingerprint(host, port)
                     if saved_fingerprint != current_fingerprint:
-                        raise RuntimeError("Huella del servidor cambió durante animación")
+                        raise RuntimeError("Server fingerprint changed during animation")
 
                     new_session.derive_shared_key(server_pubkey)
                     encrypted_selector = new_session.encrypt(frame_selector)
@@ -264,10 +408,10 @@ def play_animation_if_needed(base_selector: str, host: str, port: int, session: 
                     # Recibir respuesta
                     len_bytes = sock2.recv(4)
                     if len(len_bytes) != 4:
-                        raise ValueError("No se recibió longitud")
+                        raise ValueError("No length received")
                     response_len = int.from_bytes(len_bytes, 'big')
                     if response_len > MAX_RESPONSE_SIZE:
-                        raise ValueError("Respuesta demasiado grande")
+                        raise ValueError("Response too large")
 
                     response_data = b""
                     while len(response_data) < response_len:
@@ -277,22 +421,20 @@ def play_animation_if_needed(base_selector: str, host: str, port: int, session: 
                         response_data += chunk
 
                     if len(response_data) != response_len:
-                        raise ValueError("Respuesta incompleta")
+                        raise ValueError("Incomplete response")
 
                     content = new_session.decrypt(response_data)
 
-                    # 🔍 DETECCIÓN DE ERROR 404
-                    if "ERROR 404" in content or "Selector no encontrado" in content:
+                    if "ERROR 404" in content:
                         if i == 0:
-                            print(f"\033[91mError: primer frame no disponible.\033[0m", file=sys.stderr)
+                            print("\033[91mError: first frame not available.\033[0m", file=sys.stderr)
                             return False
                         else:
-                            # Fin natural: no hay más frames
                             time.sleep(0.3)
                             break
 
-                    # Mostrar frame válido (normalizado: sin \n final colgando,
-                    # primer frame limpia pantalla, resto reusa con \033[H + \033[J)
+                    # Normalized frame: no trailing \n, first frame clears the
+                    # screen, the rest reuse it with \033[H + \033[J
                     frame = content.rstrip("\n")
                     if frame_count == 0:
                         sys.stdout.write("\033[2J\033[H" + frame + "\033[J")
@@ -303,27 +445,27 @@ def play_animation_if_needed(base_selector: str, host: str, port: int, session: 
 
             except (ValueError, RuntimeError, socket.timeout, ConnectionRefusedError, OSError) as e:
                 if i == 0:
-                    print(f"\n\033[91mError crítico al cargar el primer frame: {e}\033[0m", file=sys.stderr)
+                    print(f"\n\033[91mCritical error loading first frame: {e}\033[0m", file=sys.stderr)
                     return False
                 else:
                     time.sleep(0.3)
                     break
             except KeyboardInterrupt:
-                print("\n\033[90mAnimación interrumpida.\033[0m", file=sys.stderr)
+                print("\n\033[90mAnimation interrupted.\033[0m", file=sys.stderr)
                 return True
 
             time.sleep(delay)
     finally:
-        print("\033[?25h", end="", flush=True)  # restaurar cursor siempre
+        print("\033[?25h", end="", flush=True)
 
-    print(f"\n\033[92m✅ Animación completada ({frame_count} frames).\033[0m", file=sys.stderr)
+    print(f"\n\033[92mAnimation complete ({frame_count} frames).\033[0m", file=sys.stderr)
     return True
     
 FRAME_SEP = "\x1eFRAME\x1e"
 DUR_PREFIX = "\x1eDUR:"
 
 def extract_links(content: str) -> tuple[str, list[str]]:
-    """Separa bloque máquina \x1fLINKS:a|b\x1f -> (texto limpio, [urls])."""
+    """Split machine block \x1fLINKS:a|b\x1f -> (clean text, [urls])."""
     links: list[str] = []
     if "\x1fLINKS:" in content:
         pre, _, rest = content.partition("\x1fLINKS:")
@@ -359,14 +501,14 @@ def build_query(action: str, answers: dict) -> str:
     return base + ("?" + qs if qs else "")
 
 def display_content(content: str) -> tuple[list[str], list[dict]]:
-    """Muestra contenido. GIF multi-frame se anima. Devuelve (links, forms)."""
+    """Display content. Multi-frame GIFs are animated. Returns (links, forms)."""
     frames, dur_ms = None, 120
     if FRAME_SEP in content or content.startswith(DUR_PREFIX):
         try:
             import image_renderer as _ir
             frames, dur_ms = _ir.split_animation(content)
         except ImportError:
-            # Fallback mínimo sin el módulo
+            # Minimal fallback without the module
             dur_ms = 120
             if content.startswith(DUR_PREFIX):
                 head, _, rest = content.partition("\x1e")
@@ -376,8 +518,8 @@ def display_content(content: str) -> tuple[list[str], list[dict]]:
         delay = max(0.04, min(2.0, dur_ms / 1000.0))
         print("\033[?25l", end="", flush=True)
         try:
-            # Redibujado con home-cursor: tolera frames con distinto alto y
-            # con/sin \n final (esa era la "línea que se saltaba").
+            # Redraw with home-cursor: tolerates frames of different height
+            # and with/without a trailing \n.
             sys.stdout.write("\033[2J\033[H" + frames[0].rstrip("\n") + "\033[J")
             sys.stdout.flush()
             while True:
@@ -386,7 +528,7 @@ def display_content(content: str) -> tuple[list[str], list[dict]]:
                     sys.stdout.write("\033[H" + f.rstrip("\n") + "\033[J")
                     sys.stdout.flush()
         except KeyboardInterrupt:
-            print("\n\033[90m[GIF detenido — Ctrl+C]\033[0m")
+            print("\n\033[90m[GIF stopped - Ctrl+C]\033[0m")
             txt, links = extract_links("".join(frames[:1]))
             _, forms = extract_forms(txt)
             return links, forms
@@ -399,7 +541,7 @@ def display_content(content: str) -> tuple[list[str], list[dict]]:
     return links, forms
 
 def _navigate(dest: str, host0: str, port0: int, history: list[str], idx: int) -> tuple[list[str], int, str, int]:
-    """Resuelve link (interno o gopher://) -> (history, idx, host, port)."""
+    """Resolve link (internal or gopher://) -> (history, idx, host, port)."""
     if dest.startswith("gopher://"):
         p = urlparse(dest)
         host0 = p.hostname or host0
@@ -409,7 +551,7 @@ def _navigate(dest: str, host0: str, port0: int, history: list[str], idx: int) -
     return history, idx + 1, host0, port0
 
 def _submit_form(form: dict) -> dict:
-    """Pregunta campo por campo en terminal. Enter = default. Sin eco de red extra."""
+    """Ask field by field in the terminal. Enter = default."""
     answers: dict = {}
     for f in form.get("fields", []):
         name = f.get("name", "?")
@@ -424,9 +566,9 @@ def _submit_form(form: dict) -> dict:
         answers[name] = val if val else default
     return answers
 
-def browse(start_url: str):
-    """Modo navegador WWW (sin trackers): historial back/forward, go N, reload.
-    Formularios con `send` / `fill`. Sin cookies, sin JS, sin referer."""
+def browse(start_url: str, socks: tuple[str, int] | None = None):
+    """Browser mode (no trackers): back/forward history, go N, reload.
+    Forms with `send` / `fill`. No cookies, no JS, no referer."""
     parsed0 = urlparse(start_url)
     host0, port0 = parsed0.hostname or "127.0.0.1", parsed0.port or 7070
     sel0 = (parsed0.path or "/") + (("?" + parsed0.query) if parsed0.query else "")
@@ -438,10 +580,10 @@ def browse(start_url: str):
         sel = history[idx]
         base_sel = sel.split("?", 1)[0]
         url = f"gopher://{host0}:{port0}{sel}"
-        print(f"\033[90m── gopher2 ⌁ {url} ──\033[0m")
+        print(f"\033[90m-- gopher2 {url} --\033[0m")
         try:
-            content, host, port, session = fetch_gopher2(url)
-            # Flipbook clásico /anim/* sigue funcionando (ignora ?query)
+            content, host, port, session = fetch_gopher2(url, socks=socks)
+            # Classic /anim/* flipbook still works (ignores ?query)
             if play_animation_if_needed(base_sel, host, port, session):
                 links, forms = [], []
             else:
@@ -466,12 +608,12 @@ def browse(start_url: str):
             if idx > 0:
                 idx -= 1
             else:
-                print("\033[90m(sin atrás)\033[0m")
+                print("\033[90m(no back)\033[0m")
         elif cmd in ("f", "fwd", "forward"):
             if idx < len(history) - 1:
                 idx += 1
             else:
-                print("\033[90m(sin adelante)\033[0m")
+                print("\033[90m(no forward)\033[0m")
         elif cmd in ("r", "reload"):
             continue
         elif cmd.startswith("go "):
@@ -480,22 +622,22 @@ def browse(start_url: str):
                 if 0 <= n < len(links):
                     history, idx, host0, port0 = _navigate(links[n], host0, port0, history, idx)
                 else:
-                    print("\033[91mLink fuera de rango\033[0m")
+                    print("\033[91mLink out of range\033[0m")
             except ValueError:
-                print("\033[91mUso: go N\033[0m")
+                print("\033[91mUsage: go N\033[0m")
         elif cmd.isdigit():
             n = int(cmd) - 1
             if 0 <= n < len(links):
                 history, idx, host0, port0 = _navigate(links[n], host0, port0, history, idx)
             else:
-                print("\033[91mLink fuera de rango\033[0m")
+                print("\033[91mLink out of range\033[0m")
         elif cmd in ("fill", "form", "send") and forms:
-            # Interactivo campo por campo contra el primer form
+            # Interactive field by field against the first form
             answers = _submit_form(forms[0])
             dest = build_query(forms[0]["action"], answers)
             history, idx, host0, port0 = _navigate(dest, host0, port0, history, idx)
         elif cmd.startswith("send") and forms:
-            # `send Juan` (1 campo) o `send nombre=Juan, ciudad=X`
+            # `send John` (1 field) or `send name=John, city=X`
             rest = cmd[4:].strip()
             form = forms[0]
             fields = [f["name"] for f in form.get("fields", [])]
@@ -514,43 +656,63 @@ def browse(start_url: str):
                 dest = build_query(form["action"], answers)
                 history, idx, host0, port0 = _navigate(dest, host0, port0, history, idx)
             else:
-                print("\033[91mUso: send nombre=valor | send Valor (1 campo) | fill\033[0m")
+                print("\033[91mUsage: send name=value | send Value (1 field) | fill\033[0m")
         elif cmd.startswith("/"):
             history = history[:idx + 1] + [cmd]
             idx += 1
         elif cmd == "":
             continue
         else:
-            print("\033[90mTip: número de link, /selector, back, q"
-                  + (", fill/send para formularios" if forms else "") + "\033[0m")
+            print("\033[90mTip: link number, /selector, back, q"
+                  + (", fill/send for forms" if forms else "") + "\033[0m")
 
 def main():
-    parser = argparse.ArgumentParser(description="Cliente Gopher 2.0: contenido dinámico + cifrado + animaciones")
-    parser.add_argument("url", help="URL en formato gopher://host:port/selector")
+    parser = argparse.ArgumentParser(
+        description="Gopher 2.0 client: dynamic content, encryption, animations")
+    parser.add_argument("url", nargs="?",
+                        help="URL in the form gopher://host:port/selector")
     parser.add_argument("--browse", "-b", action="store_true",
-                        help="Modo navegador WWW (historial, links numerados, sin trackers)")
+                        help="Browser mode (history, numbered links, no trackers)")
+    parser.add_argument("--socks5", metavar="HOST:PORT", default=None,
+                        help="SOCKS5 proxy, e.g. 127.0.0.1:9050 (Tor) for .onion")
+    parser.add_argument("--forget-host", metavar="HOST:PORT", default=None,
+                        help="Forget the saved TOFU fingerprint for a host and exit")
     args = parser.parse_args()
+
+    if args.forget_host:
+        h, _, p = args.forget_host.rpartition(":")
+        if not h:
+            h, p = args.forget_host, "7070"
+        removed = forget_server_fingerprint(h, int(p or 7070))
+        print(f"{'Removed' if removed else 'No entry for'} {h}:{p or 7070}")
+        return
+
+    if not args.url:
+        parser.error("url is required (or use --forget-host)")
+
+    socks = None
+    if args.socks5:
+        h, _, p = args.socks5.partition(":")
+        socks = (h, int(p or 9050))
 
     try:
         if args.browse:
-            browse(args.url)
+            browse(args.url, socks=socks)
             return
-        content, host, port, session = fetch_gopher2(args.url)
+        content, host, port, session = fetch_gopher2(args.url, socks=socks)
         _p = urlparse(args.url)
         selector = (_p.path or "/")
 
-        # Detectar si es una animación flipbook clásica
         if play_animation_if_needed(selector, host, port, session):
-            return  # animación ya mostrada
+            return
 
-        # GIF de una sola respuesta o página normal (con links numerados)
         links, forms = display_content(content)
         if forms and not args.browse:
-            print(f"\033[90m[TIP: usa -b/--browse y el comando 'fill' para rellenar "
-                  f"{len(forms)} formulario(s)]\033[0m")
+            print(f"\033[90m[TIP: use -b/--browse and the 'fill' command to "
+                  f"complete {len(forms)} form(s)]\033[0m")
 
     except KeyboardInterrupt:
-        sys.exit("\nInterrumpido por el usuario.")
+        sys.exit("\nInterrupted by user.")
     except Exception as e:
         sys.exit(f"Error: {e}")
 

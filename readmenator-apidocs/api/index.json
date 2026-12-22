@@ -1,0 +1,170 @@
+{
+ "schema_version": 1,
+ "format": "jsonl",
+ "meta": {
+  "modules": 8,
+  "entities": 182,
+  "languages": {
+   "py": 7,
+   "sh": 1
+  },
+  "kinds": {
+   "attribute": 12,
+   "class": 12,
+   "classmethod": 1,
+   "constant": 23,
+   "constructor": 11,
+   "function": 57,
+   "method": 53,
+   "module": 8,
+   "property": 3,
+   "staticmethod": 2
+  },
+  "truncated": false,
+  "skipped_files": 1,
+  "privacy_mode": false
+ },
+ "coverage": {
+  "overall": {
+   "documented": 35,
+   "total": 147,
+   "percent": 23.8
+  },
+  "by_kind": {
+   "class": {
+    "documented": 2,
+    "total": 12,
+    "percent": 16.7
+   },
+   "classmethod": {
+    "documented": 0,
+    "total": 1,
+    "percent": 0.0
+   },
+   "constructor": {
+    "documented": 0,
+    "total": 11,
+    "percent": 0.0
+   },
+   "function": {
+    "documented": 20,
+    "total": 57,
+    "percent": 35.1
+   },
+   "method": {
+    "documented": 5,
+    "total": 53,
+    "percent": 9.4
+   },
+   "module": {
+    "documented": 8,
+    "total": 8,
+    "percent": 100.0
+   },
+   "property": {
+    "documented": 0,
+    "total": 3,
+    "percent": 0.0
+   },
+   "staticmethod": {
+    "documented": 0,
+    "total": 2,
+    "percent": 0.0
+   }
+  },
+  "by_module": {
+   "ansi_widgets.py": {
+    "documented": 1,
+    "total": 5,
+    "percent": 20.0
+   },
+   "app.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "client.py": {
+    "documented": 16,
+    "total": 30,
+    "percent": 53.3
+   },
+   "identity.py": {
+    "documented": 1,
+    "total": 20,
+    "percent": 5.0
+   },
+   "image_renderer.py": {
+    "documented": 6,
+    "total": 7,
+    "percent": 85.7
+   },
+   "install.sh": {
+    "documented": 1,
+    "total": 3,
+    "percent": 33.3
+   },
+   "server.py": {
+    "documented": 8,
+    "total": 25,
+    "percent": 32.0
+   },
+   "tui.py": {
+    "documented": 1,
+    "total": 56,
+    "percent": 1.8
+   }
+  }
+ },
+ "modules": [
+  {
+   "uid": "ansi_widgets.py",
+   "path": "modules/ansi_widgets.py.jsonl",
+   "entities": 5
+  },
+  {
+   "uid": "app.py",
+   "path": "modules/app.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "client.py",
+   "path": "modules/client.py.jsonl",
+   "entities": 37
+  },
+  {
+   "uid": "identity.py",
+   "path": "modules/identity.py.jsonl",
+   "entities": 20
+  },
+  {
+   "uid": "image_renderer.py",
+   "path": "modules/image_renderer.py.jsonl",
+   "entities": 11
+  },
+  {
+   "uid": "install.sh",
+   "path": "modules/install.sh.jsonl",
+   "entities": 3
+  },
+  {
+   "uid": "server.py",
+   "path": "modules/server.py.jsonl",
+   "entities": 40
+  },
+  {
+   "uid": "tui.py",
+   "path": "modules/tui.py.jsonl",
+   "entities": 65
+  }
+ ],
+ "warnings": {
+  "path": "warnings.jsonl",
+  "total": 110
+ },
+ "usage": [
+  "grep -h '\"name\":\"<Name>\"' readmenator-apidocs/api/modules/*.jsonl",
+  "grep -h '\"qualname\":\"<Owner.method>\"' readmenator-apidocs/api/modules/*.jsonl",
+  "cat readmenator-apidocs/api/modules/<module-slug>.jsonl",
+  "grep -h '\"code\":\"DOC001\"' readmenator-apidocs/api/warnings.jsonl"
+ ]
+}

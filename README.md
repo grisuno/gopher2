@@ -1,107 +1,152 @@
-# 🌐 Gopher 2.0
+# Gopher 2.0
 
-<img width="720" height="720" alt="image" src="https://github.com/user-attachments/assets/0545fc20-c99f-446d-8bce-8b916d1ae553" />
+A minimalist protocol inspired by Gopher, but with:
 
+- **Image content** via `<img>/public/logo.png</img>` blocks rendered server-side into colored ANSI text
+- **Animated content** via multiple `/anim/frameNN` blocks rendered as an ANSI flipbook
+- **Dynamic content** via `<python>...</python>` blocks executed server-side
+- **Formatted content** via markdown `<md>...</md>` blocks encoded as ANSI
+- **End-to-end encryption** (X25519 + HKDF + AES-256-GCM)
+- **Server fingerprint verification (like SSH)** to prevent man-in-the-middle attacks
+- **No JavaScript, no HTTP, no tracking**
 
-Un protocolo minimalista inspirado en Gopher, pero con:
-- **Contenido con imágenes** (mediante bloques `<img>/public/logo.png</img>` ejecutados en el servidor, convirtiendo la imagen en texto ansi con colores)
-- **Contenido con animaciones** (mediante multiples bloques /anim/frameNN `<img>/public/anim/frameNN.png</img>` ejecutados en el servidor, convirtiendo las imagenes en texto ansi con colores estilo flipbook)
-- **Contenido dinámico** (mediante bloques `<python>...</python>` ejecutados en el servidor)
-- **Contenido Formateado** (mediante bloques markdown `<md>...</md>` se codifica en ansi la salida markdown)
-- **Cifrado de extremo a extremo** (AES-256-GCM con clave negociada)
-- **Verificación de la huella digital del servidor (como SSH)** ¿Confía en la identidad de este servidor? (s/N): (previene ataques de —man-in-the-middle)
-- **Sin JavaScript, sin HTTP, sin rastreo**
+Ideal for:
 
-Ideal para:
-- Sitios privados cifrados
-- APIs minimalistas
-- Canales de comunicación seguros
-- Experimentación con redes alternativas
+- Private encrypted sites
+- Minimal APIs
+- Secure communication channels
+- Experimenting with alternative networks
 
-<img width="5179" height="9036" alt="NotebookLM Mind Map (1)" src="https://github.com/user-attachments/assets/68ecc493-38c4-4db1-ac2e-961d0c144346" />
+## Security philosophy
 
+- **The client never executes code**: it only decrypts and displays text.
+- **The server runs Python in a restricted environment**: no `os`, no `subprocess`, no arbitrary `import`.
+- **All traffic is opaque without the AES key**.
+- **Strict validation** of selectors, sizes and formats.
+- **Key-proof identity**: clients sign requests with Ed25519 (no username/password).
+- **Explicit trust**: TOFU for servers, signed attestations and a trust score for peers.
 
----
-
-## 🔐 Filosofía de seguridad
-
-- **El cliente nunca ejecuta código**: solo descifra y muestra texto.
-- **El servidor ejecuta Python en entorno restringido**: sin `os`, `subprocess`, ni `import` arbitrario.
-- **Toda comunicación es opaca sin la clave AES**.
-- **Validación estricta** de selectores, tamaños y formatos.
-
----
-
-## 🚀 Instalación
+## Installation
 
 ```bash
-git clone [<tu-repo>](https://github.com/grisuno/gopher2)
+git clone https://github.com/grisuno/gopher2
 cd gopher2
 ./install.sh
 ```
 
-## Requiere:
+Requires:
 
 - Python 3.8+
 - pip3
-- Acceso a internet (para instalar cryptography)
+- Internet access (to install `cryptography`)
 
-## ▶️ Uso
+## Usage
 
-1. Iniciar el servidor
+### 1. Start the server
 
 ```bash
-
 ./.venv/bin/python server.py
 ```
 
-Por defecto escucha en 0.0.0.0:7070.
+It listens on `0.0.0.0:7070` by default.
 
-El contenido se define en selectors.json. Ejemplo:
+Content is defined in `selectors.json`. Example:
 
 ```json
 {
   "/home": {
-    "content": "Hola\\n<python>print(f'Desde: {time.strftime(\"%H:%M\")}')</python>",
+    "content": "Hello\\n<python>print(f'At: {time.strftime(\"%H:%M\")}')</python>",
     "vars": {}
   }
 }
 ```
 
-2. Consultar con el cliente
-```bash
+### 2. Query with the client
 
+```bash
 ./.venv/bin/python client.py gopher://127.0.0.1:7070/home
 ```
-Salida:
+
+Output:
 
 ```text
-Hola
-Desde: 14:30
+Hello
+At: 14:30
 ```
 
-3. Personalizar clave AES
-Edita AES_KEY en ambos archivos (gopher2_server.py, gopher2_client.py) o usa --key en el cliente:
+### 3. TUI browser (Textual)
 
 ```bash
-
-./.venv/bin/python gopher2_client.py --key "a1b2..." gopher://...
+./.venv/bin/python tui.py gopher://127.0.0.1:7070/
 ```
-La clave debe ser 64 caracteres hexadecimales (32 bytes). 
 
-## 📁 Estructura de archivos
-server.py: servidor dinámico (como PHP en Gopher)
-client.py: cliente ligero con descifrado
-selectors.json: base de datos de contenido (fácil migración a MongoDB)
-install.sh: instalador seguro y reproducible
-requirements.txt: dependencias mínimas
+Terminal browser with animated GIFs, tabs, back/forward history, bookmarks,
+keyboard-navigable links, modal forms, in-page search, content download, URL
+copy and a command palette (`Ctrl+P`).
 
-## ⚠️ Advertencias
-No expongas el servidor a internet sin firewall.
-La clave AES debe mantenerse secreta.
-Los bloques <python> solo deben contener código de confianza (definido por el administrador del servidor).
+Shortcuts: `Ctrl+L` URL, `Alt+Left/Right` history, `Ctrl+R` reload, `Ctrl+T` new
+tab, `Ctrl+W` close, `Ctrl+B` bookmark, `F4` bookmarks, `Ctrl+F` search,
+`Ctrl+Y` copy URL, `F2` theme, `Ctrl+Q` quit.
 
-## 🧪 Pruebas rápidas
+### 4. Identity and trust
+
+Every client has an Ed25519 key at `~/.gopher2/identity.key` and signs its
+requests (key proof, no username/password). The server verifies the signature
+and, if `server_authorized_keys` exists, only accepts listed keys:
+
+```bash
+./.venv/bin/python identity.py show
+./.venv/bin/python identity.py trust host:port 2 "verified out of band"
+./.venv/bin/python identity.py attest host:port
+```
+
+Trust is explicit and verifiable (levels plus signed attestations), not blind
+faith: TOFU for servers, reputation score in `~/.gopher2/trust.json`.
+
+If a server fingerprint changed legitimately (for example, its key was
+regenerated), verify it out of band and then forget the old entry:
+
+```bash
+./.venv/bin/python client.py --forget-host 127.0.0.1:7070
+```
+
+The server key lives in `~/.gopher2/server_x25519_key.bin` (override with
+`GOPHER2_SERVER_KEY`), so the fingerprint stays stable across restarts.
+
+### 5. Anonymous transport
+
+```bash
+./.venv/bin/python tui.py --socks5 127.0.0.1:9050 gopher://abc...xyz.onion/
+```
+
+The whole connection (including the X25519 handshake) goes through SOCKS5; with
+Tor, your IP is not exposed and no local DNS resolution happens.
+
+Set `GOPHER2_QUIET=1` on the server to disable request logging.
+
+## File structure
+
+```text
+server.py                dynamic server (like PHP on Gopher)
+client.py                lightweight client with decryption + persistent connection
+tui.py                   Textual TUI browser (GIF, tabs, bookmarks, forms)
+identity.py              Ed25519 identity, request signing, trust store
+image_renderer.py        PNG/JPG/GIF to ANSI half-block renderer
+ansi_widgets.py          ANSI charts, panels, progress bars
+selectors.json           content database (easy to migrate to MongoDB)
+server_authorized_keys   allowed client keys (optional)
+install.sh               secure, reproducible installer
+requirements.txt         minimal dependencies
+```
+
+## Warnings
+
+- Do not expose the server to the internet without a firewall.
+- Keep your identity key private.
+- `<python>` blocks must only contain code trusted by the server administrator.
+
+## Quick tests
+
 ```bash
 # Terminal 1
 ./.venv/bin/python server.py
@@ -110,23 +155,81 @@ Los bloques <python> solo deben contener código de confianza (definido por el a
 ./.venv/bin/python client.py gopher://127.0.0.1:7070/
 ```
 
-Deberías ver la hora del servidor cifrada en tránsito y descifrada en el cliente.
+You should see the server time encrypted in transit and decrypted by the client.
 
-Gopher 2.0 no es un reemplazo de HTTP.
-Es una alternativa para quienes valoran la simplicidad, la privacidad y el control total. 
+Gopher 2.0 is not an HTTP replacement. It is an alternative for those who value
+simplicity, privacy and full control.
 
-<img width="1885" height="400" alt="image" src="https://github.com/user-attachments/assets/9c18625c-e02d-4e27-9ac5-5f7c3c7e6ea9" />
+## Links
 
-<img width="1020" height="923" alt="image" src="https://github.com/user-attachments/assets/85ac71f9-52fc-4ac7-87ba-531e9a9c346d" />
+- [Ko-fi](https://ko-fi.com/Y8Y2Z73AV)
+- [Patreon](https://www.patreon.com/c/LazyOwn)
+- [DeepWiki](https://deepwiki.com/grisuno/gopher2)
+- [Video (ES)](https://www.youtube.com/watch?v=rOWuOgCh284)
+- [Video (EN)](https://www.youtube.com/watch?v=GxjWUm52sKg)
+- [Podcast](https://www.podbean.com/media/share/pb-jy5sy-19a4d5a)
+- [Blog post](https://medium.com/@lazyown.redteam/%EF%B8%8F-gopher-2-0-when-your-website-is-a-secret-society-and-only-members-get-the-decrypted-menu-08dae04e4a42)
 
-![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![Shell Script](https://img.shields.io/badge/shell_script-%23121011.svg?style=for-the-badge&logo=gnu-bash&logoColor=white) ![Flask](https://img.shields.io/badge/flask-%23000.svg?style=for-the-badge&logo=flask&logoColor=white) [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+<!-- readmenator-kb-link -->
+## Knowledge Base
 
-## 🔗 Links 
-- 🔗 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/Y8Y2Z73AV) (Buy me a coffe ?)
-- 🔗 [https://www.patreon.com/c/LazyOwn](https://www.patreon.com/c/LazyOwn) (Patreon)
-- 🔗 [https://deepwiki.com/grisuno/gopher2](https://deepwiki.com/grisuno/gopher2) (Wiki)
-- 🔗 [https://www.youtube.com/watch?v=rOWuOgCh284](https://www.youtube.com/watch?v=rOWuOgCh284) (Vlog Es)
-- 🔗 [https://www.youtube.com/watch?v=GxjWUm52sKg](https://www.youtube.com/watch?v=GxjWUm52sKg) (Vlog Eng)
-- 🔗 [https://www.podbean.com/media/share/pb-jy5sy-19a4d5a](https://www.podbean.com/media/share/pb-jy5sy-19a4d5a) (Es Podcast)
-- 🔗 [https://medium.com/@lazyown.redteam/%EF%B8%8F-gopher-2-0-when-your-website-is-a-secret-society-and-only-members-get-the-decrypted-menu-08dae04e4a42](https://medium.com/@lazyown.redteam/%EF%B8%8F-gopher-2-0-when-your-website-is-a-secret-society-and-only-members-get-the-decrypted-menu-08dae04e4a42) (Blog)
+This project has been analyzed by [ReadMenator](https://github.com/grisuno/ReadMenator),
+a zero-token polyglot static analysis tool. Regenerate with
+`pip install readmenator && readmenator . --rebuild`. Analysis outputs:
 
+- **[KNOWLEDGE_BASE.md](./KNOWLEDGE_BASE.md)** -- Full architecture reference with all
+  classes, functions, imports, dependency graphs, UML class diagrams, security
+  audit findings, community analysis, taint paths, hotspots, cycles, and more.
+- **[readmenator-agent/](./readmenator-agent/)** -- Agent-friendly, grep-optimized index.
+  - `INDEX.md` -- Quick reference: what each file does
+  - `SYMBOLS.md` -- Every symbol with file:line
+  - `ARCHITECTURE.md` -- Internal dependency pairs + external imports
+  - `API.md` -- Public function contracts
+  - `GOTCHAS.md` -- Change warnings (blast radius, cycles, hotspots)
+  - `SECURITY.md` -- Findings by severity with fix hints
+  - `MEMORY.md` -- Rules, workflow, style, deliverables, session log
+  - `MANIFEST.json` -- Freshness (git_commit + source_fingerprint) + read order
+  - `KB_<subsystem>.md` -- Per-subsystem context
+  - `recipes/*.md` -- Grounded task guides (add-function, fix-cycle, ...)
+- **[readmenator-wiki/](./readmenator-wiki/)** -- Navigable wiki (start here for the big picture).
+  - `index.md` -- Entry point: overview, reading order, god nodes, connections
+  - `community_*.md` -- One synthesis page per code community
+  - `connections.json` -- Typed bridges between communities
+  - `queries.md` -- Suggested questions + answer log
+  - `REPORT.md` -- Honest audit: coverage, confidence, limits
+- **[readmenator-graphrag/](./readmenator-graphrag/)** -- Zero-token GraphRAG index.
+  - `index.json` + `REPORTS.md` -- Query with `readmenator . ask "<question>"`
+- **[readmenator-apidocs/](./readmenator-apidocs/)** -- API reference (Sphinx/Doxygen style).
+  - `index.md` + `modules/*.md` -- Signatures, parameters, returns, raises, examples, call graphs
+  - `architecture.md` -- Tiered architecture + execution flows (control flow, call tree, sequence)
+  - `classes.md`, `genindex.md`, `COVERAGE.md` -- Hierarchy, A-Z index, doc coverage + warnings
+  - `index.html` + `api/` -- Offline searchable browser and machine-readable model (`api/index.json`, `api/modules/*.jsonl` one entity per line)
+- **[readmenator-maps/](./readmenator-maps/)** -- Interactive gallery (`index.html`).
+  - 5 system maps: architecture, workflow, sequence, dataflow, lifecycle
+  - `graph-force.html` -- Force-graph explorer (2D/3D, reach, paths, lenses)
+  - `graph-bundle.html` -- Edge bundle explorer (circle + sphere)
+  - `components.html` -- Component diagrams
+- **[docs/](./docs/)** -- Static site (GitHub Pages ready).
+  - Gallery copy + `llms.txt` (agent entry point) + `md/` docs + video
+- **[readmenator-diagrams/](./readmenator-diagrams/)** -- Component diagrams.
+  - `analysis.json` + `graph LR` markdown + per-component pages + `index.html`
+- **[readmenator-rules/](./readmenator-rules/)** -- Suggested Semgrep rules (`*.yml`),
+  `yara_rules.yar` (YARA-lite) + `exclusions.yaml` (false-positive blocklist)
+- **[readmenator.mp4](./readmenator.mp4)** -- Cinematic synthwave overview video
+- **[.cursorrules](./.cursorrules)** -- Generated AI assistant rules
+- **`readmenator_audit.sarif`** -- SARIF v2.1.0 audit (written when the security scan is on)
+
+Cache (`.readmenator_cache/`), packaged agent skills (`.claude/skills/`), and the
+GitHub wiki mirror are also produced on `run`/`--rebuild`.
+
+AI agents: Read `readmenator-wiki/index.md` first for the big picture, then `readmenator-agent/INDEX.md` for grep-friendly lookup.
+Developers: Read `KNOWLEDGE_BASE.md` for full architecture reference, open `readmenator-maps/index.html` for the visual gallery.
+<!-- /readmenator-kb-link -->
+
+<!-- deploynator-footer -->
+
+---
+
+Deployed with [deploynator](https://github.com/grisuno/deploynator)
+
+<!-- /deploynator-footer -->

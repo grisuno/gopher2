@@ -3,12 +3,11 @@
 """
 app.py
 
-Autor: Gris Iscomeback
-Correo electrónico: grisiscomeback[at]gmail[dot]com
-Fecha de creación: xx/xx/xxxx
-Licencia: GPL v3
+Author: Gris Iscomeback
+Email: grisiscomeback[at]gmail[dot]com
+License: GPL v3
 
-Descripción:  
+Description: convenience launcher for the Gopher 2.0 server.
 """
 import os
 
